@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>EDB VVF – Scheda Sopralluogo</title>
+<style>
+/* ═══════════════ RESET & BASE ═══════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;font-size:15px;color:#1a1a1a;background:#f0f4fa;min-height:100vh}
+h1,h2,h3{font-family:Arial,sans-serif}
+
+/* ═══════════════ SHELL ═══════════════ */
+#shell{max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.12)}
+
+/* ═══════════════ HEADER ═══════════════ */
+#topbar{background:#1F3864;color:#fff;padding:16px 20px 12px}
+#topbar h1{font-size:17px;font-weight:700;line-height:1.3}
+#topbar p{font-size:12px;color:#a8c0e0;margin-top:4px}
+
+/* progress */
+#progress-wrap{padding:10px 20px 0;background:#1F3864}
+#progress-track{background:rgba(255,255,255,.2);border-radius:4px;height:5px;overflow:hidden}
+#progress-fill{height:100%;background:#4FC3F7;border-radius:4px;transition:width .3s ease}
+#step-label{color:#a8c0e0;font-size:11px;margin-top:5px;padding-bottom:10px}
+
+/* ═══════════════ CONTENT ═══════════════ */
+#content{flex:1;padding:20px 20px 100px;overflow-y:auto}
+
+.step{display:none}
+.step.active{display:block}
+
+/* ═══════════════ SECTION HEADER ═══════════════ */
+.sec-hdr{background:#2563A8;color:#fff;border-radius:6px;padding:12px 16px;margin-bottom:14px}
+.sec-hdr h2{font-size:15px;font-weight:700}
+.sec-hdr p{font-size:12px;color:#b8d0ee;margin-top:3px}
+
+/* ═══════════════ FORM ELEMENTS ═══════════════ */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;color:#1F3864;margin-bottom:5px}
+.field input[type=text],.field input[type=date],.field select,.field textarea{
+  width:100%;border:1.5px solid #c8d4e8;border-radius:6px;padding:10px 12px;font-size:14px;
+  font-family:Arial,sans-serif;color:#1a1a1a;background:#fff;outline:none;transition:border .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#2563A8}
+.field textarea{resize:vertical;min-height:70px}
+.field-row{display:flex;gap:10px}
+.field-row .field{flex:1}
+
+/* ═══════════════ SEMAFORO ═══════════════ */
+.semaforo{display:flex;gap:8px;margin-bottom:16px}
+.sem-opt input{display:none}
+.sem-opt label{display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:9px 14px;border-radius:6px;border:2px solid #ddd;cursor:pointer;font-size:13px;
+  font-weight:700;transition:all .2s;user-select:none;flex:1;text-align:center}
+.sem-opt input:checked + label.ok   {background:#D5F5E3;border-color:#1E8449;color:#1E8449}
+.sem-opt input:checked + label.att  {background:#FEF9E7;border-color:#9A6700;color:#9A6700}
+.sem-opt input:checked + label.crit {background:#FADBD8;border-color:#A93226;color:#A93226}
+.sem-opt label.ok  {color:#1E8449}
+.sem-opt label.att {color:#9A6700}
+.sem-opt label.crit{color:#A93226}
+.sem-label{font-size:13px;font-weight:700;color:#1F3864;margin-bottom:6px}
+
+/* ═══════════════ CHECKLIST ═══════════════ */
+.chk-table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px}
+.chk-table th{background:#2563A8;color:#fff;padding:7px 8px;text-align:center;font-size:12px;white-space:nowrap}
+.chk-table th:first-child{text-align:left}
+.chk-table .sub-hdr td{background:#DCE7F7;color:#1F3864;font-weight:700;padding:6px 10px;font-size:12px}
+.chk-table td{border:1px solid #e0e8f4;padding:0;vertical-align:middle}
+.chk-table td:first-child{padding:7px 10px;font-size:13px;line-height:1.35}
+.chk-table td.mark-cell{text-align:center;width:48px}
+.chk-table tr:nth-child(even):not(.sub-hdr) td{background:#f7f9fc}
+.chk-table tr:nth-child(odd):not(.sub-hdr) td{background:#fff}
+.mark-radio{display:none}
+.mark-btn{display:flex;align-items:center;justify-content:center;width:38px;height:36px;
+  margin:0 auto;border-radius:5px;border:1.5px solid #ccd;cursor:pointer;font-size:14px;
+  transition:all .15s;user-select:none;background:#f5f5f5}
+.mark-radio:checked + .mark-btn.ok   {background:#D5F5E3;border-color:#1E8449;color:#1E8449;font-weight:700}
+.mark-radio:checked + .mark-btn.att  {background:#FEF9E7;border-color:#9A6700;color:#9A6700;font-weight:700}
+.mark-radio:checked + .mark-btn.crit {background:#FADBD8;border-color:#A93226;color:#A93226;font-weight:700}
+.mark-radio:checked + .mark-btn.ni   {background:#eee;border-color:#888;color:#666;font-weight:700}
+
+/* ═══════════════ CRITICITÀ ═══════════════ */
+.crit-block{margin-bottom:14px}
+.crit-block label{font-size:13px;font-weight:700;color:#1F3864;display:block;margin-bottom:5px}
+.crit-row{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}
+.crit-num{font-size:13px;font-weight:700;color:#2563A8;padding-top:9px;min-width:22px}
+.crit-row textarea{flex:1;border:1.5px solid #c8d4e8;border-radius:6px;padding:8px 10px;
+  font-size:13px;font-family:Arial,sans-serif;resize:none;min-height:40px;outline:none}
+.crit-row textarea:focus{border-color:#2563A8}
+
+/* ═══════════════ NOTE BOX ═══════════════ */
+.note-box{margin-bottom:16px}
+.note-box label{font-size:13px;font-weight:700;color:#1F3864;display:block;margin-bottom:5px}
+.note-box textarea{width:100%;border:1.5px solid #c8d4e8;border-radius:6px;padding:10px 12px;
+  font-size:13px;font-family:Arial,sans-serif;resize:vertical;min-height:80px;outline:none}
+.note-box textarea:focus{border-color:#2563A8}
+
+/* ═══════════════ RIEPILOGO STEP ═══════════════ */
+#step-riepilogo .riq-block{background:#f7f9fc;border:1.5px solid #dce7f7;border-radius:8px;
+  padding:14px 16px;margin-bottom:12px}
+#step-riepilogo .riq-block h3{font-size:14px;font-weight:700;color:#1F3864;margin-bottom:8px}
+#step-riepilogo .sem-badge{display:inline-block;padding:3px 10px;border-radius:4px;
+  font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle}
+.badge-ok   {background:#D5F5E3;color:#1E8449}
+.badge-att  {background:#FEF9E7;color:#9A6700}
+.badge-crit {background:#FADBD8;color:#A93226}
+.badge-nd   {background:#eee;color:#888}
+.riq-list{font-size:13px;color:#333;line-height:1.6}
+.riq-list li{margin-bottom:3px}
+
+/* ═══════════════ NAV BUTTONS ═══════════════ */
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:640px;background:#fff;border-top:1px solid #e0e8f4;
+  display:flex;gap:8px;padding:10px 16px;z-index:100}
+.btn{flex:1;padding:12px 8px;border:none;border-radius:8px;font-size:14px;
+  font-weight:700;cursor:pointer;font-family:Arial,sans-serif;transition:opacity .15s;line-height:1.2}
+.btn:active{opacity:.8}
+#btn-back{background:#e8edf5;color:#1F3864}
+#btn-next{background:#2563A8;color:#fff}
+#btn-pdf {background:#1F3864;color:#fff;display:none}
+
+/* azione finale nel riepilogo */
+.action-row{display:flex;gap:10px;margin-bottom:16px}
+.action-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;padding:16px 10px;border:none;border-radius:12px;cursor:pointer;
+  font-family:Arial,sans-serif;font-weight:700;font-size:14px;line-height:1.2;transition:opacity .15s}
+.action-btn:active{opacity:.75}
+.action-btn span{font-size:26px}
+.btn-pdf-act  {background:#1F3864;color:#fff}
+.btn-share-act{background:#25D366;color:#fff}
+
+/* ═══════════════ PRINT STYLES ═══════════════ */
+@media print {
+  body{background:#fff;font-size:11pt}
+  #shell{max-width:none;box-shadow:none}
+  #topbar,#progress-wrap,#nav,#step-label,
+  .btn,.step:not(.active),#step-riepilogo .edit-hint{display:none!important}
+  #content{padding:0;overflow:visible}
+  #step-riepilogo{display:block!important}
+
+  .print-only{display:block!important}
+  .print-header{margin-bottom:18pt}
+  .print-header h1{font-size:18pt;color:#1F3864;font-weight:700}
+  .print-header p{font-size:10pt;color:#555;margin-top:4pt}
+
+  .print-section{margin-bottom:14pt;page-break-inside:avoid}
+  .print-section h2{font-size:12pt;font-weight:700;color:#fff;background:#1F3864;
+    padding:5pt 10pt;margin-bottom:6pt;border-radius:3pt}
+  .print-section h3{font-size:11pt;font-weight:700;color:#1F3864;margin-bottom:4pt}
+  .print-table{width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:8pt}
+  .print-table th{background:#2563A8;color:#fff;padding:4pt 6pt;font-size:9pt}
+  .print-table td{border:0.5pt solid #c0c8d8;padding:4pt 6pt;vertical-align:top}
+  .print-table .sub-h td{background:#DCE7F7;color:#1F3864;font-weight:700;font-size:9pt}
+  .print-table tr:nth-child(even) td{background:#f7f9fc}
+  .print-mark{text-align:center;font-weight:700;font-size:10pt}
+  .p-ok   {color:#1E8449}.p-att{color:#9A6700}.p-crit{color:#A93226}.p-ni{color:#888}
+  .print-crit{background:#fef5f5;border-left:3pt solid #A93226;padding:5pt 8pt;
+    font-size:10pt;margin-bottom:4pt;border-radius:2pt}
+  .print-note{border:0.5pt solid #c8d4e8;border-radius:3pt;padding:5pt 8pt;
+    font-size:10pt;margin-bottom:4pt;white-space:pre-wrap}
+  .sem-block{font-size:11pt;font-weight:700;padding:4pt 10pt;border-radius:4pt;
+    display:inline-block;margin-bottom:6pt}
+  .firma-row{display:flex;gap:30pt;margin-top:16pt}
+  .firma-cell{flex:1;border-top:0.5pt solid #888;padding-top:5pt;font-size:10pt}
+}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<div id="shell">
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <h1>Scheda Sopralluogo Immediata</h1>
+  <p>Progetto EDB VVF – Fase 5A  ·  T.O. S.r.l. / eFM 20102.19</p>
+</div>
+<div id="progress-wrap">
+  <div id="progress-track"><div id="progress-fill" style="width:17%"></div></div>
+  <div id="step-label">Passo 1 di 6 — Dati del sito</div>
+</div>
+
+<div id="content">
+
+<!-- ══════════ STEP 0: ANAGRAFICA ══════════ -->
+<div class="step active" id="step-0">
+  <div class="sec-hdr"><h2>📋 Dati del sito e del sopralluogo</h2></div>
+
+  <div class="field-row">
+    <div class="field"><label>Codice EDB</label><input type="text" id="cod_edb" placeholder="es. EDB 114"></div>
+    <div class="field"><label>Data sopralluogo</label><input type="date" id="data_sopr"></div>
+  </div>
+  <div class="field"><label>Nome / Comune edificio</label><input type="text" id="nome_sito" placeholder="es. Pomezia – loc. Piscinella"></div>
+  <div class="field"><label>Indirizzo</label><input type="text" id="indirizzo" placeholder="Via/Strada, CAP, Comune (RM)"></div>
+  <div class="field-row">
+    <div class="field"><label>Tecnico rilevatore</label><input type="text" id="tecnico" placeholder="Cognome Nome"></div>
+    <div class="field"><label>Ora inizio</label><input type="text" id="ora_inizio" placeholder="es. 09:30"></div>
+  </div>
+  <div class="field"><label>Referente in sito</label><input type="text" id="referente" placeholder="Nome e ruolo (se comunicato)"></div>
+  <div class="field"><label>Note accesso / Condizioni sopralluogo</label>
+    <textarea id="note_accesso" placeholder="es. Attività in corso, accesso parziale ad alcune aree…"></textarea></div>
+</div>
+
+<!-- ══════════ STEP 1: ELETTRICO ══════════ -->
+<div class="step" id="step-1">
+  <div class="sec-hdr">
+    <h2>⚡ Impianti Elettrici</h2>
+    <p>TI.02–07, 09, 18, 21  ·  Cap. 4.1–4.2 relazione</p>
+  </div>
+
+  <p class="sem-label">Valutazione complessiva sezione:</p>
+  <div class="semaforo">
+    <div class="sem-opt"><input type="radio" name="sem_ele" id="se_ok"   value="ok">  <label for="se_ok"   class="ok">✓ Regolare</label></div>
+    <div class="sem-opt"><input type="radio" name="sem_ele" id="se_att"  value="att"> <label for="se_att"  class="att">! Attenzione</label></div>
+    <div class="sem-opt"><input type="radio" name="sem_ele" id="se_crit" value="crit"><label for="se_crit" class="crit">✗ Critico</label></div>
+  </div>
+
+  <table class="chk-table">
+    <thead><tr><th>Elemento</th><th>✓</th><th>!</th><th>✗</th><th>N.I.</th></tr></thead>
+    <tbody id="chk-ele"></tbody>
+  </table>
+
+  <div class="crit-block">
+    <label>Macro criticità rilevate (elettrico)</label>
+    <div id="crit-ele"></div>
+  </div>
+</div>
+
+<!-- ══════════ STEP 2: MECCANICO ══════════ -->
+<div class="step" id="step-2">
+  <div class="sec-hdr">
+    <h2>🔧 Impianti Meccanici</h2>
+    <p>HVAC · Gas · Idrico · Elevatori · Chiusure  ·  Cap. 4.3–4.6</p>
+  </div>
+
+  <p class="sem-label">Valutazione complessiva sezione:</p>
+  <div class="semaforo">
+    <div class="sem-opt"><input type="radio" name="sem_mec" id="sm_ok"   value="ok">  <label for="sm_ok"   class="ok">✓ Regolare</label></div>
+    <div class="sem-opt"><input type="radio" name="sem_mec" id="sm_att"  value="att"> <label for="sm_att"  class="att">! Attenzione</label></div>
+    <div class="sem-opt"><input type="radio" name="sem_mec" id="sm_crit" value="crit"><label for="sm_crit" class="crit">✗ Critico</label></div>
+  </div>
+
+  <table class="chk-table">
+    <thead><tr><th>Elemento</th><th>✓</th><th>!</th><th>✗</th><th>N.I.</th></tr></thead>
+    <tbody id="chk-mec"></tbody>
+  </table>
+
+  <div class="crit-block">
+    <label>Macro criticità rilevate (meccanico)</label>
+    <div id="crit-mec"></div>
+  </div>
+</div>
+
+<!-- ══════════ STEP 3: ANTINCENDIO ══════════ -->
+<div class="step" id="step-3">
+  <div class="sec-hdr">
+    <h2>🔥 Prevenzione Incendi</h2>
+    <p>PI.02–08 (attiva) · PI.10–13 (passiva)  ·  Cap. 4.8–4.9</p>
+  </div>
+
+  <p class="sem-label">Valutazione complessiva sezione:</p>
+  <div class="semaforo">
+    <div class="sem-opt"><input type="radio" name="sem_ai" id="sa_ok"   value="ok">  <label for="sa_ok"   class="ok">✓ Regolare</label></div>
+    <div class="sem-opt"><input type="radio" name="sem_ai" id="sa_att"  value="att"> <label for="sa_att"  class="att">! Attenzione</label></div>
+    <div class="sem-opt"><input type="radio" name="sem_ai" id="sa_crit" value="crit"><label for="sa_crit" class="crit">✗ Critico</label></div>
+  </div>
+
+  <table class="chk-table">
+    <thead><tr><th>Elemento</th><th>✓</th><th>!</th><th>✗</th><th>N.I.</th></tr></thead>
+    <tbody id="chk-ai"></tbody>
+  </table>
+
+  <div class="crit-block">
+    <label>Macro criticità rilevate (antincendio)</label>
+    <div id="crit-ai"></div>
+  </div>
+</div>
+
+<!-- ══════════ STEP 4: NOTE & DWG ══════════ -->
+<div class="step" id="step-4">
+  <div class="sec-hdr">
+    <h2>📝 Note, DWG e Prossimi passi</h2>
+  </div>
+
+  <div class="note-box">
+    <label>Rispondenza architettonica – stato di fatto vs. DWG/planimetrie</label>
+    <textarea id="note_dwg" rows="4" placeholder="Es: piano interrato non in planimetria, stecca bagni assente, schema cabina MT obsoleto…"></textarea>
+  </div>
+  <div class="note-box">
+    <label>Note libere / Elementi non ispezionati</label>
+    <textarea id="note_libere" rows="4" placeholder="Piani non rilevati, accesso negato, attività in corso, aree da completare…"></textarea>
+  </div>
+  <div class="note-box">
+    <label>Prossimi passi / Accessi richiesti</label>
+    <textarea id="note_passi" rows="4" placeholder="Es: 1. Accesso atti VVF — 2. Rientro con planimetria interrato — 3. Redazione relazione entro…"></textarea>
+  </div>
+</div>
+
+<!-- ══════════ STEP 5: RIEPILOGO + PDF ══════════ -->
+<div class="step" id="step-riepilogo">
+
+  <!-- TASTI AZIONE -->
+  <div class="action-row">
+    <button class="action-btn btn-share-act" onclick="condividi()">
+      <span>📤</span>Condividi
+    </button>
+    <button class="action-btn btn-pdf-act" onclick="scaricaPDF()">
+      <span>🖨</span>Stampa / PDF
+    </button>
+  </div>
+
+  <!-- VERSIONE SCHERMO -->
+  <div class="edit-hint" style="background:#fffde7;border:1.5px solid #f9a825;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#5a3e00">
+    <strong>✅ Sopralluogo completato.</strong><br>Verifica il riepilogo qui sotto. Usa <strong>Condividi</strong> per mandare via WhatsApp o email, o <strong>Stampa / PDF</strong> per salvare.
+  </div>
+
+  <div class="riq-block" id="riq-anagrafica">
+    <h3>Dati del sito</h3>
+    <div class="riq-list" id="riq-ana-content"></div>
+  </div>
+
+  <div class="riq-block">
+    <h3>Sintesi esiti</h3>
+    <div id="riq-sintesi" style="font-size:14px;line-height:2"></div>
+  </div>
+
+  <div class="riq-block" id="riq-ele-block">
+    <h3>Impianti elettrici</h3>
+    <div id="riq-ele-content"></div>
+  </div>
+  <div class="riq-block" id="riq-mec-block">
+    <h3>Impianti meccanici</h3>
+    <div id="riq-mec-content"></div>
+  </div>
+  <div class="riq-block" id="riq-ai-block">
+    <h3>Prevenzione incendi</h3>
+    <div id="riq-ai-content"></div>
+  </div>
+  <div class="riq-block" id="riq-note-block">
+    <h3>Note e prossimi passi</h3>
+    <div id="riq-note-content" style="font-size:13px;line-height:1.6;white-space:pre-wrap"></div>
+  </div>
+
+  <!-- ══ PRINT-ONLY: scheda formattata ══ -->
+  <div class="print-only" id="print-sheet"></div>
+
+</div><!-- /step-riepilogo -->
+
+</div><!-- /content -->
+
+<!-- BOTTOM NAV -->
+<div id="nav">
+  <button class="btn" id="btn-back" onclick="goBack()">← Indietro</button>
+  <button class="btn" id="btn-next" onclick="goNext()">Avanti →</button>
+  <button class="btn" id="btn-pdf"  onclick="scaricaPDF()">🖨 Stampa / PDF</button>
+</div>
+
+</div><!-- /shell -->
+
+<script>
+// ═══════════════════════════════════════════════════
+// CHECKLIST DEFINITIONS
+// ═══════════════════════════════════════════════════
+const CHK = {
+  ele:[
+    {id:'e1', label:'Quadro generale (QGBT) e quadri elettrici secondari – apertura, stato, schema a bordo'},
+    {id:'e2', label:'Illuminazione di sicurezza sulle vie di esodo – corpi illuminanti, autonomia'},
+    {id:'e3', label:'Impianto di terra e protezione contro le scariche atmosferiche (LPS)'},
+    {id:'e4', label:'UPS / Gruppo Elettrogeno – stato, prova automatica, serbatoio carburante'},
+    {id:'e5', label:'Conformità DM 37/08: DICO / DIRI presente e corrispondente allo stato dei luoghi'},
+    {id:'e6', label:'Protezione differenziale (RCD) – circuiti dotati di differenziale adeguato'},
+    {id:'e7', label:'Interventi conduttore post 01/01/2020 (box, wall-box, linee aggiuntive) – identificati'},
+  ],
+  mec:[
+    {id:'m1', label:'HVAC: UTA, roof-top, split, bruciatori, generatori termici – targhe, gas, stato'},
+    {id:'m2', label:'Impianto gas – valvola generale accessibile, aerazioni, segnaletica'},
+    {id:'m3', label:'Impianto idrico: autoclave, serbatoi, pompe di sollevamento – stato e pressione'},
+    {id:'m4', label:'Ascensori e montacarichi – matricola, libretto disponibile, marcatura CE'},
+    {id:'m5', label:'Cancelli, portoni, serrande motorizzate – apertura di emergenza funzionante'},
+    {id:'m6', label:'Impianti speciali (antintrusione, TVCC, BMS) – centrale funzionante'},
+  ],
+  ai:[
+    {sub:true, label:'IMPIANTI ATTIVI'},
+    {id:'a1', label:'Sistema sprinkler – teste integre, valvole aperte, manometri in pressione'},
+    {id:'a2', label:'Idranti e naspi – pressione, cassette, tubazioni, attacchi motopompa'},
+    {id:'a3', label:'Riserva idrica e gruppo di pompaggio antincendio – volume, gruppo pompe'},
+    {id:'a4', label:'Sistema IRAI / Rivelazione automatica incendio – centrale, funzionamento, zone'},
+    {id:'a5', label:'EFC – Evacuatori di fumo e calore – integrità cupole, apertura manuale/automatica'},
+    {sub:true, label:'PROTEZIONE PASSIVA'},
+    {id:'a6', label:'Porte e serrande tagliafuoco REI – targhette, cerniere, chiudiporta, integrità'},
+    {id:'a7', label:'Uscite di sicurezza – sgombro, maniglioni antipanico, apertura verso esodo'},
+    {id:'a8', label:'Compartimentazioni – attraversamenti sigillati, pareti REI integre'},
+    {id:'a9', label:'Segnaletica di emergenza – vie di esodo, uscite, estintori, pulsanti allarme'},
+    {sub:true, label:'DOCUMENTAZIONE VVF'},
+    {id:'a10', label:'CPI / SCIA antincendio – in corso di validità e corrispondente all\'uso attuale'},
+    {id:'a11', label:'Piano di emergenza ed evacuazione – presente, aggiornato, affisso'},
+  ],
+};
+
+const MARKS = {ok:'✓',att:'⚠',crit:'✗',ni:'—'};
+const MARK_LABEL = {ok:'OK',att:'ATT.',crit:'CRIT.','':'N.I.'};
+
+// ═══════════════════════════════════════════════════
+// BUILD CHECKLIST TABLES
+// ═══════════════════════════════════════════════════
+function buildChecklist(tbody_id, section){
+  const tb = document.getElementById(tbody_id);
+  CHK[section].forEach(item=>{
+    const tr = document.createElement('tr');
+    if(item.sub){
+      tr.className='sub-hdr';
+      tr.innerHTML=`<td colspan="5">${item.label}</td>`;
+    } else {
+      tr.innerHTML=`<td>${item.label}</td>`+
+        ['ok','att','crit','ni'].map(m=>`
+          <td class="mark-cell">
+            <input type="radio" class="mark-radio" name="${item.id}" id="${item.id}_${m}" value="${m}">
+            <label for="${item.id}_${m}" class="mark-btn ${m}">${MARKS[m]||'–'}</label>
+          </td>`).join('');
+    }
+    tb.appendChild(tr);
+  });
+}
+
+function buildCrits(container_id, n, section){
+  const c = document.getElementById(container_id);
+  for(let i=1;i<=n;i++){
+    const row = document.createElement('div');
+    row.className='crit-row';
+    row.innerHTML=`<span class="crit-num">${i}.</span>
+      <textarea id="crit_${section}_${i}" placeholder="Descrizione criticità ${i}…" rows="2"></textarea>`;
+    c.appendChild(row);
+  }
+}
+
+buildChecklist('chk-ele','ele'); buildCrits('crit-ele',5,'ele');
+buildChecklist('chk-mec','mec'); buildCrits('crit-mec',4,'mec');
+buildChecklist('chk-ai', 'ai');  buildCrits('crit-ai', 5,'ai');
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+let currentStep = 0;
+const TOTAL = 6;
+const STEP_LABELS = [
+  'Passo 1 di 6 — Dati del sito',
+  'Passo 2 di 6 — Impianti elettrici',
+  'Passo 3 di 6 — Impianti meccanici',
+  'Passo 4 di 6 — Prevenzione incendi',
+  'Passo 5 di 6 — Note e DWG',
+  'Passo 6 di 6 — Riepilogo',
+];
+const STEP_IDS = ['step-0','step-1','step-2','step-3','step-4','step-riepilogo'];
+
+function showStep(n){
+  STEP_IDS.forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(STEP_IDS[n]).classList.add('active');
+  document.getElementById('progress-fill').style.width = ((n+1)/TOTAL*100)+'%';
+  document.getElementById('step-label').textContent = STEP_LABELS[n];
+  document.getElementById('btn-back').style.display = n===0?'none':'';
+  document.getElementById('btn-next').style.display = n===TOTAL-1?'none':'';
+  document.getElementById('btn-pdf').style.display  = n===TOTAL-1?'':'none';
+  if(n===TOTAL-1) buildRiepilogo();
+  document.getElementById('content').scrollTop=0;
+}
+
+function goNext(){
+  if(currentStep < TOTAL-1){ currentStep++; showStep(currentStep); }
+}
+function goBack(){
+  if(currentStep > 0){ currentStep--; showStep(currentStep); }
+}
+
+showStep(0);
+
+// ═══════════════════════════════════════════════════
+// DATA HELPERS
+// ═══════════════════════════════════════════════════
+function val(id){ const el=document.getElementById(id); return el?el.value.trim():''; }
+function getSem(name){ const r=document.querySelector(`input[name="${name}"]:checked`); return r?r.value:''; }
+function getMarks(section){
+  const out={};
+  CHK[section].filter(i=>!i.sub).forEach(item=>{
+    const r=document.querySelector(`input[name="${item.id}"]:checked`);
+    out[item.id]=r?r.value:'';
+  });
+  return out;
+}
+function getCrits(section, n){
+  const out=[];
+  for(let i=1;i<=n;i++){ const t=val(`crit_${section}_${i}`); if(t) out.push(t); }
+  return out;
+}
+
+function semBadge(v){
+  if(v==='ok')   return '<span class="sem-badge badge-ok">✓ Regolare</span>';
+  if(v==='att')  return '<span class="sem-badge badge-att">! Attenzione</span>';
+  if(v==='crit') return '<span class="sem-badge badge-crit">✗ Critico</span>';
+  return '<span class="sem-badge badge-nd">— n.d.</span>';
+}
+
+// ═══════════════════════════════════════════════════
+// RIEPILOGO (schermo)
+// ═══════════════════════════════════════════════════
+function buildRiepilogo(){
+  // anagrafica
+  const fields=[
+    ['Codice EDB', val('cod_edb')],
+    ['Data sopralluogo', val('data_sopr')],
+    ['Edificio / Comune', val('nome_sito')],
+    ['Indirizzo', val('indirizzo')],
+    ['Tecnico', val('tecnico')],
+    ['Referente in sito', val('referente')],
+  ];
+  document.getElementById('riq-ana-content').innerHTML =
+    fields.map(([k,v])=>`<div><strong>${k}:</strong> ${v||'<em style="color:#aaa">—</em>'}</div>`).join('');
+
+  // sintesi
+  const semVals={ele:getSem('sem_ele'),mec:getSem('sem_mec'),ai:getSem('sem_ai')};
+  const sections=[['⚡ Impianti elettrici','ele'],['🔧 Impianti meccanici','mec'],['🔥 Prevenzione incendi','ai']];
+  document.getElementById('riq-sintesi').innerHTML =
+    sections.map(([lbl,k])=>`<div>${lbl}: ${semBadge(semVals[k])}</div>`).join('');
+
+  // sezioni
+  buildRiqSection('riq-ele-content','ele',5);
+  buildRiqSection('riq-mec-content','mec',4);
+  buildRiqSection('riq-ai-content', 'ai', 5);
+
+  // note
+  const noteHtml=[
+    val('note_dwg')   ? `<strong>Rispondenza DWG:</strong>\n${val('note_dwg')}` :'',
+    val('note_libere')? `<strong>Note libere:</strong>\n${val('note_libere')}`  :'',
+    val('note_passi') ? `<strong>Prossimi passi:</strong>\n${val('note_passi')}` :'',
+  ].filter(Boolean).join('\n\n');
+  document.getElementById('riq-note-content').textContent = noteHtml || '—';
+
+  // build print sheet
+  buildPrintSheet(semVals);
+}
+
+function buildRiqSection(elId, section, nCrit){
+  const marks=getMarks(section);
+  const crits=getCrits(section, nCrit);
+  const lines = CHK[section].filter(i=>!i.sub).map(item=>{
+    const m=marks[item.id];
+    const lbl=m?({ok:'✓ OK',att:'⚠ ATT.',crit:'✗ CRIT.',ni:'N.I.'}[m]):'—';
+    const col=m?({ok:'#1E8449',att:'#9A6700',crit:'#A93226',ni:'#888'}[m]):'#aaa';
+    return `<div style="font-size:13px;padding:3px 0;border-bottom:1px solid #eee">
+      <span style="color:${col};font-weight:700;min-width:70px;display:inline-block">${lbl}</span>
+      ${item.label}</div>`;
+  }).join('');
+  const critHtml = crits.length
+    ? crits.map((c,i)=>`<div style="font-size:13px;margin-top:4px"><strong>${i+1}.</strong> ${c}</div>`).join('')
+    : '';
+  document.getElementById(elId).innerHTML = lines +
+    (critHtml?`<div style="margin-top:10px;font-weight:700;font-size:13px;color:#1F3864">Criticità:</div>${critHtml}`:'');
+}
+
+// ═══════════════════════════════════════════════════
+// PRINT SHEET (nascosta a schermo, visibile in stampa)
+// ═══════════════════════════════════════════════════
+function buildPrintSheet(semVals){
+  const semLabel={ok:'✓ REGOLARE',att:'! ATTENZIONE',crit:'✗ CRITICO','':'n.d.'};
+  const semStyle={ok:'background:#D5F5E3;color:#1E8449',att:'background:#FEF9E7;color:#9A6700',crit:'background:#FADBD8;color:#A93226','':'background:#eee;color:#888'};
+
+  function chkTableHtml(section){
+    return `<table class="print-table">
+      <thead><tr><th style="text-align:left">Elemento</th><th>✓ OK</th><th>! ATT.</th><th>✗ CRIT.</th><th>N.I.</th></tr></thead>
+      <tbody>${CHK[section].map(item=>{
+        if(item.sub) return `<tr class="sub-h"><td colspan="5">${item.label}</td></tr>`;
+        const r=document.querySelector(`input[name="${item.id}"]:checked`);
+        const m=r?r.value:'';
+        return `<tr><td>${item.label}</td>`+
+          ['ok','att','crit','ni'].map(k=>{
+            const sym=k==='ok'?'✓':k==='att'?'⚠':k==='crit'?'✗':'—';
+            const sel=(m===k)||(m===''&&k==='ni'&&false);
+            const col=k==='ok'?'p-ok':k==='att'?'p-att':k==='crit'?'p-crit':'p-ni';
+            return `<td class="print-mark"><span class="${m===k?col:''}">${m===k?sym:'·'}</span></td>`;
+          }).join('')+'</tr>';
+      }).join('')}</tbody></table>`;
+  }
+
+  function critHtml(section, n){
+    const items=getCrits(section,n);
+    if(!items.length) return '<p style="font-size:10pt;color:#888;font-style:italic">Nessuna criticità inserita.</p>';
+    return items.map((c,i)=>`<div class="print-crit"><strong>${i+1}.</strong> ${c}</div>`).join('');
+  }
+
+  const today = new Date().toLocaleDateString('it-IT');
+
+  document.getElementById('print-sheet').innerHTML = `
+    <div class="print-header">
+      <h1>SCHEDA DI SOPRALLUOGO IMMEDIATA</h1>
+      <p>Progetto EDB VVF – Fase 5A Technical Compliance Assessment  ·  T.O. S.r.l. / eFM 20102.19</p>
+      <p style="margin-top:4pt;padding:4pt 8pt;background:#fffde7;border-radius:3pt;font-size:9pt;color:#5a3e00">
+        Documento compilato tramite form digitale il ${today}</p>
+    </div>
+
+    <div class="print-section">
+      <h2>DATI DEL SITO</h2>
+      <table class="print-table">
+        ${[['Codice EDB',val('cod_edb')],['Data sopralluogo',val('data_sopr')],
+           ['Edificio / Comune',val('nome_sito')],['Indirizzo',val('indirizzo')],
+           ['Tecnico rilevatore',val('tecnico')+' — Ora inizio: '+(val('ora_inizio')||'n.d.')],
+           ['Referente in sito',val('referente')||'Non comunicato'],
+           ['Note accesso',val('note_accesso')||'—']
+          ].map(([k,v])=>`<tr><td style="font-weight:700;width:35%">${k}</td><td>${v||'—'}</td></tr>`).join('')}
+      </table>
+    </div>
+
+    <div class="print-section">
+      <h2>SINTESI ESITI</h2>
+      <table class="print-table">
+        <thead><tr><th>Macro-categoria</th><th>Esito</th></tr></thead>
+        <tbody>
+          <tr><td>Impianti elettrici</td>
+              <td><span class="sem-block" style="${semStyle[semVals.ele]}">${semLabel[semVals.ele]}</span></td></tr>
+          <tr><td>Impianti meccanici</td>
+              <td><span class="sem-block" style="${semStyle[semVals.mec]}">${semLabel[semVals.mec]}</span></td></tr>
+          <tr><td>Prevenzione incendi</td>
+              <td><span class="sem-block" style="${semStyle[semVals.ai]}">${semLabel[semVals.ai]}</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="print-section">
+      <h2>1. IMPIANTI ELETTRICI</h2>
+      ${chkTableHtml('ele')}
+      <h3>Macro criticità</h3>${critHtml('ele',5)}
+    </div>
+
+    <div class="print-section">
+      <h2>2. IMPIANTI MECCANICI</h2>
+      ${chkTableHtml('mec')}
+      <h3>Macro criticità</h3>${critHtml('mec',4)}
+    </div>
+
+    <div class="print-section">
+      <h2>3. PREVENZIONE INCENDI</h2>
+      ${chkTableHtml('ai')}
+      <h3>Macro criticità</h3>${critHtml('ai',5)}
+    </div>
+
+    <div class="print-section">
+      <h2>NOTE E PROSSIMI PASSI</h2>
+      ${val('note_dwg')   ? `<h3>Rispondenza architettonica – stato di fatto vs. DWG</h3><div class="print-note">${val('note_dwg')}</div>` : ''}
+      ${val('note_libere')? `<h3>Note libere / Elementi non ispezionati</h3><div class="print-note">${val('note_libere')}</div>` : ''}
+      ${val('note_passi') ? `<h3>Prossimi passi / Accessi richiesti</h3><div class="print-note">${val('note_passi')}</div>` : ''}
+    </div>
+
+    <div class="firma-row">
+      <div class="firma-cell">Compilato da: <strong>${val('tecnico')||'_______________'}</strong></div>
+      <div class="firma-cell">Data: <strong>${val('data_sopr')||today}</strong></div>
+      <div class="firma-cell">Verificato da (eFM): <strong>_________________</strong></div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════
+// PDF / PRINT
+// ═══════════════════════════════════════════════════
+function scaricaPDF(){
+  buildPrintSheet({ele:getSem('sem_ele'),mec:getSem('sem_mec'),ai:getSem('sem_ai')});
+  window.print();
+}
+
+// ═══════════════════════════════════════════════════
+// CONDIVIDI (WhatsApp / Mail / Share API)
+// ═══════════════════════════════════════════════════
+function generaTesto(){
+  const semLabel={ok:'Regolare ✓',att:'Attenzione ⚠',crit:'Critico ✗','':'n.d.'};
+  const se=getSem('sem_ele'), sm=getSem('sem_mec'), sa=getSem('sem_ai');
+
+  const critiEle=getCrits('ele',5);
+  const critiMec=getCrits('mec',4);
+  const critiAi =getCrits('ai', 5);
+
+  function blocc(title, sem, crits){
+    let txt=`*${title} – ${semLabel[sem]}*`;
+    if(crits.length) txt+='\n'+crits.map((c,i)=>`${i+1}. ${c}`).join('\n');
+    return txt;
+  }
+
+  const data = val('data_sopr') || new Date().toLocaleDateString('it-IT');
+  const edificio = [val('cod_edb'), val('nome_sito')].filter(Boolean).join(' – ') || 'edificio';
+
+  let txt = `📋 *Scheda sopralluogo immediata*\n`;
+  txt += `${edificio} | ${data}\n`;
+  txt += `Tecnico: ${val('tecnico')||'—'}\n\n`;
+
+  txt += blocc('Impianti elettrici', se, critiEle) + '\n\n';
+  txt += blocc('Impianti meccanici', sm, critiMec) + '\n\n';
+  txt += blocc('Prevenzione incendi', sa, critiAi) + '\n';
+
+  if(val('note_dwg'))    txt += `\n📐 *Rispondenza DWG*\n${val('note_dwg')}\n`;
+  if(val('note_libere')) txt += `\n📝 *Note*\n${val('note_libere')}\n`;
+  if(val('note_passi'))  txt += `\n➡️ *Prossimi passi*\n${val('note_passi')}\n`;
+
+  txt += `\n_Scheda eFM 20102.19 – T.O. S.r.l. EDB VVF Fase 5A_`;
+  return txt;
+}
+
+function condividi(){
+  const testo = generaTesto();
+  const edificio = [val('cod_edb'), val('nome_sito')].filter(Boolean).join(' – ') || 'Sopralluogo';
+  const data = val('data_sopr') || new Date().toLocaleDateString('it-IT');
+  const titolo = `Scheda sopralluogo ${edificio} – ${data}`;
+
+  // Web Share API (native sheet su mobile: WhatsApp, Mail, Telegram…)
+  if(navigator.share){
+    navigator.share({ title: titolo, text: testo }).catch(()=>{});
+    return;
+  }
+
+  // Fallback: menu modale
+  const testoPlain = testo.replace(/\*/g,'').replace(/_/g,'');
+  const waText   = encodeURIComponent(testo);
+  const mailSubj = encodeURIComponent(titolo);
+  const mailBody = encodeURIComponent(testoPlain);
+
+  const menu = document.createElement('div');
+  menu.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;display:flex;align-items:flex-end;justify-content:center';
+  const box = document.createElement('div');
+  box.style.cssText='background:#fff;border-radius:16px 16px 0 0;padding:24px 20px 40px;width:100%;max-width:640px';
+  box.innerHTML=`
+    <div style="font-weight:700;font-size:16px;color:#1F3864;margin-bottom:18px">Condividi scheda</div>
+    <button id="wa-btn"   style="display:flex;align-items:center;gap:12px;padding:16px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:700;font-size:15px;width:100%;cursor:pointer;margin-bottom:10px;font-family:Arial,sans-serif">
+      <span style="font-size:24px">💬</span> WhatsApp
+    </button>
+    <button id="mail-btn" style="display:flex;align-items:center;gap:12px;padding:16px;background:#2563A8;color:#fff;border:none;border-radius:10px;font-weight:700;font-size:15px;width:100%;cursor:pointer;margin-bottom:10px;font-family:Arial,sans-serif">
+      <span style="font-size:24px">✉️</span> Email
+    </button>
+    <button id="copy-btn" style="display:flex;align-items:center;gap:12px;padding:16px;background:#e8edf5;color:#1F3864;border:none;border-radius:10px;font-weight:700;font-size:15px;width:100%;cursor:pointer;margin-bottom:16px;font-family:Arial,sans-serif">
+      <span style="font-size:24px">📋</span> Copia testo
+    </button>
+    <button id="close-btn" style="width:100%;padding:14px;border:none;border-radius:10px;background:#f0f0f0;color:#555;font-size:15px;cursor:pointer;font-family:Arial,sans-serif">Annulla</button>
+  `;
+  menu.appendChild(box);
+  document.body.appendChild(menu);
+
+  function chiudi(){ document.body.removeChild(menu); }
+
+  box.querySelector('#wa-btn').onclick = function(){
+    chiudi();
+    window.location.href = 'whatsapp://send?text=' + waText;
+  };
+  box.querySelector('#mail-btn').onclick = function(){
+    chiudi();
+    window.location.href = 'mailto:?subject=' + mailSubj + '&body=' + mailBody;
+  };
+  box.querySelector('#copy-btn').onclick = function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(testoPlain).then(()=>{
+        box.querySelector('#copy-btn').innerHTML='<span style="font-size:24px">✅</span> Copiato!';
+        setTimeout(chiudi, 900);
+      });
+    } else {
+      // fallback: textarea selezionabile
+      const ta = document.createElement('textarea');
+      ta.value = testoPlain;
+      ta.style.cssText='position:fixed;top:0;left:0;width:100%;height:200px;z-index:9999;font-size:14px;padding:12px';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      box.querySelector('#copy-btn').innerHTML='<span style="font-size:24px">📋</span> Seleziona e copia ↑';
+    }
+  };
+  box.querySelector('#close-btn').onclick = chiudi;
+  menu.onclick = (e)=>{ if(e.target===menu) chiudi(); };
+}
+</script>
+</body>
+</html>
