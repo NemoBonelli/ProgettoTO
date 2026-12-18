@@ -38,9 +38,12 @@ button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:12px;max-width:1240px;margin:auto}
 .brand img{height:44px;width:auto;flex:none}
 .brand h1{font-size:22px}
+.man{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:var(--bg)}
+.man:hover{border-color:var(--ink)}
+@media(max-width:420px){.man{padding:6px 8px;font-size:13px;flex-direction:column;gap:2px;min-width:56px}}
 .brand .site{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
 .panel{background:var(--band);color:#eef0f3;border-radius:16px;padding:12px;max-width:1240px;margin:12px auto 0}
-.lights{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.lights{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .lt{background:#26282e;border-radius:12px;padding:8px 2px;border:0;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:64px}
 .lt .bulb{width:28px;aspect-ratio:1;border-radius:50%;background:#3a3d45;box-shadow:inset 0 -3px 6px #0006}
 .lt[data-s=R] .bulb{background:var(--R);box-shadow:0 0 14px var(--R)}
@@ -58,7 +61,7 @@ button{cursor:pointer}
 @media(min-width:720px){.top{padding:16px max(4vw,16px) 18px}.brand img{height:58px}.brand h1{font-size:32px}.brand .site{font-size:15px}.panel{padding:16px}.lights{gap:8px}.lt{align-items:flex-start;padding:12px 10px 10px;min-height:110px}.lt .bulb{width:38px}.lt .nm{display:block}.bar{max-width:260px}}
 </style>
 <header class="top">
-  <div class="brand"><img src="/*LOGO*/" alt="eFM – Engaging Places"><div><h1>Sintesi a caldo</h1><span class="site" id="siteLine">Nuovo sopralluogo · scegli il codice edificio</span></div></div>
+  <div class="brand"><img src="/*LOGO*/" alt="eFM – Engaging Places"><div><h1>Sintesi a caldo</h1><span class="site" id="siteLine">Nuovo sopralluogo · scegli il codice edificio</span></div><a class="man" id="manLink" href="https://claude.ai/artifact/SkGPsuAUNGyAt4VntYU4dj" target="_blank" rel="noopener" title="Apri il manuale d'uso"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg><span>Manuale</span></a></div>
   <div class="panel">
     <div class="lights" id="lights"></div>
     <div class="ovr"><span class="pill" id="ovPill">Checklist da compilare</span><span class="bar"><i id="prog" style="width:0"></i></span><span id="progT" style="color:#b9bec8;font-size:13px"></span></div>
@@ -90,6 +93,7 @@ textarea{min-height:70px;resize:vertical}
   <button role="tab" data-tab="check" aria-selected="true">Checklist</button>
   <button role="tab" data-tab="rep" aria-selected="false">Relazione</button>
   <button role="tab" data-tab="arc" aria-selected="false">Archivio</button>
+  <button role="tab" data-tab="dash" aria-selected="false">Cruscotto</button>
   <button role="tab" data-tab="f6" aria-selected="false">Fase 6</button>
   <button role="tab" data-tab="rules" aria-selected="false">Regole</button>
   <span class="save"><span class="st" id="st1"></span><button class="btn" data-act="new">Nuovo</button><button class="btn pri" data-act="save">Salva</button></span>
@@ -199,6 +203,24 @@ td.num,th.num{text-align:right;white-space:nowrap}
 .arc .b{display:flex;gap:6px;flex-wrap:wrap}
 @media(min-width:720px){.arc li{grid-template-columns:auto 1fr auto}.arc .b{justify-content:flex-end}}
 </style>
+<section id="v-dash" role="tabpanel" hidden class="arc">
+  <div class="card">
+    <h2 style="font-size:20px">Cruscotto eFM</h2>
+    <p class="hint">Tutti gli immobili del calendario con l'ultimo sopralluogo salvato da tecnici e studi: semafori, giudizio, stato di avanzamento, stima dei costi a carico della Proprietà e parcella 6A preliminare. Apri un sopralluogo per rivedere sintesi e relazione CA5A.</p>
+    <div class="qe" id="dashK" style="margin:12px 0"></div>
+    <div class="grid" id="dashF"></div>
+    <div class="acts" style="margin:12px 0"><button class="btn pri" data-act="dashxl">Riepilogo Excel (filtro)</button><button class="btn" data-act="dashparc">Parcelle 6A in Word (filtro)</button><span class="msg" id="dashMsg"></span></div>
+    <div class="scroll"><table class="stack" id="dashT"></table></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2 style="font-size:20px">Bozza di incarico allo studio</h2>
+    <p class="hint">Scegli lo studio: elenco immobili e date arrivano dal calendario. Compila anagrafica e compensi (salvati per tutti dagli Editor); i campi vuoti restano evidenziati in giallo nel Word.</p>
+    <div class="grid"><label class="f">Studio / team<select id="incStudio"></select></label></div>
+    <p class="hint" id="incN"></p>
+    <div class="grid" id="incF"></div>
+    <div class="acts" style="margin-top:12px"><button class="btn pri" data-act="inc">Bozza incarico (Word)</button><span class="msg" id="incMsg"></span></div>
+  </div>
+</section>
 <section id="v-arc" role="tabpanel" hidden class="arc">
   <div class="card">
     <h2 style="font-size:20px">Sopralluoghi salvati</h2>
@@ -395,7 +417,8 @@ $('#optEsc').onchange = e => { opts.escal = e.target.checked; keep(); renderRep(
 // ---------- tabs ----------
 function tab(t) {
   document.querySelectorAll('nav.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab===t));
-  ['check','rep','arc','f6','rules'].forEach(x => $('#v-'+x).hidden = x!==t);
+  ['check','rep','arc','dash','f6','rules'].forEach(x => { const el = $('#v-'+x); if (el) el.hidden = x!==t; });
+  if (t==='dash') renderDash();
   if (t==='rep') renderRep(); if (t==='f6') renderF6(); if (t==='rules') renderRules(); if (t==='arc') renderArc();
   if (t!=='check') scrollTo({top:0});
 }
@@ -409,8 +432,9 @@ const docId = () => { const base = ((S.ana.cod||'x')+'_'+(S.ana.data||'nd')).rep
 async function save() {
   if (!S.ana.cod) { status('Inserisci il codice edificio'); tab('check'); $('#a-cod').focus(); return; }
   const r = ev();
-  const body = { ana:S.ana, ans:S.ans, gate:S.gate, note:S.note, ovr:S.ovr, dm:S.dm||[], f6:S.f6||{}, sem:r.amb.map(a=>a.sev), overall:r.overall.sev, updated:new Date().toISOString() };
   if (!S.id) S.id = docId();
+  const cur = archive.find(a => a.id===S.id) || {};
+  const body = { ana:S.ana, ans:S.ans, gate:S.gate, note:S.note, ovr:S.ovr, dm:S.dm||[], f6:S.f6||{}, sem:r.amb.map(a=>a.sev), overall:r.overall.sev, stato:cur.stato||S.stato||'comp', statoLog:cur.statoLog||S.statoLog||[], updated:new Date().toISOString() };
   keep();
   if (!db) { status('Salvato su questo dispositivo'); dirty=false; return; }
   status('Salvataggio…');
@@ -756,8 +780,131 @@ async function exportDocx() {
   await saveFile(('20102.19-CA5A-'+cod+'-R'+rev+' Relazione '+(a.comune||'')+' BOZZA').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.docx', blob);
 }
 
+// ---------- Cruscotto eFM: riepilogo di tutti i sopralluoghi, stati, parcelle, incarichi studi ----------
+const STATI = [['comp','Compilato'],['sint','Sintesi a caldo inviata'],['rev','Revisionata eFM'],['emes','CA5A emessa'],['appr','Approvata T.O.'],['f6','Parcella 6A inviata']];
+const STL = Object.fromEntries(STATI);
+let STUDI = {}; try { STUDI = JSON.parse(localStorage.getItem('sac-studi')||'{}'); } catch(e) {}
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+function dashRows() {
+  const latest = {}; archive.forEach(d => { const c = d.ana && d.ana.cod; if (!c) return; if (!latest[c] || (d.updated||'') > (latest[c].updated||'')) latest[c] = d; });
+  const cods = [...new Set([...SITES.map(s => s.cod), ...Object.keys(latest)])];
+  return cods.map(c => {
+    const s = SITES.find(x => x.cod === c) || {}, d = latest[c];
+    const row = { cod:c, nome:(d&&d.ana.nome)||s.nome||'', comune:(d&&d.ana.comune)||s.comune||'', lotto:(d&&d.ana.lotto)||s.lotto||'', cluster:s.cluster||'', team:(d&&d.ana.tecnico)||s.tecnico||'', pian:s.data||'', data:d?d.ana.data:'', sup:(d&&d.ana.sup)||s.sup||'', doc:d, n:archive.filter(x => x.ana && x.ana.cod===c).length };
+    if (d) {
+      const T = Object.assign(blank(), JSON.parse(JSON.stringify(d)));
+      const r = evaluate(RULES, T, Object.assign({}, opts, {lst:LST})), p = parcella(r, T);
+      row.sem = r.amb.map(a => a.sev); row.g = r.overall.sev; row.stato = d.stato || 'comp';
+      row.costP = ['P','P/C'].reduce((t,k) => t + Object.values(r.costs[k]).reduce((a,b)=>a+b,0), 0);
+      row.nR = r.crit.filter(x => x.sev==='R').length; row.p6 = p.profTot; row.V = p.V; row.pDM = p.profDM; row.pL = p.profLst; row.pmo = p.pmo.off?0:p.pmo.imp; row.cme = p.cme;
+    } else { row.stato = row.pian && row.pian < today() ? 'late' : 'plan'; }
+    return row;
+  }).sort((a,b) => (a.pian||'9999').localeCompare(b.pian||'9999') || a.cod.localeCompare(b.cod));
+}
+const stLab = k => STL[k] || (k==='late' ? 'Pianificato – in ritardo' : 'Pianificato');
+function dashFilter(rows) {
+  const v = id => ($('#'+id)||{}).value || '';
+  const q = v('dQ').toLowerCase(), te = v('dTeam'), lo = v('dLotto'), st = v('dStato'), g = v('dG');
+  return rows.filter(r => (!q || (r.cod+' '+r.nome+' '+r.comune).toLowerCase().includes(q)) && (!te || r.team===te) && (!lo || r.lotto===lo) && (!st || r.stato===st) && (!g || r.g===g));
+}
+function renderDash() {
+  const all = dashRows();
+  if (!$('#dQ')) {
+    const teams = [...new Set(all.map(r => r.team).filter(Boolean))].sort(), lotti = [...new Set(all.map(r => r.lotto).filter(Boolean))].sort();
+    const sel = (id, l, o) => '<label class="f">'+l+'<select id="'+id+'"><option value="">Tutti</option>'+o+'</select></label>';
+    $('#dashF').innerHTML = '<label class="f">Cerca<input id="dQ" type="search" placeholder="Codice, comune, nome"></label>'+
+      sel('dTeam','Studio / team', teams.map(t => '<option>'+esc(t)+'</option>').join(''))+sel('dLotto','Lotto', lotti.map(t => '<option>'+esc(t)+'</option>').join(''))+
+      sel('dStato','Stato', [['plan','Pianificato'],['late','Pianificato – in ritardo'],...STATI].map(([k,l]) => '<option value="'+k+'">'+esc(l)+'</option>').join(''))+
+      sel('dG','Giudizio', ['R','G','V'].map(k => '<option value="'+k+'">'+SL[k]+'</option>').join(''));
+    $('#incStudio').innerHTML = teams.map(t => '<option>'+esc(t)+'</option>').join('');
+    renderStudio();
+  }
+  const rows = dashFilter(all), done = all.filter(r => r.doc);
+  const k = (l, v, s) => '<div><small>'+l+'</small><b'+(s?' style="color:var(--'+s+')"':'')+'>'+v+'</b></div>';
+  const sum = f => rows.reduce((t,r) => t + (f(r)||0), 0);
+  $('#dashK').innerHTML = k('Compilati', done.length+' / '+all.length)+k('In ritardo', all.filter(r=>r.stato==='late').length, 'R')+k('Giudizio rosso', done.filter(r=>r.g==='R').length, 'R')+k('Giallo', done.filter(r=>r.g==='G').length)+k('Verde', done.filter(r=>r.g==='V').length, 'V')+k('Revisionati eFM', done.filter(r=>['rev','emes','appr','f6'].includes(r.stato)).length)+k('Stima Proprietà (filtro)', eur(Math.round(sum(r=>r.costP))))+k('Parcelle 6A (filtro)', eu2(sum(r=>r.p6)));
+  $('#dashT').innerHTML = '<thead><tr><th>Cod.</th><th>Immobile</th><th>Studio</th><th>Pianificato</th><th>Sopralluogo</th><th>Semafori</th><th>Giudizio</th><th class="num">Stima P €</th><th class="num">Parcella 6A €</th><th>Stato</th><th></th></tr></thead><tbody>'+
+    (rows.length ? rows.map(r => '<tr><td><b>'+esc(r.cod)+'</b></td><td>'+esc(capF(r.comune))+'<div class="meta">'+esc(String(r.nome).split('_').pop())+(r.lotto?' · '+esc(r.lotto):'')+'</div></td><td>'+esc(r.team)+'</td><td>'+esc(fmtD(r.pian))+'</td><td>'+esc(fmtD(r.data))+(r.n>1?' <small>('+r.n+' versioni)</small>':'')+'</td><td><span class="dots">'+(r.sem||[]).map(s=>'<i data-s="'+esc(s)+'"></i>').join('')+'</span></td><td>'+(r.g?'<span class="pill" data-s="'+r.g+'">'+SL[r.g]+'</span>':'')+'</td><td class="num">'+(r.doc?eur(Math.round(r.costP)):'')+'</td><td class="num">'+(r.doc?eu2(r.p6)+(r.cme?'':'<div class="meta">stima</div>'):'')+'</td><td>'+(r.doc&&db?'<select data-stato="'+esc(r.doc.id)+'" aria-label="Stato">'+STATI.map(([k2,l]) => '<option value="'+k2+'"'+(r.stato===k2?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>'+(r.doc.statoLog&&r.doc.statoLog.length?'<div class="meta">'+esc(r.doc.statoLog[r.doc.statoLog.length-1].t||'')+'</div>':''):'<span class="meta"'+(r.stato==='late'?' style="color:var(--R)"':'')+'>'+stLab(r.stato)+'</span>')+'</td><td>'+(r.doc?'<button class="btn" data-dopen="'+esc(r.doc.id)+'">Apri</button>':'')+'</td></tr>').join('') : '<tr><td colspan="11" class="meta">Nessun immobile con questi filtri.</td></tr>')+'</tbody>';
+  $('#dashMsg').textContent = db ? '' : 'Archivio condiviso non disponibile in questa vista: il cruscotto mostra solo il calendario.';
+}
+document.addEventListener('input', e => { if (['dQ'].includes(e.target.id)) renderDash(); });
+document.addEventListener('change', e => { if (['dTeam','dLotto','dStato','dG'].includes(e.target.id)) renderDash(); });
+$('#v-dash').addEventListener('change', async e => {
+  const id = e.target.dataset.stato; if (!id || !db) return;
+  const d = archive.find(x => x.id===id); const log = (d.statoLog||[]).concat([{s:e.target.value, t:new Date().toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})}]).slice(-20);
+  try { await db.collection('sopralluoghi').doc(id).update({stato:e.target.value, statoLog:log}); d.stato = e.target.value; d.statoLog = log; $('#dashMsg').textContent = 'Stato aggiornato: '+id+' → '+stLab(e.target.value)+'.'; }
+  catch(err) { $('#dashMsg').textContent = 'Non hai i permessi per cambiare lo stato (serve Contributor o Editor).'; renderDash(); }
+});
+$('#v-dash').addEventListener('click', async e => {
+  const o = e.target.dataset.dopen; if (!o) return;
+  if (dirty && !await ask('Il sopralluogo aperto ha modifiche non salvate. Aprire comunque?')) return;
+  const x = archive.find(a => a.id===o); S = Object.assign(blank(), JSON.parse(JSON.stringify(x)), {id:o, open:{}}); dirty = false; keep(); renderAll(); status('Aperto '+x.ana.cod); tab('rep');
+});
+function dashXlsx() {
+  loadXL().then(async X => {
+    const rows = dashFilter(dashRows()), wb = new X.Workbook(), ws = wb.addWorksheet('Riepilogo');
+    ws.columns = [{width:8},{width:22},{width:36},{width:8},{width:16},{width:12},{width:12},...RULES.ambiti.map(()=>({width:7})),{width:10},{width:22},{width:12},{width:14},{width:14},{width:14},{width:10},{width:14}];
+    const h = ws.addRow(['Cod.','Comune','Immobile','Lotto','Studio / team','Pianificato','Sopralluogo',...RULES.ambiti.map(a=>a.n),'Giudizio','Stato','Stima P €','Opere 6A €','Parcella DM €','Listino + PMO €','CME?','Totale compensi €']);
+    h.font = {bold:true, color:{argb:'FFFFFFFF'}}; h.eachCell(c => c.fill = {type:'pattern',pattern:'solid',fgColor:{argb:'FF3C3C3B'}});
+    rows.forEach(r => { const x = ws.addRow([r.cod, capF(r.comune), String(r.nome).split('_').pop(), r.lotto, r.team, fmtD(r.pian), fmtD(r.data), ...RULES.ambiti.map((a,i) => r.sem ? (SL[r.sem[i]]||'') : ''), r.g?SL[r.g]:'', stLab(r.stato), r.doc?Math.round(r.costP):null, r.doc?Math.round(r.V*100)/100:null, r.doc?r.pDM:null, r.doc?r.pL:null, r.doc?(r.cme?'Sì':'Stima'):'', r.doc?r.p6:null]);
+      RULES.ambiti.forEach((a,i) => { const s = r.sem && r.sem[i]; if (FILL[s]) x.getCell(8+i).fill = {type:'pattern',pattern:'solid',fgColor:{argb:FILL[s]}}; });
+      if (FILL[r.g]) x.getCell(8+RULES.ambiti.length).fill = {type:'pattern',pattern:'solid',fgColor:{argb:FILL[r.g]}}; });
+    const n0 = 8+RULES.ambiti.length+2; [n0, n0+1, n0+2, n0+3, n0+5].forEach(c => ws.getColumn(c).numFmt = '#,##0.00');
+    ws.views = [{state:'frozen', ySplit:1}]; ws.autoFilter = {from:'A1', to:{row:1, column:ws.columnCount}};
+    await saveFile('Riepilogo sopralluoghi eFM '+today()+'.xlsx', new Blob([await wb.xlsx.writeBuffer()]), '#dashMsg');
+  }).catch(() => { $('#dashMsg').textContent = 'Libreria Excel non raggiungibile.'; });
+}
+// ---- studi: anagrafica e compensi (config/studi, solo Editor) ----
+const STF = [['rs','Ragione sociale'],['piva','P.IVA'],['sede','Sede'],['pec','PEC'],['ref','Referente'],['c1','Compenso immobile ≤ 5.000 m² €'],['c2','Compenso 5.001–15.000 m² €'],['c3','Compenso > 15.000 m² €'],['rimb','Rimborso spese / trasferte'],['gg','Giorni lavorativi per la bozza CA5A'],['pag','Pagamento']];
+function renderStudio() {
+  const t = $('#incStudio').value, s = STUDI[t] || {};
+  $('#incF').innerHTML = STF.map(([k,l]) => '<label class="f">'+esc(l)+'<input data-st="'+k+'" value="'+esc(s[k]||'')+'" placeholder="'+(k==='gg'?'7':k==='pag'?'100% alla consegna della CA5A approvata, 60 gg d.f.f.m.':k==='rimb'?'Compresi nel compenso':'')+'"></label>').join('');
+  const n = SITES.filter(x => x.tecnico===t).length; $('#incN').textContent = n+' immobili assegnati a '+t+' nel calendario.';
+}
+$('#incStudio').addEventListener('change', renderStudio);
+let stT; $('#incF').addEventListener('input', e => { const k = e.target.dataset.st; if (!k) return; const t = $('#incStudio').value; STUDI[t] = Object.assign({}, STUDI[t], {[k]: e.target.value}); try { localStorage.setItem('sac-studi', JSON.stringify(STUDI)); } catch(err) {} clearTimeout(stT); stT = setTimeout(async () => { if (!db) return; try { await db.doc('config/studi').set({items:STUDI, updated:new Date().toISOString()}); $('#incMsg').textContent = 'Dati studio salvati per tutti.'; } catch(err) { $('#incMsg').textContent = 'Solo gli Editor possono salvare i dati degli studi per tutti: salvati su questo dispositivo.'; } }, 600); });
+const compStudio = (s, sup) => { const v = Number(String(sup||'').replace(/\./g,'').replace(',','.'))||0; const c = v<=5000 ? s.c1 : v<=15000 ? s.c2 : s.c3; const n = Number(String(c||'').replace(/\./g,'').replace(',','.')); return isNaN(n)||!n ? null : n; };
+async function exportIncarico() {
+  const m = '#incMsg', t = $('#incStudio').value; if (!t) { $(m).textContent = 'Scegli uno studio.'; return; }
+  $(m).textContent = 'Preparo la bozza di incarico…';
+  try { await loadZip(); } catch(e) { $(m).textContent = 'Libreria Word non raggiungibile.'; return; }
+  const s = STUDI[t] || {}, L = SITES.filter(x => x.tecnico===t).sort((a,b) => (a.data||'9').localeCompare(b.data||'9')), cl = opts.cli || {};
+  const H = v => v ? RN(v, {sz:18}) : RN('[da completare]', {sz:18, hl:true});
+  const tot = L.reduce((a,x) => a + (compStudio(s, x.sup)||0), 0), anyNull = L.some(x => compStudio(s, x.sup)===null);
+  const B = [], dt = dtLong(), gg = s.gg || '7';
+  B.push(PP(LOGO, {af:200}));
+  B.push(T('Milano, '+dt, {sz:18, al:'right', af:200}));
+  B.push(PP(RN('Spett.le ', {sz:18})+RN(s.rs||t, {sz:18, b:true}), {af:0})); B.push(PP(s.sede?RN(s.sede,{sz:18}):H(''), {af:0})); B.push(PP(RN('PEC: ',{sz:18})+H(s.pec), {af:0})); B.push(PP(RN('Alla c.a. di ',{sz:18})+H(s.ref), {af:240}));
+  B.push(PP(RN('Oggetto: ', {b:true, sz:18})+RN('Incarico professionale per Compliance Assessment Fase 5A – rilievo in campo, sintesi a caldo e relazione CA5A – Programma Asset Risk & Compliance Management '+(cl.nome||'T.O. S.r.l.')+' – '+L.length+' immobili', {b:true, sz:18}), {af:200}));
+  B.push(T('BOZZA – da verificare con l\'ufficio acquisti e legale eFM prima dell\'invio', {b:true, c:'C00000', sz:16, af:200}));
+  const sec = (n, ti) => B.push(T(n+'. '+ti, {b:true, sz:20, c:'3C3C3B', bf:200, af:80}));
+  const par = x => B.push(T(x, {sz:18, al:'both', af:100}));
+  sec(1,'Premessa'); par('eFM S.p.A. è incaricata da '+(cl.nome||'T.O. S.r.l.')+' ('+(cl.rif||'Offerta eFM 20102.19 – Fase 5A')+') del Compliance Assessment tecnico del portafoglio immobiliare in uso al conduttore. Con la presente eFM affida allo Studio il rilievo in campo e la redazione dei documenti di Fase 5A per gli immobili elencati al punto 3, secondo la metodologia e gli strumenti eFM.');
+  sec(2,'Oggetto dell\'incarico'); ['Sopralluogo accompagnato di ciascun immobile, con rilievo a vista di impianti, presidi antincendio e involucro, in sicurezza (D.Lgs. 81/08), senza manovre su parti in tensione né prove strumentali.','Compilazione della checklist eFM con l\'app «Sintesi a caldo» (versione studi, accesso con codice personale) e acquisizione della documentazione fotografica.','Invio a eFM, la sera stessa del sopralluogo, dell\'email di sintesi generata dall\'app e del pacchetto dati («Invia a eFM»).','Redazione della bozza di Relazione di Compliance Assessment Fase 5A (CA5A) sul format eFM, generata dall\'app e completata dallo Studio, entro '+gg+' giorni lavorativi dal sopralluogo.','Recepimento delle osservazioni della revisione eFM entro 5 giorni lavorativi dalla loro ricezione, fino all\'emissione.','Richiesta al fascicolo DCM dei documenti non consegnati; non sono da richiedere verbali di manutenzione e registri.'].forEach(x => B.push(T('•  '+x, {sz:18, ind:300, hang:300, af:60})));
+  sec(3,'Immobili assegnati e calendario');
+  const w = [700,3300,2300,1000,1300,1600];
+  B.push(TBL(w, [HROW(w, ['Cod.','Immobile','Comune (Prov.)','m²','Sopralluogo pianificato','Compenso €']), ...L.map(x => { const c = compStudio(s, x.sup); return TR([TC(x.cod,{w:w[0],sz:15,b:true}), TC(String(x.nome).split('_').pop()+' – '+capF(x.indirizzo||''),{w:w[1],sz:15}), TC(capF(x.comune)+' ('+x.prov+')',{w:w[2],sz:15}), TC(x.sup?String(x.sup):'–',{w:w[3],sz:15,al:'right'}), TC(fmtD(x.data)||'da pianificare',{w:w[4],sz:15}), TC(c?eu2(c):'[da definire]',{w:w[5],sz:15,al:'right'})]); }), TR([TC('TOTALE', {w:w[0]+w[1]+w[2]+w[3]+w[4], span:5, b:true, sz:16, fill:'F2F2F2'}), TC(tot?eu2(tot)+(anyNull?' + voci da definire':''):'[da definire]', {w:w[5], b:true, sz:16, al:'right', fill:'F2F2F2'})])]));
+  B.push(T('Le date sono indicative e vanno confermate con eFM e con il manutentore che accompagna il sopralluogo. Eventuali spostamenti vanno comunicati con almeno 2 giorni lavorativi di anticipo.', {i:true, sz:16, c:'6B6B6B'}));
+  sec(4,'Corrispettivo'); B.push(PP(RN('Compenso a corpo per immobile, in funzione della superficie coperta: fino a 5.000 m² ',{sz:18})+H(s.c1?eu2(Number(s.c1)):'')+RN('; da 5.001 a 15.000 m² ',{sz:18})+H(s.c2?eu2(Number(s.c2)):'')+RN('; oltre 15.000 m² ',{sz:18})+H(s.c3?eu2(Number(s.c3)):'')+RN('. Importo complessivo per gli immobili in elenco: '+(tot?eu2(tot):'')+(anyNull||!tot?' [da completare]':'')+', oltre IVA e contributi previdenziali. Rimborsi spese e trasferte: ',{sz:18})+H(s.rimb)+RN('.',{sz:18}), {al:'both', af:100}));
+  par('Il compenso comprende sopralluogo, compilazione della checklist, sintesi a caldo, bozza CA5A e recepimento delle osservazioni eFM. Sopralluoghi integrativi richiesti da eFM per cause non imputabili allo Studio saranno valorizzati a parte, previo accordo scritto.');
+  sec(5,'Fatturazione e pagamento'); B.push(PP(RN('Modalità: ',{sz:18})+H(s.pag)+RN('. Fattura elettronica intestata a eFM S.p.A., Via Ostiense 92, 00154 Roma, P.IVA 06807661001, con riferimento al codice immobile.',{sz:18}), {al:'both', af:100}));
+  sec(6,'Strumenti, documenti e riservatezza'); par('Lo Studio utilizza l\'app eFM con il codice personale ricevuto, che consente l\'accesso ai soli immobili assegnati e non va condiviso. Le informazioni, i documenti e i dati acquisiti sono riservati, sono di proprietà del Committente e di eFM e possono essere usati solo per l\'esecuzione del presente incarico. I dati personali sono trattati nel rispetto del Regolamento UE 2016/679.');
+  sec(7,'Requisiti, sicurezza e responsabilità'); par('Lo Studio dichiara di possedere le abilitazioni professionali necessarie e una polizza di responsabilità civile professionale in corso di validità ([massimale da indicare]). Opera nel rispetto del D.Lgs. 81/08, sulla base delle informazioni sui rischi specifici fornite per ciascun sito, e risponde dell\'operato dei propri collaboratori.');
+  sec(8,'Tempi, inadempimenti e recesso'); par('[Da definire con eFM: penali per ritardo nella consegna della bozza CA5A, facoltà di recesso e riassegnazione degli immobili non ancora ispezionati.]');
+  sec(9,'Accettazione'); par('Si prega di restituire copia della presente firmata per accettazione via PEC.');
+  B.push(TBL([5100,5100], [TR([TC(PP(RN('eFM S.p.A.', {b:true, sz:17}), {al:'center', af:0}), {w:5100, brd:BRD('FFFFFF',0,'nil')}), TC(PP(RN(s.rs||t, {b:true, sz:17}), {al:'center', af:0})+PP(RN('Per accettazione', {sz:15, c:'6B6B6B'}), {al:'center', af:0}), {w:5100, brd:BRD('FFFFFF',0,'nil')})]), TR([TC(PP(RN('______________________________', {sz:16}), {al:'center', af:0}), {w:5100, brd:BRD('FFFFFF',0,'nil')}), TC(PP(RN('______________________________', {sz:16}), {al:'center', af:0}), {w:5100, brd:BRD('FFFFFF',0,'nil')})], {h:900})]));
+  await packDocx(B, 'eFM S.p.A.  ·  Incarico professionale Fase 5A  ·  '+(s.rs||t), 'Incarico Fase 5A - '+t+' - BOZZA', m);
+}
+async function exportParcelleZip() {
+  const m = '#dashMsg'; const rows = dashFilter(dashRows()).filter(r => r.doc); if (!rows.length) { $(m).textContent = 'Nessun sopralluogo salvato nel filtro.'; return; }
+  $(m).textContent = 'Preparo le parcelle di '+rows.length+' immobili…';
+  const keepS = S; let n = 0; renderF6();
+  for (const r of rows) { S = Object.assign(blank(), JSON.parse(JSON.stringify(r.doc)), {id:r.doc.id, open:{}}); try { await exportParcella(); n++; } catch(e) {} }
+  S = keepS; renderF6(); $(m).textContent = n+' parcelle generate.';
+}
+
 // ---------- Fase 6A: UI ----------
-const F6 = () => (S.f6 = S.f6 || { dec:{}, rie:{}, par:{}, lines:{} });
+const F6 = () => (S.f6 = Object.assign({ dec:{}, rie:{}, par:{}, lines:{} }, S.f6 || {}));
 const RIE = ['Confermata','Modificata','Chiusa documentalmente','Rinviata a 5B'];
 const DEC = [['att','Da attuare'],['rinv','Da rinviare'],['escl','Esclusa']];
 const ePar = () => parcella(ev(), S);
@@ -775,20 +922,20 @@ function renderF6() {
     '<label class="f">Superficie (m²) – fasce Allegato 1<input type="number" min="0" data-sup value="'+p.sup+'"></label>'+
     num('quadri','Quadri elettrici (DIRI)',P.quadri)+num('chius','Chiusure motorizzate',P.chius)+num('mac','Pedane / macchine',P.mac)+num('camp','Campioni MCA',P.camp)+
     '<label class="f">Potenza impianto di terra<select data-par="kw">'+[['b1','≤ 20 kW'],['b2','20–100 kW'],['b3','100–500 kW'],['b4','> 500 kW']].map(([k,l]) => '<option value="'+k+'"'+(P.kw===k?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
-    num('strat','Strategia preliminare 6A – attivazione €',P.strat,100)+num('scomp','Scomputo su prima progettazione %',P.scomp)+
+    num('cme','Valore CME opere € (vuoto = stima da listino)',P.cme||'',0.01)+'<label class="f">Data / revisione CME<input data-par="cmeData" value="'+esc(P.cmeData||'')+'" placeholder="es. 09/12/2026"></label>'+num('spese','Spese e oneri accessori %',P.spese)+
     num('pmo0','PMO 6A fino a € 10.000',P.pmo[0],100)+num('pmo1','PMO 6A € 10.000–30.000',P.pmo[1],100)+num('pmo2','PMO 6A oltre € 30.000',P.pmo[2],100)+
     '<label class="f" style="flex-direction:row;align-items:center;gap:8px;min-height:44px"><input type="checkbox" data-par="cse" style="width:20px;height:20px"'+(P.cse?' checked':'')+'> PSC e CSE (più imprese)</label></div>'+
-    '<p class="hint">Contratto Quadro Rev04: forfait Strategia € 3.000 e scomputo € 1.500; parcella di Vicenza: PMO € 4.500 oltre € 30.000. Qui i valori indicati per questo incarico, modificabili.</p></div>';
+    '<h3>Prestazioni parametriche DM 17.06.2016 (voce A)</h3><div class="grid">'+Object.entries(P.Q).map(([k,v]) => '<label class="f" style="flex-direction:row;align-items:center;gap:8px;min-height:44px;font-weight:400"><input type="checkbox" data-par="Q:'+esc(k)+'" style="width:20px;height:20px"'+(P.Qon[k]?' checked':'')+'> '+esc(k)+' <small>(Q '+v+')</small></label>').join('')+'</div>'+
+    '<p class="hint">Contratto Quadro 20102.22 rev05 e Allegato 1 rev.3: Strategia preliminare compresa nel PMO (nessun forfait né scomputo); PMO 6A € 2.500 / 3.500 / 4.000 per valore misure (CME + prestazioni) fino a € 10.000 / fino a € 30.000 / oltre; spese parcella DM 25%. '+(p.cme?'Valore opere da CME.':'<b>CME non disponibile: il valore delle opere è una stima dalle voci di listino delle criticità selezionate.</b>')+' Verificare i coefficienti Q con il foglio eFM «Calcolo DM 17.06.2016».</p></div>';
   // anteprima
   h += '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Parcella preliminare – anteprima</h3>';
-  h += '<div class="qe"><div><small>Valore opere di riferimento (CME DEI)</small><b>'+eu2(p.V)+'</b></div><div><small>Corrispettivi professionali eFM</small><b>'+eu2(p.profTot)+'</b></div><div><small>Strategia preliminare (attivazione)</small><b>'+eu2(p.f.strat)+'</b></div><div><small>Totale quadro</small><b>'+eu2(p.totConStrat)+'</b></div></div>';
+  h += '<div class="qe"><div><small>'+(p.cme?'Valore opere (CME)':'Valore opere – stima (CME non disponibile)')+'</small><b>'+eu2(p.V)+'</b></div><div><small>Corrispettivi da parcella DM 17.06.2016</small><b>'+eu2(p.profDM)+'</b></div><div><small>Ulteriori compensi eFM da listino</small><b>'+eu2(p.profLst)+'</b></div><div><small>Totale quadro</small><b>'+eu2(p.totale)+'</b></div></div>';
   h += '<table class="stack"><thead><tr><th>Rif.</th><th>Prestazione</th><th>Criterio di valorizzazione</th><th class="num">Importo €</th><th>Incl.</th></tr></thead><tbody>'+
     p.lines.map(l => '<tr'+(l.off?' style="opacity:.45"':'')+'><td>'+l.rif+'</td><td>'+esc(l.desc)+'</td><td>'+esc(l.crit)+'</td><td class="num"><input type="number" step="0.01" data-li="'+l.k+'" value="'+l.imp+'" style="width:8em;text-align:right"></td><td><input type="checkbox" data-lo="'+l.k+'"'+(l.off?'':' checked')+' style="width:20px;height:20px" aria-label="Includi"></td></tr>').join('')+
-    (p.scomp ? '<tr><td></td><td>Scomputo '+p.f.scomp+'% forfait Strategia sulla prima prestazione di progettazione (art. 4.1)</td><td>Contratto Quadro</td><td class="num">− '+eu2(p.scomp)+'</td><td></td></tr>' : '')+
+
     '<tr'+(p.pmo.off?' style="opacity:.45"':'')+'><td>'+p.pmo.rif+'</td><td>'+esc(p.pmo.desc)+'</td><td>'+esc(p.pmo.crit)+'</td><td class="num"><input type="number" step="0.01" data-li="PMO" value="'+p.pmo.imp+'" style="width:8em;text-align:right"></td><td><input type="checkbox" data-lo="PMO"'+(p.pmo.off?'':' checked')+' style="width:20px;height:20px" aria-label="Includi"></td></tr>'+
-    '<tr><td></td><td><b>Totale corrispettivi professionali</b></td><td></td><td class="num"><b>'+eu2(p.profTot)+'</b></td><td></td></tr>'+
-    '<tr><td>S</td><td>'+esc(p.strat.desc)+'</td><td>'+esc(p.strat.crit)+'</td><td class="num">'+eu2(p.f.strat)+'</td><td></td></tr>'+
-    '<tr><td></td><td><b>Totale parcella (incl. attivazione Strategia)</b></td><td></td><td class="num"><b>'+eu2(p.profTot + p.f.strat)+'</b></td><td></td></tr></tbody></table>';
+    '<tr><td></td><td>'+esc(p.strat.desc)+'</td><td>'+esc(p.strat.crit)+'</td><td class="num">–</td><td></td></tr>'+
+    '<tr><td></td><td><b>Totale compensi eFM</b></td><td></td><td class="num"><b>'+eu2(p.profTot)+'</b></td><td></td></tr></tbody></table>';
   if (p.nv.length) h += '<h3>Attività non valorizzate</h3><table class="stack"><thead><tr><th>Rif. TDD</th><th>Attività</th><th>Motivazione / trattamento</th></tr></thead><tbody>'+p.nv.map(x => '<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td></tr>').join('')+'</tbody></table>';
   h += '<div class="acts" style="margin-top:14px"><button class="btn pri" data-act="strat">Strategia preliminare 6A (Word)</button><button class="btn pri" data-act="parc">Parcella preliminare 6A (Word)</button><span class="msg" id="f6Msg"></span></div></div>';
   $('#f6').innerHTML = h;
@@ -800,7 +947,7 @@ $('#f6').addEventListener('change', e => {
   else if (t.dataset.rie) f.rie[t.dataset.rie] = t.value;
   else if (t.dataset.ov) { S.ovr[t.dataset.ov] = Object.assign({}, S.ovr[t.dataset.ov], {p:t.value}); }
   else if (t.dataset.sup !== undefined) { S.ana.sup = t.value; const i = $('#a-sup'); if (i) i.value = t.value; }
-  else if (t.dataset.par) { const k = t.dataset.par; f.par = Object.assign({}, f.par); if (k==='cse') f.par.cse = t.checked; else if (k==='kw') f.par.kw = t.value; else if (/^pmo\d$/.test(k)) { const a = (f.par.pmo || F6DEF.pmo).slice(); a[+k[3]] = Number(t.value)||0; f.par.pmo = a; } else f.par[k] = Number(t.value)||0; }
+  else if (t.dataset.par) { const k = t.dataset.par; f.par = Object.assign({}, f.par); if (k.startsWith('Q:')) f.par.Qon = Object.assign({}, F6DEF.Qon, f.par.Qon, {[k.slice(2)]: t.checked}); else if (k==='cmeData') f.par.cmeData = t.value; else if (k==='cse') f.par.cse = t.checked; else if (k==='kw') f.par.kw = t.value; else if (/^pmo\d$/.test(k)) { const a = (f.par.pmo || F6DEF.pmo).slice(); a[+k[3]] = Number(t.value)||0; f.par.pmo = a; } else f.par[k] = Number(t.value)||0; }
   else if (t.dataset.li) { f.lines[t.dataset.li] = Object.assign({}, f.lines[t.dataset.li], {imp: t.value}); }
   else if (t.dataset.lo) { f.lines[t.dataset.lo] = Object.assign({}, f.lines[t.dataset.lo], {off: !t.checked}); }
   else return;
@@ -823,33 +970,45 @@ async function exportParcella() {
   const m = '#f6Msg'; $(m).textContent = 'Preparo la parcella…';
   try { await loadZip(); } catch(e) { $(m).textContent = 'Libreria Word non raggiungibile.'; return; }
   const r = ev(), p = parcella(r, S), a = S.ana, cl = opts.cli || {};
-  const cod = a.cod||'', com = capF(a.comune||''), B = [];
+  const cod = a.cod||'', com = capF(a.comune||''), B = [], dt = dtLong();
+  const lA = p.lines.find(l => l.k==='A' && !l.off), LL = p.lines.filter(l => l.k!=='A' && !l.off);
   B.push(PP(LOGO, {af:200}));
   B.push(T('PARCELLA PRELIMINARE – FASE 6A', {b:true, sz:34, c:'3C3C3B', af:40}));
   B.push(T('Immobile '+cod+' · '+com+(a.indirizzo?' · '+capF(a.indirizzo):''), {b:true, sz:22, c:'E07B00', af:160}));
-  B.push(KV4([['Cliente', cl.nome||'T.O. S.r.l.', 'Fase', '6A – Attuazione esiti Compliance Assessment 5A'], ['Riferimento', 'Contratto Quadro 20102.22', 'Listino', 'Allegato 1 – rev.2']]));
+  B.push(KV4([['Cliente', cl.nome||'T.O. S.r.l.', 'Fase', '6A – Attuazione esiti Compliance Assessment 5A'], ['Riferimento', 'Contratto Quadro 20102.22 rev05', 'Listino', 'Allegato 1 – rev.3'], ['CME', p.cme ? 'Rev. del '+(p.f.cmeData||'[data]') : 'Non disponibile – stima preliminare', 'Revisione', 'Rev. 00 – BOZZA']]));
   B.push(T('Quadro economico di sintesi', {b:true, sz:22, c:'3C3C3B', bf:120, af:80}));
-  B.push(BIG3([['Valore opere di riferimento (CME)', eu2(p.V)], ['Corrispettivi professionali eFM', eu2(p.profTot)], ['Strategia preliminare 6A (attivazione)', eu2(p.f.strat)], ['Totale quadro (opere + professionali + attivazione)', eu2(p.totConStrat)]]));
-  B.push(T('Nota applicativa: gli importi sono valorizzati secondo l\'Allegato 1 rev.2 sulla base della superficie di '+p.sup.toLocaleString('it-IT')+' m²'+(p.lines.find(l=>l.k==='DIRI')?'; la DIRI elettrica è valorizzata nella fascia '+(p.sup<=10000?'< 10.000 m² (€ 8.500, fino a 15 quadri)':p.sup<=20000?'10.001–20.000 m² (€ 15.000, fino a 25 quadri)':'> 20.000 m² (€ 25.000, fino a 35 quadri)'):'')+'; il PMO Fase 6A nella fascia '+p.pmo.crit.replace('§ 2 – fascia valore complessivo misure ','')+' ('+eu2(p.pmo.imp)+'/immobile). La Strategia preliminare è esposta a forfait come attivazione (Approvazione 1).', {i:true, sz:16, af:120}));
-  B.push(T('Dettaglio dei corrispettivi professionali', {b:true, sz:22, c:'3C3C3B', bf:120, af:80}));
+  B.push(BIG3([[p.cme?'Valore opere di riferimento (CME)':'Valore opere di riferimento (stima, CME non disponibile)', eu2(p.V)], ['Corrispettivi professionali da parcella professionale come da D.M.', eu2(p.profDM)], ['Ulteriori compensi professionali eFM da listino prezzi', eu2(p.profLst)], ['Totale quadro', eu2(p.totale)]]));
+  const sup = p.sup, diri = p.lines.find(l => l.k==='DIRI' && !l.off);
+  B.push(T('Nota applicativa: importi allineati all\'Allegato 1 rev.3'+(p.cme?' e al CME del '+(p.f.cmeData||'[data]')+' ('+eu2(p.V)+')':'; in assenza di computo metrico il valore delle opere è stimato ('+eu2(p.V)+') sulle voci di listino DEI associate alle criticità selezionate e sarà sostituito dal CME')+'.'+(diri?' La DIRI elettrica è nella fascia '+(sup<=10000?'< 10.000 m² (€ 8.500, fino a 15 quadri)':sup<=20000?'10.001–20.000 m² (€ 15.000, fino a 25 quadri)':'> 20.000 m² (€ 25.000, fino a 35 quadri)')+'.':'')+' Il PMO Fase 6A è nella '+p.pmo.crit.replace('§ 2 – ','')+' ('+eu2(p.pmo.imp)+'/immobile).', {i:true, sz:16, af:120}));
+  B.push(T('Dettaglio dei corrispettivi', {b:true, sz:22, c:'3C3C3B', bf:120, af:80}));
+  B.push(T('La parcella si apre con la Strategia preliminare 6A, svolta da eFM con lo Studio Tecnico e compresa nel PMO Fase 6A (nessun corrispettivo separato). Comprende l\'analisi della documentazione integrativa, il riesame delle criticità e delle attribuzioni Proprietà/Conduttore, l\'aggiornamento delle stime, la strategia di attenuazione dei rischi e si conclude con la presentazione della presente parcella.', {sz:17, al:'both'}));
+  B.push(T('I corrispettivi da parcella professionale saranno rimodulati di volta in volta sulla base delle prestazioni realmente necessarie per il cantiere in oggetto.', {sz:17, al:'both', af:120}));
   const w = [600,4700,3300,1600];
-  const rows = [HROW(w, ['Rif.','Prestazione','Criterio di valorizzazione','Importo'])];
-  p.lines.filter(l => !l.off).forEach(l => rows.push(TR([TC(l.rif, {w:w[0], b:true, al:'center', sz:16}), TC(l.desc, {w:w[1], sz:16, va:'top'}), TC(l.crit, {w:w[2], sz:15, va:'top'}), TC(eu2(l.imp), {w:w[3], sz:16, al:'right'})])));
-  if (p.scomp) rows.push(TR([TC('', {w:w[0]}), TC('Scomputo '+p.f.scomp+'% del forfait Strategia preliminare sulla prima prestazione di progettazione', {w:w[1], sz:16, i:true}), TC('Contratto Quadro – art. 4.1 (esposto distintamente)', {w:w[2], sz:15}), TC('− '+eu2(p.scomp), {w:w[3], sz:16, al:'right'})]));
-  if (!p.pmo.off) rows.push(TR([TC(p.pmo.rif, {w:w[0], b:true, al:'center', sz:16}), TC(p.pmo.desc, {w:w[1], sz:16}), TC(p.pmo.crit, {w:w[2], sz:15}), TC(eu2(p.pmo.imp), {w:w[3], sz:16, al:'right'})]));
-  rows.push(TR([TC('TOTALE CORRISPETTIVI PROFESSIONALI', {w:w[0]+w[1]+w[2], span:3, b:true, sz:17, fill:'F2F2F2'}), TC(eu2(p.profTot), {w:w[3], b:true, sz:17, al:'right', fill:'F2F2F2'})]));
-  rows.push(TR([TC('S', {w:w[0], b:true, al:'center', sz:16}), TC(p.strat.desc, {w:w[1], sz:16}), TC(p.strat.crit, {w:w[2], sz:15}), TC(eu2(p.f.strat), {w:w[3], sz:16, al:'right'})]));
-  rows.push(TR([TC('TOTALE PARCELLA (CORRISPETTIVI + ATTIVAZIONE STRATEGIA)', {w:w[0]+w[1]+w[2], span:3, b:true, sz:17, fill:'3C3C3B', c:'FFFFFF'}), TC(eu2(p.profTot + p.f.strat), {w:w[3], b:true, sz:17, al:'right', fill:'3C3C3B', c:'FFFFFF'})]));
-  B.push(TBL(w, rows));
+  const row = l => TR([TC(l.rif, {w:w[0], b:true, al:'center', sz:16}), TC(l.desc, {w:w[1], sz:16, va:'top'}), TC(l.crit, {w:w[2], sz:15, va:'top'}), TC(eu2(l.imp), {w:w[3], sz:16, al:'right'})]);
+  B.push(TBL(w, [HROW(w, ['Rif.','Corrispettivi Professionali da parcella professionale come da D.M.','Criterio di valorizzazione','Importo']), lA ? row(lA) : TR([TC('A', {w:w[0], al:'center', sz:16}), TC('Nessuna opera a computo selezionata', {w:w[1], sz:16, i:true}), TC('§ 11', {w:w[2], sz:15}), TC(eu2(0), {w:w[3], sz:16, al:'right'})])]));
+  const lst = [...LL, ...(p.pmo.off ? [] : [Object.assign({}, p.pmo, {desc: 'PMO Fase 6A – presidio dell\'attuazione del piano sul singolo immobile end-to-end per tutta la durata del cantiere, che comprende inoltre la Strategia preliminare, l\'analisi della documentazione integrativa, l\'aggiornamento delle stime, la classificazione delle opere e attività con priorità e attribuzioni P/C, la classificazione e il caricamento documentale nel DCM (a cantiere ultimato).'})])];
+  lst.forEach((l,i) => l.rif = String.fromCharCode(66+i));
+  B.push(TBL(w, [HROW(w, ['Rif.','Ulteriori compensi professionali eFM da listino prezzi','Criterio di valorizzazione','Importo']), ...lst.map(row)]));
+  const last = lst.length ? lst[lst.length-1].rif : 'B';
+  B.push(TBL(w, [HROW(w, ['Rif.','Sintesi','Criterio di valorizzazione','Importo']),
+    TR([TC('A', {w:w[0], b:true, al:'center', sz:16}), TC('Corrispettivi professionali da parcella professionale come da D.M.', {w:w[1], sz:16}), TC('§ 11 – DM 17.06.2016', {w:w[2], sz:15}), TC(eu2(p.profDM), {w:w[3], sz:16, al:'right'})]),
+    TR([TC('B–'+last, {w:w[0], b:true, al:'center', sz:16}), TC('Ulteriori compensi professionali eFM da listino prezzi', {w:w[1], sz:16}), TC('Allegato 1 rev.3', {w:w[2], sz:15}), TC(eu2(p.profLst), {w:w[3], sz:16, al:'right'})]),
+    TR([TC('TOTALE COMPENSI eFM', {w:w[0]+w[1]+w[2], span:3, b:true, sz:17, fill:'3C3C3B', c:'FFFFFF'}), TC(eu2(p.profTot), {w:w[3], b:true, sz:17, al:'right', fill:'3C3C3B', c:'FFFFFF'})])]));
   B.push(T('Importi al netto di IVA e contributi previdenziali. Diritti, bolli, oneri di Enti, sanzioni, oblazioni e spese vive restano esclusi, salvo diversa indicazione nell\'Ordine Attuativo.', {i:true, sz:15, c:'6B6B6B'}));
-  if (p.nv.length) { B.push(T('Attività non valorizzate nel presente Ordine', {b:true, sz:22, c:'3C3C3B', bf:200, af:80, pb:false})); const w2 = [1400,3600,5200]; B.push(TBL(w2, [HROW(w2, ['Rif. TDD','Attività','Motivazione / trattamento']), ...DROWS(w2, p.nv)])); }
+  const nv = p.nv.slice(); if (!p.f.cse) nv.push(['—','Coordinamento sicurezza (PSC/CSE)','Non compreso nella voce A; da attivare se ricorrono le condizioni dell\'art. 90 D.Lgs. 81/2008.']); nv.push(['—','Project Management dedicato','Non applicato; attivabile solo se il sito richiede un presidio dedicato.']);
+  B.push(T('Attività non valorizzate nel presente Ordine', {b:true, sz:22, c:'3C3C3B', bf:200, af:80})); const w2 = [1400,3600,5200]; B.push(TBL(w2, [HROW(w2, ['Rif. TDD','Attività','Motivazione / trattamento']), ...DROWS(w2, nv)]));
   B.push(T('Modalità di fatturazione', {b:true, sz:22, c:'3C3C3B', bf:200, af:80}));
-  const w3 = [3400,6800];
-  B.push(TBL(w3, [TR([TC('Strategia preliminare Fase 6A', {w:w3[0], b:true, sz:16, fill:'F2F2F2'}), TC('100% del forfait ('+eu2(p.f.strat)+') all\'Approvazione 1, per singolo immobile.', {w:w3[1], sz:16})]), TR([TC('PMO Fase 6A', {w:w3[0], b:true, sz:16, fill:'F2F2F2'}), TC('100% del corrispettivo all\'avvio della Fase 6A dell\'immobile (Ordine Attuativo).', {w:w3[1], sz:16})]), TR([TC('Ulteriori attività affidate', {w:w3[0], b:true, sz:16, fill:'F2F2F2'}), TC('30% all\'affidamento delle attività; 70% mediante SAL mensili in funzione dell\'effettivo avanzamento'+(p.scomp?', al netto dello scomputo di '+eu2(p.scomp)+' esposto distintamente':'')+'.', {w:w3[1], sz:16})])]));
+  const w3 = [3400,6800], fr = (k,v) => TR([TC(k, {w:w3[0], b:true, sz:16, fill:'F2F2F2'}), TC(v, {w:w3[1], sz:16})]);
+  B.push(TBL(w3, [fr('Corrispettivi professionali da parcella professionale come da D.M.','50% all\'affidamento delle attività; 50% a chiusura cantiere, con eventuale conguaglio.'), fr('PMO Fase 6A','100% all\'avvio della Fase 6 per il singolo immobile (Ordine Attuativo).'), fr('Ulteriori attività affidate','50% all\'affidamento delle attività; 50% a chiusura cantiere.')]));
+  B.push(T('Pagamento a 60 giorni data fattura fine mese, mediante bonifico bancario (Contratto Quadro, art. 4.3).', {i:true, sz:15, c:'6B6B6B'}));
   B.push(T('Assunzioni applicative', {b:true, sz:22, c:'3C3C3B', bf:200, af:80}));
-  ['Il valore delle opere di '+eu2(p.V)+' deriva dalla stima a computo delle misure selezionate (Listino DEI) e costituisce la base di riferimento per le prestazioni parametriche; sarà sostituito dal CME definitivo su prezzari DEI vigenti.', 'La prestazione A è valorizzata secondo il criterio parametrico previsto al § 11 del Listino (D.Lgs. 36/2023 – Allegato I.13 / DM 17.06.2016); le altre prestazioni applicano i prezzi unitari / forfait dell\'Allegato 1 rev.2.', 'La parcella è preliminare e dovrà essere recepita nel relativo Ordine Attuativo; quantità o presupposti tecnici non confermati potranno determinare l\'aggiornamento del corrispettivo.', 'Le misure valorizzate sono quelle indicate "Da attuare" in Approvazione 2; le misure rinviate o escluse e quelle a carico del conduttore non sono valorizzate.', 'Quantità da confermare: quadri elettrici ('+p.f.quadri+'), chiusure motorizzate ('+p.f.chius+'), pedane/macchine ('+p.f.mac+'), campioni MCA ('+p.f.camp+'); eventuali unità ulteriori saranno valorizzate secondo il Listino.'].forEach(t => B.push(T('•  '+t, {sz:16, ind:300, hang:300, af:60})));
-  SIGN(dtLong()).forEach(x => B.push(x));
-  await packDocx(B, 'Fase 6 – Programma di Adeguamento Tecnico e Documentale  ·  Applicazione Allegato 1 – Listino Prestazioni Fase 6A e Fase 6B  ·  Immobile '+cod+' – '+com, 'Parcella preliminare Fase 6A - '+cod+' '+com+' BOZZA', m);
+  [p.cme ? 'Il valore delle opere di '+eu2(p.V)+' deriva dal CME del '+(p.f.cmeData||'[data]')+' e costituisce la base delle prestazioni parametriche.' : 'Computo metrico non ancora disponibile: il valore delle opere di '+eu2(p.V)+' è una stima preliminare (± 30%) sulle voci di listino DEI delle criticità selezionate. Sarà sostituito dal CME su prezzari DEI vigenti, con conseguente aggiornamento della voce A e della fascia PMO.',
+   'La voce A applica il criterio parametrico DM 17.06.2016 (categorie '+Object.keys(p.byCat).join(', ')+'; prestazioni '+p.qCodes+'; spese e oneri accessori '+p.f.spese+'%). Il rilievo dei manufatti non è compreso se già remunerato con altro incarico.',
+   'Le prestazioni B–'+last+' applicano i prezzi unitari e i forfait dell\'Allegato 1 rev.3; il PMO è valorizzato nella '+p.pmo.crit.replace('§ 2 – ','')+'.',
+   'La parcella è preliminare e dovrà essere recepita nel relativo Ordine Attuativo; quantità o presupposti tecnici non confermati potranno determinare l\'aggiornamento del corrispettivo.',
+   'Quantità da confermare: quadri elettrici ('+p.f.quadri+'), chiusure motorizzate ('+p.f.chius+'), pedane/macchine ('+p.f.mac+'), campioni MCA ('+p.f.camp+'); eventuali unità ulteriori saranno valorizzate secondo il Listino.'].forEach(t => B.push(T('•  '+t, {sz:16, ind:300, hang:300, af:60})));
+  SIGN(dt).forEach(x => B.push(x));
+  await packDocx(B, 'Fase 6 – Programma di Adeguamento Tecnico e Documentale  ·  Applicazione Allegato 1 – Listino Prestazioni Fase 6A e Fase 6B  ·  eFM S.p.A. | T.O. S.r.l. | Immobile '+cod+' – '+com, 'Parcella preliminare Fase 6A - '+cod+' '+com+' - Rev00 BOZZA', m);
 }
 async function exportStrategia() {
   const m = '#f6Msg'; $(m).textContent = 'Preparo la Strategia preliminare…';
@@ -863,7 +1022,7 @@ async function exportStrategia() {
   B.push(T('Immobile '+cod+' – '+com+(a.indirizzo?', '+capF(a.indirizzo):''), {b:true, sz:24, c:'3C3C3B', af:160}));
   B.push(KV4([['Cliente', cl.nome||'T.O. S.r.l.', 'Riferimento', 'Contratto Quadro 20102.22 – art. 3.2'], ['Base', 'Relazione CA5A del '+fmtD(a.data), 'Conduttore', a.conduttore||'BRT'], ['Emissione', new Date().toLocaleDateString('it-IT'), 'Stato', 'BOZZA per Approvazione 2']]));
   B.push(H1('1 Premessa', false));
-  B.push(T('A seguito della consegna della Relazione di Compliance Assessment Fase 5A (CA5A) e dell\'attivazione della Strategia preliminare da parte di '+(cl.nome||'T.O. S.r.l.')+' (Approvazione 1, forfait '+eu2(p.f.strat)+'), eFM e lo Studio Tecnico incaricato hanno preso in carico la CA5A, acquisito la documentazione integrativa resa disponibile, classificata e caricata nel DCM, e riesaminato le criticità.', {sz:18, al:'both'}));
+  B.push(T('A seguito della consegna della Relazione di Compliance Assessment Fase 5A (CA5A) e dell\'attivazione della Strategia preliminare da parte di '+(cl.nome||'T.O. S.r.l.')+' (Approvazione 1; Strategia compresa nel PMO Fase 6A, senza corrispettivo separato), eFM e lo Studio Tecnico incaricato hanno preso in carico la CA5A, acquisito la documentazione integrativa resa disponibile, classificata e caricata nel DCM, e riesaminato le criticità.', {sz:18, al:'both'}));
   B.push(T('Il riesame è riferito al fascicolo consolidato alla data di attivazione; integrazioni successive che comportino nuove analisi richiedono una nuova attivazione del servizio.', {sz:18, al:'both'}));
   B.push(H2('1.1 Documentazione integrativa esaminata'));
   const wd = [500,1200,5300,1400,1800];
@@ -945,6 +1104,9 @@ document.addEventListener('click', async e => {
   if (k==='pdf') exportPdf();
   if (k==='strat') exportStrategia();
   if (k==='parc') exportParcella();
+  if (k==='dashxl') dashXlsx();
+  if (k==='dashparc') exportParcelleZip();
+  if (k==='inc') exportIncarico();
   if (k==='docx') exportDocx();
   if (k==='dmadd') { (S.dm = S.dm||[]).push({tipo:'',desc:'',anno:'',dico:'No',all:'Assenti',brt:false}); renderDM(); touch(); }
   if (k==='mail') { try { await navigator.clipboard.writeText($('#mailTxt').value); $('#mailMsg').textContent = 'Email copiata: incollala nel messaggio.'; } catch(err) { $('#mailTxt').select(); $('#mailMsg').textContent = 'Testo selezionato: copialo con il menu.'; } }
@@ -984,7 +1146,7 @@ function sendPkg() {
 }
 if (EDITION === 'studio') {
   document.querySelectorAll('[data-only=studio]').forEach(x => x.hidden = false);
-  document.querySelectorAll('[data-tab=f6],#v-f6,[data-act=spec],[data-act=specjson]').forEach(x => x.remove());
+  document.querySelectorAll('[data-tab=f6],#v-f6,[data-tab=dash],#v-dash,[data-act=spec],[data-act=specjson]').forEach(x => x.remove());
   const lc = $('#lstBody'); if (lc) lc.closest('.card').remove();
   document.querySelectorAll('[data-act=save]').forEach(b => { b.textContent = 'Invia a eFM'; b.dataset.act = 'send'; });
   $('#arcNote').textContent = 'Versione studi: i sopralluoghi restano su questo dispositivo. Con "Invia a eFM" scarichi il pacchetto da caricare nella cartella eFM'+(UPLOAD_URL?'':' indicata nella mail di incarico')+'.';
@@ -1008,10 +1170,12 @@ if (dirty === false && S.ana.cod) status('Bozza ripristinata');
   if (!db) { renderArc(); return; }
   const t = setTimeout(() => { $('#arcNote').textContent = 'Archivio non ancora raggiungibile, riprovo…'; }, 10000);
   db.doc('config/listino').onSnapshot(d => { if (d.exists && d.data().items) { LO = Object.assign({}, d.data().items); try { localStorage.setItem('sac-listino', JSON.stringify(LO)); } catch(e) {} buildLST(); if (!$('#v-rules').hidden) renderLst(); if (!$('#v-rep').hidden) renderRep(); renderHead(ev()); } }, () => {});
+  db.doc('config/studi').onSnapshot(d => { if (d.exists && d.data().items) { STUDI = Object.assign({}, d.data().items); try { localStorage.setItem('sac-studi', JSON.stringify(STUDI)); } catch(e) {} if (!$('#v-dash').hidden && document.activeElement && !document.activeElement.dataset.st) renderStudio(); } }, () => {});
   db.collection('sopralluoghi').orderBy('updated','desc').limit(500).onSnapshot(snap => {
     if (!snap.metadata.fromCache) clearTimeout(t);
     archive = snap.docs.map(d => Object.assign({id:d.id}, d.data())).filter(d => d.ana);
     if (!$('#v-arc').hidden) renderArc();
+    if (!$('#v-dash').hidden) renderDash();
   }, () => { clearTimeout(t); $('#arcNote').textContent = 'Archivio non disponibile in questa vista.'; renderArc(); });
 })();
 }

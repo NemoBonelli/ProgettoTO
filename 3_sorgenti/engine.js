@@ -114,14 +114,15 @@ if (typeof module !== 'undefined') module.exports = { evaluate, dmAct, budTxt };
 function rng(b) { if (!b) return ''; const f = x => (Math.round(x / 100) * 100).toLocaleString('it-IT', { useGrouping: 'always' }); return f(b * 0.7) + ' – ' + f(b * 1.3); }
 if (typeof module !== 'undefined') module.exports.rng = rng;
 // ---------- Fase 6A: selezione, parcella preliminare (Allegato 1 rev.2 + Contratto Quadro) ----------
-const F6DEF = { strat: 2500, scomp: 50, quadri: 15, chius: 1, mac: 1, camp: 6, kw: 'b3', cse: true, pmo: [2500, 3500, 4000],
+const F6DEF = { spese: 25, cme: 0, cmeData: '', quadri: 15, chius: 1, mac: 1, camp: 6, kw: 'b3', cse: false, pmo: [2500, 3500, 4000],
   Q: { 'QbIII.01 Relazioni, elaborati grafici e calcoli esecutivi': 0.15, 'QbIII.02 Particolari costruttivi': 0.05, 'QbIII.03 CME, quadro economico, elenco prezzi': 0.03, 'QbIII.04 Schema di contratto e capitolato': 0.01, 'QbIII.05 Piano di manutenzione': 0.03, 'QbIII.07 PSC': 0.10, 'QcI.01 Direzione Lavori': 0.32, 'QcI.09 Contabilità': 0.045, 'QcI.11 Certificato di regolare esecuzione': 0.04, 'QcI.12 CSE': 0.25 },
+  Qon: { 'QbIII.01 Relazioni, elaborati grafici e calcoli esecutivi': true, 'QbIII.03 CME, quadro economico, elenco prezzi': true, 'QcI.01 Direzione Lavori': true, 'QcI.09 Contabilità': true, 'QcI.11 Certificato di regolare esecuzione': true, 'QbIII.07 PSC': true, 'QcI.12 CSE': true },
   G: { EL: ['IA.03', 1.15], IS: ['IA.03', 1.15], SP: ['IA.03', 1.15], ME: ['IA.02', 0.85], PI: ['IA.01', 0.75], ST: ['E.20', 0.95], AM: ['E.20', 0.95], CL: ['E.20', 0.95] } };
 function f6Default(c) { return (c.sev === 'R' || c.sev === 'G') ? 'att' : 'rinv'; }
 function supN(a) { const n = Number(String(a.sup || '').replace(/\./g, '').replace(',', '.')); return isNaN(n) ? 0 : n; }
-function dmFee(V, G, Q) { if (!V) return 0; const P = 0.03 + 10 / Math.pow(V, 0.4); const CP = V * G * Q * P; const K = V <= 1e6 ? 0.25 : V >= 25e6 ? 0.10 : 0.25 - 0.15 * (V - 1e6) / 24e6; return CP * (1 + K); }
+function dmFee(V, G, Q, sp) { if (!V) return 0; const P = 0.03 + 10 / Math.pow(V, 0.4); const CP = V * G * Q * P; return CP * (1 + (sp === undefined ? 25 : Number(sp)) / 100); }
 function parcella(r, S) {
-  const f = Object.assign({}, F6DEF, (S.f6 || {}).par || {}), dec = (S.f6 || {}).dec || {}, ovl = (S.f6 || {}).lines || {};
+  const f = Object.assign({}, F6DEF, (S.f6 || {}).par || {}); f.Qon = Object.assign({}, F6DEF.Qon, ((S.f6 || {}).par || {}).Qon || {}); const dec = (S.f6 || {}).dec || {}, ovl = (S.f6 || {}).lines || {};
   const sup = supN(S.ana || {}), band = (a, b, c, d) => sup <= a[0] ? a[1] : sup <= b[0] ? b[1] : c;
   const eligible = r.crit.filter(c => c.p !== 'C' && c.sev !== 'B');
   const D = c => dec[c.key] || f6Default(c);
@@ -132,11 +133,15 @@ function parcella(r, S) {
   const add = (k, desc, crit, amt, refs) => { if (!refs.length && k !== 'S' && k !== 'PMO') return; const o = ovl[k] || {}; lines.push({ k, desc: desc + (refs.length ? ' (' + ids(refs) + ')' : ''), crit, auto: Math.round(amt * 100) / 100, imp: o.imp !== undefined && o.imp !== '' ? Number(o.imp) : Math.round(amt * 100) / 100, off: !!o.off, refs: refs.map(c => c.id) }); };
   // valore opere (CME DEI) per categoria
   const lav = sel.filter(c => c.bL > 0 || (c.corpo && c.b > 0));
-  const V = lav.reduce((s, c) => s + (c.corpo ? c.b : c.bL), 0);
-  const byCat = {}; lav.forEach(c => { const g = f.G[c.ambId] || ['E.20', 0.95]; const k = g[0]; byCat[k] = byCat[k] || { G: g[1], V: 0 }; byCat[k].V += c.corpo ? c.b : c.bL; });
-  const Qs = Object.entries(f.Q).filter(([k]) => f.cse || !/CSE|PSC/.test(k)).reduce((s, [, v]) => s + Number(v), 0);
-  const A = Object.values(byCat).reduce((s, x) => s + dmFee(x.V, x.G, Qs), 0);
-  add('A', 'Progettazione esecutiva, ' + (f.cse ? 'PSC, ' : '') + 'Direzione Lavori, contabilità, CRE' + (f.cse ? ' e CSE' : '') + ' per gli interventi a computo', '§ 11 – criterio parametrico D.Lgs. 36/2023 / DM 17.06.2016 (' + Object.entries(byCat).map(([k, x]) => k + ' G=' + x.G).join('; ') + ')', A, lav);
+  const Vst = lav.reduce((s, c) => s + (c.corpo ? c.b : c.bL), 0);
+  const cme = Number(f.cme) || 0, V = cme || Vst, scale = Vst ? V / Vst : 0;
+  const byCat = {}; lav.forEach(c => { const g = f.G[c.ambId] || ['E.20', 0.95]; const k = g[0]; byCat[k] = byCat[k] || { G: g[1], V: 0 }; byCat[k].V += (c.corpo ? c.b : c.bL) * scale; });
+  if (cme && !Vst) byCat['IA.03'] = { G: 1.15, V: cme };
+  const Qsel = Object.entries(f.Q).filter(([k]) => f.Qon[k] && (f.cse || !/CSE|PSC/.test(k)));
+  const Qs = Qsel.reduce((s, [, v]) => s + Number(v), 0);
+  const A = Object.values(byCat).reduce((s, x) => s + dmFee(x.V, x.G, Qs, f.spese), 0);
+  const qCodes = Qsel.map(([k]) => k.split(' ')[0]).join(', ');
+  add('A', 'Progettazione esecutiva, CME, Direzione Lavori' + (f.cse ? ', PSC e CSE' : '') + ' per gli interventi a computo. Rilievo dei manufatti escluso se già remunerato con altro incarico', '§ 11 – parametrico DM 17.06.2016 (' + Object.entries(byCat).map(([k, x]) => k).join(' + ') + '; ' + qCodes + '; spese ' + f.spese + '%)', A, lav.length ? lav : (cme ? sel.slice(0, 1) : []));
   const diriEl = on(/^(EL1|EL3|EL5|EL8|SP1|SP2|SP6)\./).filter(c => c.ap || /Di\.Ri/.test(c.i));
   const diriElAmt = sup <= 10000 ? 8500 : sup <= 20000 ? 15000 : 25000, qInc = sup <= 10000 ? 15 : sup <= 20000 ? 25 : 35;
   add('DIRI', 'DIRI unica impianto elettrico ante 2008: rilievo, schemi as-built, rete di terra, prove CEI 64-8/6', '§ 6 – impianto elettrico ' + (sup <= 10000 ? '< 10.000 m²' : sup <= 20000 ? '10.001–20.000 m²' : '> 20.000 m²') + '; fino a ' + qInc + ' quadri' + (f.quadri > qInc ? ' + ' + (f.quadri - qInc) + ' quadri × € 350' : ' compresi'), diriElAmt + Math.max(0, f.quadri - qInc) * 350, diriEl);
@@ -167,16 +172,17 @@ function parcella(r, S) {
   add('DOC', 'Recupero documentale: DICO e progetti presso conduttore, installatori e manutentori', '§ 3 – ricerca e recupero documentale', 350, doc);
   // lettere come in parcella
   lines.forEach((l, i) => { l.rif = String.fromCharCode(65 + i); });
-  const firstProg = lines.find(l => l.k === 'A' && !l.off);
-  const scomp = firstProg ? Math.min(firstProg.imp, f.strat * f.scomp / 100) : 0;
-  const prest = lines.filter(l => !l.off).reduce((s, l) => s + l.imp, 0) - scomp;
+  const scomp = 0;
+  const prest = lines.filter(l => !l.off).reduce((s, l) => s + l.imp, 0);
   const tot6A = V + prest;
   const pmoAmt = tot6A <= 10000 ? f.pmo[0] : tot6A <= 30000 ? f.pmo[1] : f.pmo[2];
   const pmo = { rif: String.fromCharCode(65 + lines.length), k: 'PMO', desc: 'PMO Fase 6A – presidio dell\'attuazione delle misure sul singolo immobile.', crit: '§ 2 – fascia valore complessivo misure ' + (tot6A <= 10000 ? 'fino a € 10.000' : tot6A <= 30000 ? 'tra € 10.000 e € 30.000' : 'oltre € 30.000'), imp: (ovl.PMO && ovl.PMO.imp !== undefined && ovl.PMO.imp !== '') ? Number(ovl.PMO.imp) : pmoAmt, auto: pmoAmt, off: !!(ovl.PMO && ovl.PMO.off) };
-  const strat = { rif: 'S', k: 'S', desc: 'Strategia preliminare Fase 6A – attivazione (Approvazione 1): presa in carico CA5A, documentazione integrativa e DCM, riesame criticità, attribuzioni P/C, stime aggiornate, cronoprogramma preliminare.', crit: 'Contratto Quadro 20102.22 – forfait per immobile', imp: f.strat, auto: f.strat, off: false };
+  const strat = { rif: '', k: 'S', desc: 'Strategia preliminare Fase 6A: presa in carico CA5A, documentazione integrativa e DCM, riesame criticità e attribuzioni P/C, aggiornamento stime, strategia di attenuazione.', crit: 'Compresa nel PMO Fase 6A – Contratto Quadro 20102.22 rev05, art. 4.1', imp: 0, auto: 0, off: false };
+  f.strat = 0;
+  const lineA = lines.find(l => l.k === 'A'), profDM = lineA && !lineA.off ? lineA.imp : 0;
   // non valorizzate
   r.crit.forEach(c => { if (c.p === 'C' || c.sev === 'B') nv.push([c.id, c.el, 'A carico del conduttore secondo la TDD; da confermare il riparto.']); else if (D(c) === 'rinv') nv.push([c.id, c.el, c.w === 'Enquiry' && /5B|VV\.F/.test(c.i) ? 'Rinviata alla Fase 6B dopo acquisizione e verifica degli atti VV.F.' : 'Rinviata su decisione T.O. (Approvazione 2).']); else if (D(c) === 'escl') nv.push([c.id, c.el, 'Esclusa su decisione T.O.']); else if (!lines.some(l => l.refs.includes(c.id))) nv.push([c.id, c.el, c.bL ? 'Solo opere: valorizzata nel CME.' : 'Nessuna prestazione professionale associata a listino: da quotare se necessaria.']); });
   const profTot = prest + (pmo.off ? 0 : pmo.imp);
-  return { f, sup, V, byCat, Qs, lines, scomp, pmo, strat, nv, profTot, totale: V + profTot, totConStrat: V + profTot + f.strat, sel, eligible, D };
+  return { f, sup, V, Vst, cme: !!cme, byCat, Qs, qCodes, lines, scomp, pmo, strat, nv, profTot, profDM, profLst: profTot - profDM, totale: V + profTot, totConStrat: V + profTot, sel, eligible, D };
 }
 if (typeof module !== 'undefined') module.exports.parcella = parcella;

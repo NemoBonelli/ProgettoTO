@@ -68,3 +68,13 @@ Checklist (rules.json, 66 domande):
 
 Versione studi (2_studi_github): l'elenco dei siti è cifrato. Ogni studio sblocca solo i propri immobili con il codice personale (file "Codici accesso studi.xlsx", riservato eFM, non incluso). I codici non sono cambiati. Per rigenerare dopo `node build.js`: mettere `codici.json` in 3_sorgenti e lanciare `node vault_studi.mjs`.
 Su GitHub caricare index.html e manuale.html.
+
+## Aggiornamento del 18/12/2026 (2) – Cruscotto eFM e parcella rev05
+
+- Nuova scheda **Cruscotto** (solo edizione completa): tutti gli immobili del calendario con l'ultimo sopralluogo salvato, filtri per studio/lotto/stato/giudizio, stato di avanzamento registrato (campi `stato`, `statoLog` nel documento `sopralluoghi/<id>`; Salva li conserva), Excel di riepilogo, parcelle 6A in serie.
+- **Bozza di incarico allo studio** (Word): immobili e date dal calendario, anagrafica e compensi per fascia di superficie salvati in `config/studi` (scrivono solo gli Editor). Campi mancanti evidenziati in giallo.
+- **Parcella 6A** allineata a Contratto Quadro 20102.22 rev05 e Allegato 1 rev.3: Strategia preliminare compresa nel PMO (nessun forfait né scomputo), PMO 2.500/3.500/4.000, spese parcella DM 25%, prestazioni DM selezionabili, fatturazione 50/50 e PMO 100% all'avvio. Formato come la parcella di Vicenza Rev02. Valore opere da CME (campo + data) o, se manca, stima dalle voci di listino dichiarata in parcella.
+- Corretto: apertura della scheda Fase 6 su un sopralluogo salvato senza dati Fase 6; barra semafori a 8 ambiti.
+- La versione studi non contiene cruscotto, Fase 6 né dati degli studi (build.js li toglie).
+
+- Pulsante **Manuale** in alto a destra: nella pagina eFM apre il manuale su claude.ai, nella versione studi apre `manuale.html` (da caricare su GitHub accanto a `index.html`).
