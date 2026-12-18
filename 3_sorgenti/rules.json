@@ -1,0 +1,4470 @@
+{
+ "version": "1.0 · agg. 18/12/2026",
+ "gate": {
+  "q": "Livello di verifica dell'ambito",
+  "opts": [
+   {
+    "k": "full",
+    "l": "Sopralluogo + documentazione",
+    "s": "",
+    "t": ""
+   },
+   {
+    "k": "doc",
+    "l": "Solo documentale (non ispezionato)",
+    "s": "",
+    "t": "Verifica solo documentale: impianti non ispezionati in campo."
+   },
+   {
+    "k": "nodoc",
+    "l": "Ispezionato, documentazione non fornita",
+    "s": "G",
+    "t": "Documentazione non fornita o in corso di analisi.",
+    "c": {
+     "el": "Documentazione",
+     "q": "Giudizio documentale sospeso",
+     "i": "Richiedere fascicolo tecnico completo",
+     "w": "Breve",
+     "p": "P",
+     "n": "Richiesta documentazione"
+    }
+   },
+   {
+    "k": "nv",
+    "l": "Non verificato (accesso impedito / non ispezionato)",
+    "s": "NV",
+    "t": "Ambito non verificato in sopralluogo."
+   }
+  ]
+ },
+ "anagrafica": [
+  [
+   "cod",
+   "Cod. edificio",
+   "text"
+  ],
+  [
+   "nome",
+   "Nome edificio",
+   "text"
+  ],
+  [
+   "indirizzo",
+   "Indirizzo",
+   "text"
+  ],
+  [
+   "comune",
+   "Comune",
+   "text"
+  ],
+  [
+   "prov",
+   "Provincia",
+   "text"
+  ],
+  [
+   "regione",
+   "Regione",
+   "text"
+  ],
+  [
+   "lotto",
+   "Lotto",
+   "text"
+  ],
+  [
+   "sup",
+   "Superficie coperta (m²)",
+   "text"
+  ],
+  [
+   "cluster",
+   "Cluster <30'",
+   "text"
+  ],
+  [
+   "prio",
+   "Priorità",
+   "text"
+  ],
+  [
+   "data",
+   "Conferma data effettiva sopralluogo",
+   "date"
+  ],
+  [
+   "tecnico",
+   "Team incaricato",
+   "text"
+  ],
+  [
+   "anno",
+   "Data costruzione (anno)",
+   "number"
+  ],
+  [
+   "rist",
+   "Data ultima ristrutturazione (anno)",
+   "number"
+  ],
+  [
+   "conduttore",
+   "Conduttore",
+   "text"
+  ],
+  [
+   "nonisp",
+   "Ambienti non ispezionati (e motivo)",
+   "text"
+  ]
+ ],
+ "ambiti": [
+  {
+   "id": "ST",
+   "n": "I",
+   "name": "Struttura e involucro",
+   "qs": [
+    {
+     "id": "ST2",
+     "q": "Stato di conservazione delle strutture",
+     "h": "Stato manutentivo: non incide sul semaforo di compliance.",
+     "opts": [
+      {
+       "k": "buono",
+       "l": "Buono / discreto",
+       "s": "",
+       "t": "Il fabbricato nel suo complesso si presenta in buono stato di conservazione."
+      },
+      {
+       "k": "med",
+       "l": "Mediocre (distacchi copriferro, ossidazione armature)",
+       "s": "",
+       "t": "Stato manutentivo mediocre, con distacchi del copriferro e ossidazione delle armature.",
+       "c": {
+        "el": "Strutture",
+        "q": "Degrado progressivo degli elementi strutturali",
+        "i": "Indagine strutturale e ripristino calcestruzzi",
+        "w": "Medio",
+        "p": "P",
+        "n": "Da quantificare dopo indagine",
+        "v": [
+         [
+          "P_STRUTT",
+          1
+         ],
+         [
+          "L_CLS",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "pess",
+       "l": "Scadente / dissesti",
+       "s": "",
+       "t": "Presenti dissesti o degrado strutturale rilevante.",
+       "c": {
+        "el": "Strutture",
+        "q": "Possibile pericolo per la stabilità",
+        "i": "Verifica strutturale urgente e messa in sicurezza",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Verifica strutturale",
+        "v": [
+         [
+          "P_STRUTT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ST3",
+     "q": "Copertura e infiltrazioni",
+     "h": "Stato manutentivo: non incide sul semaforo di compliance.",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Buona",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "loc",
+       "l": "Infiltrazioni / degradi localizzati",
+       "s": "",
+       "t": "Infiltrazioni o degradi localizzati in copertura.",
+       "c": {
+        "el": "Copertura",
+        "q": "Danni a finiture e impianti",
+        "i": "Ripristino puntuale del manto",
+        "w": "Medio",
+        "p": "P",
+        "n": "Da quantificare",
+        "v": [
+         [
+          "L_COPERT",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "gravi",
+       "l": "Degrado esteso",
+       "s": "",
+       "t": "Copertura con degrado esteso.",
+       "c": {
+        "el": "Copertura",
+        "q": "Infiltrazioni diffuse",
+        "i": "Rifacimento/manutenzione straordinaria copertura",
+        "w": "Breve",
+        "p": "P",
+        "n": "Da quantificare",
+        "v": [
+         [
+          "L_COPERT",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Copertura non ispezionata."
+      }
+     ]
+    },
+    {
+     "id": "ST4",
+     "q": "Linee vita, accesso e anticaduta in copertura",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Presenti con elaborato tecnico",
+       "s": "V",
+       "t": "Copertura dotata di sistemi anticaduta con elaborato tecnico."
+      },
+      {
+       "k": "parz",
+       "l": "Presenti, certificazione/elaborato da verificare",
+       "s": "G",
+       "t": "Linee vita presenti: certificazione e conformità da verificare.",
+       "c": {
+        "el": "Linee vita",
+        "q": "Sicurezza dei manutentori non dimostrabile",
+        "i": "Verifica della certificazione delle linee vita accedendo in copertura",
+        "w": "Enquiry",
+        "p": "P",
+        "n": "Verifica in copertura",
+        "v": [
+         [
+          "P_LVVERIF",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Assenti",
+       "s": "R",
+       "t": "Assenti sistemi di accesso e anticaduta in copertura.",
+       "c": {
+        "el": "Linee vita",
+        "q": "Rischio caduta dall'alto per i manutentori",
+        "i": "Elaborato tecnico della copertura (D.Lgs 81/08) e installazione/certificazione linee vita",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_ETC",
+          1
+         ],
+         [
+          "L_LINEAVITA",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ST5",
+     "q": "Conformità edilizia / planimetrie rispetto allo stato dei luoghi",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Conforme",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "min",
+       "l": "Difformità minori",
+       "s": "G",
+       "t": "Rilevate difformità edilizie rispetto alle planimetrie.",
+       "c": {
+        "el": "Conformità edilizia",
+        "q": "Documentazione non allineata",
+        "i": "Verifica titoli edilizi e aggiornamento planimetrie",
+        "w": "Medio",
+        "p": "P",
+        "n": "Accesso agli atti comunali",
+        "v": [
+         [
+          "P_EDILIZIA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "sost",
+       "l": "Difformità sostanziali",
+       "s": "R",
+       "t": "Rilevate difformità edilizie sostanziali.",
+       "c": {
+        "el": "Conformità edilizia",
+        "q": "Possibili profili di abuso edilizio",
+        "i": "Verifica legittimità e sanatoria",
+        "w": "Breve",
+        "p": "P",
+        "n": "Accesso agli atti comunali",
+        "v": [
+         [
+          "P_EDILIZIA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ST6",
+     "q": "Pensiline (struttura, copertura, ancoraggi)",
+     "h": "Pensiline di carico/scarico e di protezione delle baie.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "In buono stato, documentate",
+       "s": "V",
+       "t": "Pensiline in buono stato, con documentazione strutturale disponibile."
+      },
+      {
+       "k": "doc",
+       "l": "In buono stato, documentazione strutturale non disponibile",
+       "s": "G",
+       "t": "Pensiline prive di documentazione strutturale (progetto/collaudo).",
+       "c": {
+        "el": "Pensiline",
+        "q": "Idoneità strutturale non documentata",
+        "i": "Reperire progetto e collaudo; in mancanza verifica di idoneità statica",
+        "w": "Medio",
+        "p": "P",
+        "n": "Ricerca documentale / verifica statica",
+        "v": [
+         [
+          "P_STRUTT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "deg",
+       "l": "Degrado (ossidazione, lamiere o gronde danneggiate)",
+       "s": "G",
+       "t": "Pensiline con degrado di elementi metallici, lamiere o canali di gronda.",
+       "c": {
+        "el": "Pensiline",
+        "q": "Degrado progressivo e possibili infiltrazioni",
+        "i": "Manutenzione straordinaria: trattamento anticorrosivo e ripristino lamiere e gronde",
+        "w": "Medio",
+        "p": "P",
+        "n": "Da quantificare dopo rilievo"
+       }
+      },
+      {
+       "k": "peric",
+       "l": "Elementi instabili / rischio caduta (urti mezzi, ancoraggi)",
+       "s": "R",
+       "t": "Pensiline con elementi instabili o danneggiati da urti, con rischio di caduta.",
+       "c": {
+        "el": "Pensiline",
+        "q": "Pericolo per persone e mezzi in transito",
+        "i": "Messa in sicurezza immediata (delimitazione) e verifica strutturale",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Verifica strutturale",
+        "v": [
+         [
+          "P_STRUTT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EL",
+   "n": "II",
+   "name": "Impianti elettrici ed affini",
+   "qs": [
+    {
+     "id": "EL1",
+     "q": "DI.CO. impianto elettrico generale (DM 37/08)",
+     "h": "Verificare allegati obbligatori: progetto/schemi, relazione tipologica materiali, visura installatore.",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Completa con allegati",
+       "s": "V",
+       "t": "Presente la DI.CO. completa dell'impianto elettrico, con allegati."
+      },
+      {
+       "k": "noall_ante",
+       "l": "Senza allegati – impianto ante 27/03/2008",
+       "s": "G",
+       "t": "DI.CO. presente ma priva degli allegati obbligatori; impianto ante 2008 regolarizzabile con DIRI.",
+       "c": {
+        "el": "Impianto elettrico",
+        "q": "Non è possibile stabilire quali parti siano coperte dalla dichiarazione",
+        "i": "Redazione Di.Ri. alla normativa in essere nell'anno di installazione dell'impianto",
+        "w": "Breve",
+        "p": "P",
+        "n": "Rilievo di dettaglio",
+        "v": [
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "noall_post",
+       "l": "Senza allegati – impianto post 2008",
+       "s": "G",
+       "t": "DI.CO. presente ma priva degli allegati obbligatori (impianto post 2008).",
+       "c": {
+        "el": "Impianto elettrico",
+        "q": "Dichiarazione incompleta, DIRI non ammessa",
+        "i": "Richiedere all'installatore l'integrazione/riemissione della DI.CO. con allegati",
+        "w": "Breve",
+        "p": "P",
+        "n": "Richiesta all'impresa installatrice",
+        "v": [
+         [
+          "P_DICOINT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "parz_ante",
+       "l": "Parziale – porzioni ante 2008 non coperte",
+       "s": "G",
+       "t": "DI.CO. presente solo per alcune porzioni; porzioni ante 2008 prive di dichiarazione.",
+       "c": {
+        "el": "Impianto elettrico",
+        "q": "Porzioni di impianto non documentate",
+        "i": "Redazione Di.Ri. alla normativa in essere nell'anno di installazione dell'impianto",
+        "w": "Breve",
+        "p": "P",
+        "n": "Rilievo porzioni non coperte",
+        "v": [
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "parz_post",
+       "l": "Parziale – porzioni/ampliamenti post 2008 non coperti",
+       "s": "R",
+       "t": "DI.CO. assente per porzioni di impianto realizzate dopo il 2008 (es. piani, ampliamenti, nuovi quadri).",
+       "c": {
+        "el": "Impianto elettrico",
+        "q": "Porzioni post 2008 non regolarizzabili con DIRI; conformità non dimostrabile",
+        "i": "Rilievo, progetto e nuova DI.CO. per le porzioni non coperte",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Rilievo e progetto",
+        "v": [
+         [
+          "P_SCHEMI",
+          2
+         ],
+         [
+          "L_ADEG_EL",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass_ante",
+       "l": "Assente – impianto ante 2008",
+       "s": "R",
+       "t": "DI.CO. impianto elettrico assente (impianto ante 2008): necessaria DIRI.",
+       "c": {
+        "el": "Impianto elettrico",
+        "q": "Conformità non dimostrabile sulla base del fascicolo",
+        "i": "Redazione Di.Ri. alla normativa in essere nell'anno di installazione dell'impianto",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Rilievo di dettaglio",
+        "v": [
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass_post",
+       "l": "Assente – impianto post 2008",
+       "s": "R",
+       "t": "DI.CO. impianto elettrico assente per impianto realizzato dopo il 2008.",
+       "c": {
+        "el": "Impianto elettrico",
+        "q": "Conformità non dimostrabile; DIRI non ammessa",
+        "i": "Rilievo stato di fatto, progetto e nuova DI.CO.",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Rilievo e progetto",
+        "v": [
+         [
+          "P_SCHEMI",
+          4
+         ],
+         [
+          "L_ADEG_EL",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Documentazione impianto elettrico in corso di analisi."
+      }
+     ]
+    },
+    {
+     "id": "EL2",
+     "q": "Corrispondenza schemi/tavole con lo stato di fatto",
+     "h": "Confrontare quadri, partenze ed etichette con gli unifilari.",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Corrispondente",
+       "s": "V",
+       "t": "Schemi corrispondenti allo stato di fatto."
+      },
+      {
+       "k": "min",
+       "l": "Difformità minori (etichette, riserve)",
+       "s": "G",
+       "t": "Difformità minori tra schemi e stato di fatto (etichettatura, partenze di riserva).",
+       "c": {
+        "el": "Quadri elettrici",
+        "q": "Difficoltà di sezionamento sicuro in manutenzione",
+        "i": "Aggiornare schemi ed etichette delle partenze",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "L_QUADRO",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "sost",
+       "l": "Difformità sostanziali / quadri non documentati",
+       "s": "R",
+       "t": "L'impianto realizzato è difforme dai disegni disponibili; presenti quadri elettrici non documentati.",
+       "c": {
+        "el": "Impianto elettrico",
+        "q": "Non è possibile stabilire quali parti e modifiche siano coperte dalle dichiarazioni; rischio di sezionamenti errati",
+        "i": "Ricostruzione stato di fatto, schemi unifilari aggiornati e DI.CO. per i quadri modificati",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Nuovi progetti e ricostruzione dello stato di fatto",
+        "v": [
+         [
+          "P_SCHEMI",
+          4
+         ],
+         [
+          "L_ADEG_EL",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Schemi/tavole assenti",
+       "s": "G",
+       "t": "Schemi elettrici non presenti nel fascicolo.",
+       "c": {
+        "el": "Quadri elettrici",
+        "q": "Manutenzione e ricerca guasti difficoltose",
+        "i": "Rilievo e redazione schemi unifilari",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_SCHEMI",
+          4
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "EL3",
+     "q": "Impianto di terra: DI.CO./denuncia e verifiche periodiche DPR 462/01",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Denuncia presente e verifiche periodiche in corso di validità",
+       "s": "V",
+       "t": "Impianto di terra denunciato e sottoposto a verifiche periodiche."
+      },
+      {
+       "k": "noper",
+       "l": "Denuncia presente, verifiche periodiche non reperite",
+       "s": "B",
+       "t": "Impianto di terra denunciato; verifiche periodiche DPR 462/01 non reperite (obbligo del datore di lavoro/conduttore).",
+       "c": {
+        "el": "Impianto di terra",
+        "q": "Efficienza della rete di terra e coordinamento con le protezioni non confermabili",
+        "i": "Misura della resistenza di terra e verifica coordinamento protezioni; verifica periodica",
+        "w": "Immediato",
+        "p": "C",
+        "n": "Nuovo verbale di misurazione",
+        "v": [
+         [
+          "P_TERRA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "DI.CO./denuncia impianto di terra assente",
+       "s": "R",
+       "t": "Assente la DI.CO./denuncia dell'impianto di terra.",
+       "c": {
+        "el": "Impianto di terra",
+        "q": "Protezione contro i contatti indiretti non dimostrabile",
+        "i": "Verifica, DI.CO./DIRI e denuncia impianto di terra",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Misure strumentali",
+        "v": [
+         [
+          "P_TERRA",
+          1
+         ],
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "EL4",
+     "q": "Valutazione del rischio fulminazione (CEI EN 62305-2)",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Presente e aggiornata, nessuna misura richiesta",
+       "s": "V",
+       "t": "Valutazione del rischio fulminazione presente e aggiornata."
+      },
+      {
+       "k": "mis",
+       "l": "Presente, richiede misure non attuate (es. SPD)",
+       "s": "G",
+       "t": "La valutazione del rischio fulminazione richiede misure di protezione (es. contro le sovratensioni) non attuate.",
+       "c": {
+        "el": "Protezione scariche atmosferiche",
+        "q": "Rischio residuo superiore al tollerabile",
+        "i": "Installazione delle protezioni previste (SPD/LPS)",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "L_SPD",
+          2
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Assente o non aggiornata",
+       "s": "R",
+       "t": "Manca la valutazione del rischio fulminazione aggiornata.",
+       "c": {
+        "el": "Protezione scariche atmosferiche",
+        "q": "Non è possibile stabilire se le protezioni esistenti siano sufficienti",
+        "i": "Redigere la valutazione del rischio di fulminazione diretta e indiretta",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Da eseguire",
+        "v": [
+         [
+          "P_FULMINI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "EL5",
+     "q": "Cabina MT/BT",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentata (DI.CO., schemi, adeguamento CEI 0-16)",
+       "s": "V",
+       "t": "Cabina MT/BT documentata."
+      },
+      {
+       "k": "parz",
+       "l": "Documentazione parziale (schemi/progetto mancanti)",
+       "s": "G",
+       "t": "Cabina MT/BT con documentazione parziale (schemi o progetto non allegati).",
+       "c": {
+        "el": "Cabina MT/BT",
+        "q": "Configurazione non verificabile",
+        "i": "Redigere/acquisire schema quadro MT/BT e power center",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_CABINA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Non documentata",
+       "s": "R",
+       "t": "Cabina MT/BT priva di documentazione.",
+       "c": {
+        "el": "Cabina MT/BT",
+        "q": "Conformità non dimostrabile",
+        "i": "Rilievo, schemi e DI.CO./DIRI della cabina",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Rilievo cabina",
+        "v": [
+         [
+          "P_CABINA",
+          1
+         ],
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "EL6",
+     "q": "Utenze aggiunte (carica muletti, UPS, rack, colonnine): DI.CO.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": "Nessuna utenza aggiunta rilevata."
+      },
+      {
+       "k": "ok",
+       "l": "Presenti e documentate",
+       "s": "V",
+       "t": "Utenze aggiunte documentate da DI.CO."
+      },
+      {
+       "k": "ass",
+       "l": "Presenti senza DI.CO. – non del conduttore post 2020",
+       "s": "R",
+       "t": "Utenze aggiunte (es. carica muletti, UPS, quadri) prive di DI.CO.",
+       "c": {
+        "el": "Impianto elettrico – utenze aggiunte",
+        "q": "Conformità delle nuove linee e dei quadri non dimostrabile",
+        "i": "Acquisire DI.CO. e progetto dei quadri di alimentazione",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Richiesta all'impresa installatrice",
+        "v": [
+         [
+          "P_DICOINT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Installate da BRT dopo il 01/01/2020",
+       "s": "B",
+       "t": "Utenze installate dal conduttore dopo il 2020 (es. colonnine di ricarica, carica muletti): censite, competenza conduttore, conformità non valutata.",
+       "c": {
+        "el": "Utenze del conduttore post 2020",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire DI.CO. e progetti dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "EL7",
+     "q": "Stato di conservazione quadri e impianto",
+     "h": "Stato manutentivo: non incide sul semaforo, salvo non conformità di sicurezza.",
+     "opts": [
+      {
+       "k": "buono",
+       "l": "Buono / discreto",
+       "s": "",
+       "t": "Buono stato di conservazione."
+      },
+      {
+       "k": "med",
+       "l": "Mediocre",
+       "s": "",
+       "t": "Stato di conservazione mediocre.",
+       "c": {
+        "el": "Impianto elettrico",
+        "q": "Possibile decadimento delle prestazioni",
+        "i": "Manutenzione straordinaria dei quadri",
+        "w": "Medio",
+        "p": "P/C",
+        "n": "",
+        "v": [
+         [
+          "L_QUADRO",
+          2
+         ]
+        ]
+       }
+      },
+      {
+       "k": "pess",
+       "l": "Non conformità di sicurezza (parti attive accessibili)",
+       "s": "R",
+       "t": "Rilevate parti attive accessibili (non conformità di sicurezza).",
+       "c": {
+        "el": "Impianto elettrico",
+        "q": "Rischio di contatto diretto",
+        "i": "Messa in sicurezza immediata",
+        "w": "Immediato",
+        "p": "P/C",
+        "n": "",
+        "v": [
+         [
+          "L_SICEL",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "EL8",
+     "q": "Power center / CED e relativi quadri: DI.CO. e schemi",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentati (DI.CO., schemi dei quadri, UPS)",
+       "s": "V",
+       "t": "Power center / CED e relativi quadri documentati con DI.CO. e schemi."
+      },
+      {
+       "k": "ass_ante",
+       "l": "DI.CO./schemi assenti – realizzazione ante 2008",
+       "s": "G",
+       "t": "Quadri del power center / CED privi di DI.CO. o schemi (realizzazione ante 2008).",
+       "c": {
+        "el": "Power center / CED",
+        "q": "Conformità dei quadri non dimostrabile",
+        "i": "Di.Ri. dei quadri e rilievo schemi as-built",
+        "w": "Breve",
+        "p": "P",
+        "n": "Ricerca DI.CO. presso installatore",
+        "v": [
+         [
+          "P_DICOINT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass_post",
+       "l": "DI.CO./schemi assenti – realizzazione post 2008",
+       "s": "R",
+       "t": "Quadri del power center / CED privi di DI.CO. o schemi (realizzazione post 2008, Di.Ri. non ammessa).",
+       "c": {
+        "el": "Power center / CED",
+        "q": "Porzione non regolarizzabile con Di.Ri.",
+        "i": "Acquisire DI.CO.; in mancanza rilievo, adeguamento e nuova DI.CO. dei quadri",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Richiesta all'impresa installatrice",
+        "v": [
+         [
+          "P_DICOINT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Installati da BRT dopo il 01/01/2020",
+       "s": "B",
+       "t": "Power center / CED realizzato dal conduttore dopo il 2020: competenza conduttore.",
+       "c": {
+        "el": "Power center / CED",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire DI.CO. e schemi dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "EL9",
+     "q": "Torri faro (illuminazione piazzale): DI.CO., messa a terra, idoneità statica",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentate (DI.CO., terra, verifica statica)",
+       "s": "V",
+       "t": "Torri faro documentate (DI.CO., collegamento a terra e idoneità statica)."
+      },
+      {
+       "k": "parz",
+       "l": "DI.CO. presente, idoneità statica/terra non documentate",
+       "s": "G",
+       "t": "Torri faro con DI.CO. ma senza documentazione di idoneità statica o del collegamento a terra.",
+       "c": {
+        "el": "Torri faro",
+        "q": "Stabilità e protezione non documentate",
+        "i": "Verifica statica dei pali e misura della resistenza di terra",
+        "w": "Breve",
+        "p": "P",
+        "n": "Verifica strumentale"
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Prive di documentazione",
+       "s": "R",
+       "t": "Torri faro prive di DI.CO. e di documentazione.",
+       "c": {
+        "el": "Torri faro",
+        "q": "Sicurezza elettrica e statica non dimostrabili",
+        "i": "Acquisire DI.CO.; in mancanza verifica e certificazione",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Richiesta all'impresa installatrice",
+        "v": [
+         [
+          "P_DICOINT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Installate da BRT dopo il 01/01/2020",
+       "s": "B",
+       "t": "Torri faro installate dal conduttore dopo il 2020: competenza conduttore.",
+       "c": {
+        "el": "Torri faro",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire DI.CO. e documentazione dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "IS",
+   "n": "III",
+   "name": "Illuminazione di sicurezza",
+   "qs": [
+    {
+     "id": "IS1",
+     "q": "DI.CO. illuminazione di sicurezza",
+     "h": "Può essere compresa nella DI.CO. elettrica: verificare che gli apparecchi di emergenza siano nell'elenco materiali.",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Presente (anche inclusa nella DI.CO. elettrica) e completa",
+       "s": "V",
+       "t": "Presente la DI.CO. dell'illuminazione di sicurezza, completa di elenco materiali."
+      },
+      {
+       "k": "parz",
+       "l": "Presente ma non copre tutte le aree / nuovi apparecchi",
+       "s": "G",
+       "t": "DI.CO. presente ma non copre tutte le aree o gli apparecchi di recente installazione.",
+       "c": {
+        "el": "Illuminazione di sicurezza",
+        "q": "Copertura documentale incompleta",
+        "i": "Integrare DI.CO. per aree e apparecchi non coperti",
+        "w": "Breve",
+        "p": "P/C",
+        "n": "",
+        "v": [
+         [
+          "P_DICOINT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Assente",
+       "s": "R",
+       "t": "Manca la dichiarazione di conformità dell'illuminazione di sicurezza.",
+       "c": {
+        "el": "Illuminazione di sicurezza",
+        "q": "Funzionamento in mancanza rete e copertura delle vie di esodo non dimostrabili",
+        "i": "Progetto illuminazione di sicurezza, integrazione apparecchi e nuova DI.CO.",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Verifica illuminotecnica",
+        "v": [
+         [
+          "P_PROGIS",
+          1
+         ],
+         [
+          "L_EMERG",
+          0
+         ],
+         [
+          "P_DICOINT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "IS2",
+     "q": "Funzionamento apparecchi (prova / LED di stato)",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Tutti funzionanti",
+       "s": "V",
+       "t": "Apparecchi di emergenza funzionanti."
+      },
+      {
+       "k": "ko",
+       "l": "Alcuni non funzionanti (LED rosso, batteria esaurita)",
+       "s": "B",
+       "t": "Presenti apparecchi di emergenza non funzionanti (LED rosso / batteria esaurita): manutenzione a carico del conduttore, da eseguire subito.",
+       "c": {
+        "el": "Illuminazione di sicurezza",
+        "q": "Assenza di illuminazione in caso di mancanza rete",
+        "i": "Sostituzione batterie/apparecchi e aggiornamento registro",
+        "w": "Immediato",
+        "p": "C",
+        "n": "Registro di manutenzione illuminazione di emergenza",
+        "v": [
+         [
+          "L_BATT",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "IS3",
+     "q": "Copertura di vie di esodo, uscite e locali tecnici",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Adeguata",
+       "s": "V",
+       "t": "Copertura delle vie di esodo adeguata."
+      },
+      {
+       "k": "car",
+       "l": "Carenze puntuali (locale cabina, uscite, sezionali senza apparecchi)",
+       "s": "R",
+       "t": "Mancano apparecchi di emergenza in alcuni punti (es. locale cabina, uscite, sezionali).",
+       "c": {
+        "el": "Illuminazione di sicurezza",
+        "q": "Vie di esodo non illuminate in emergenza",
+        "i": "Installazione apparecchi di emergenza e pittogrammi mancanti",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "L_EMERG",
+          0
+         ],
+         [
+          "L_PITTO",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "IS4",
+     "q": "Segnaletica luminosa uscite (pittogrammi)",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Presente, a funzionamento permanente",
+       "s": "V",
+       "t": "Segnaletica luminosa delle uscite presente e funzionante."
+      },
+      {
+       "k": "circ",
+       "l": "Collegata al circuito di emergenza (spenta in esercizio ordinario)",
+       "s": "R",
+       "t": "Pittogrammi spenti in esercizio ordinario perché collegati al circuito delle lampade di emergenza.",
+       "c": {
+        "el": "Illuminazione di sicurezza",
+        "q": "Uscite e percorsi di esodo non facilmente riconoscibili",
+        "i": "Adeguare la segnaletica al funzionamento permanente (riconfigurazione o segnalatori dedicati)",
+        "w": "Immediato",
+        "p": "C",
+        "n": "Registro antincendio",
+        "v": [
+         [
+          "L_PITTO",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Mancante in alcuni punti",
+       "s": "R",
+       "t": "Pittogrammi di indicazione delle vie di esodo mancanti in alcuni punti.",
+       "c": {
+        "el": "Illuminazione di sicurezza",
+        "q": "Vie di esodo non segnalate",
+        "i": "Installazione pittogrammi luminosi",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "L_PITTO",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "IS5",
+     "q": "Progetto / dimensionamento illuminotecnico",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Presente",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Assente",
+       "s": "G",
+       "t": "Assente il dimensionamento illuminotecnico.",
+       "c": {
+        "el": "Illuminazione di sicurezza",
+        "q": "Livelli di illuminamento non dimostrabili",
+        "i": "Verifica illuminotecnica",
+        "w": "Breve",
+        "p": "P",
+        "n": "Verifica illuminotecnica",
+        "v": [
+         [
+          "P_ILLUM",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "IS6",
+     "q": "Registro di manutenzione",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Presente e aggiornato",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Non disponibile",
+       "s": "B",
+       "t": "Registro di manutenzione dell'illuminazione di emergenza non disponibile (competenza conduttore).",
+       "c": {
+        "el": "Illuminazione di sicurezza",
+        "q": "Controlli periodici non documentati",
+        "i": "Acquisire il registro dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ME",
+   "n": "IV",
+   "name": "Impianti meccanici, gas, idrico",
+   "qs": [
+    {
+     "id": "ME1",
+     "q": "Generatore di calore: DI.CO. di installazione",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": "Generatore di calore non presente."
+      },
+      {
+       "k": "ok",
+       "l": "Presente",
+       "s": "V",
+       "t": "Presente la DI.CO. del generatore di calore."
+      },
+      {
+       "k": "ass_ante",
+       "l": "Assente – installazione ante 2008",
+       "s": "R",
+       "t": "DI.CO. del generatore di calore assente (installazione ante 2008): necessaria DIRI.",
+       "c": {
+        "el": "Impianto termico",
+        "q": "Conformità non dimostrabile",
+        "i": "Redazione Di.Ri. alla normativa in essere nell'anno di installazione dell'impianto",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass_post",
+       "l": "Assente – installazione post 2008 / nuovo generatore",
+       "s": "R",
+       "t": "Assente la DI.CO. del generatore di calore installato dopo il 2008.",
+       "c": {
+        "el": "Impianto termico",
+        "q": "Conformità non dimostrabile, DIRI non ammessa",
+        "i": "Richiedere DI.CO. all'installatore o rilievo e nuova DI.CO.",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Richiesta all'impresa installatrice",
+        "v": [
+         [
+          "P_DICOINT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Accesso alla centrale termica non consentito."
+      }
+     ]
+    },
+    {
+     "id": "ME2",
+     "q": "Pratica INAIL centrale termica (> 35 kW)",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presente con verbale di verifica",
+       "s": "V",
+       "t": "Pratica INAIL presente con verbale di verifica."
+      },
+      {
+       "k": "parz",
+       "l": "Esame progetto presente, verbale di prima verifica mancante",
+       "s": "G",
+       "t": "Pratica INAIL presente ma senza verbale di prima verifica.",
+       "c": {
+        "el": "Centrale termica",
+        "q": "Messa in servizio non completata documentalmente",
+        "i": "Richiedere/eseguire la prima verifica INAIL",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_VERIFPER",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Assente",
+       "s": "R",
+       "t": "Pratica INAIL della centrale termica assente.",
+       "c": {
+        "el": "Centrale termica",
+        "q": "Impianto non denunciato",
+        "i": "Denuncia INAIL con progetto (Raccolta R)",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_INAIL",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ME3",
+     "q": "Libretto di impianto e controlli di efficienza",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presente e aggiornato",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Assente o non aggiornato",
+       "s": "B",
+       "t": "Libretto di impianto assente o non aggiornato (competenza del responsabile d'impianto/conduttore).",
+       "c": {
+        "el": "Impianto termico",
+        "q": "Controlli di efficienza non documentati",
+        "i": "Aggiornare libretto e controlli (DPR 74/2013)",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ME4",
+     "q": "Organi di sicurezza e stato della centrale termica",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Idonei",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "vet",
+       "l": "Vetusti / da adeguare",
+       "s": "R",
+       "t": "Organi di sicurezza della centrale termica vetusti, da adeguare.",
+       "c": {
+        "el": "Centrale termica",
+        "q": "Possibile intervento non corretto delle sicurezze",
+        "i": "Adeguamento organi di sicurezza",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "L_ORGSIC",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ME5",
+     "q": "Linea gas: DI.CO.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": "Fornitura gas non presente."
+      },
+      {
+       "k": "ok",
+       "l": "Presente",
+       "s": "V",
+       "t": "Presente la DI.CO. della linea gas."
+      },
+      {
+       "k": "ante",
+       "l": "Assente o solo certificato – linea ante 2008",
+       "s": "G",
+       "t": "Linea gas priva di DI.CO. completa (ante 2008).",
+       "c": {
+        "el": "Linea gas",
+        "q": "Conformità non dimostrabile",
+        "i": "Redazione Di.Ri. alla normativa in essere nell'anno di installazione dell'impianto",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_DIRI",
+          1
+         ],
+         [
+          "L_GAS",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "post",
+       "l": "Assente – linea post 2008",
+       "s": "R",
+       "t": "Linea gas priva di DI.CO. (post 2008).",
+       "c": {
+        "el": "Linea gas",
+        "q": "Conformità non dimostrabile",
+        "i": "Prova di tenuta e nuova DI.CO.",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "L_GAS",
+          1
+         ],
+         [
+          "P_DICOINT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ME6",
+     "q": "Climatizzazione: DI.CO., progetto e dimensionamento",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presenti e coerenti con lo stato di fatto",
+       "s": "V",
+       "t": "Impianto di climatizzazione documentato."
+      },
+      {
+       "k": "diff",
+       "l": "Elaborati non coerenti (terminali diversi per posizione/tipo)",
+       "s": "G",
+       "t": "Elaborati dell'impianto di climatizzazione non corrispondenti allo stato di fatto.",
+       "c": {
+        "el": "Impianto di climatizzazione",
+        "q": "Documentazione non attendibile",
+        "i": "Aggiornamento elaborati as-built",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_ASBUILT",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Assenti (progetto, dimensionamento, DI.CO.)",
+       "s": "R",
+       "t": "Impianto di climatizzazione privo di progetto, relazione di dimensionamento e DI.CO.",
+       "c": {
+        "el": "Impianto di climatizzazione",
+        "q": "Adeguatezza delle potenze non verificabile; manutenzione difficoltosa",
+        "i": "Verifica e adeguamento dell'impianto con progetto, relazione di dimensionamento e Di.Co./Di.Ri.",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Da eseguire",
+        "v": [
+         [
+          "P_PROGCLIMA",
+          1
+         ],
+         [
+          "L_CLIMA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ME7",
+     "q": "F-GAS: iscrizione banca dati e controlli perdite",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Iscrizione presente",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Iscrizione mancante",
+       "s": "B",
+       "t": "Manca l'iscrizione F-GAS degli impianti di condizionamento (competenza conduttore).",
+       "c": {
+        "el": "Impianti F-GAS",
+        "q": "Inadempimento amministrativo",
+        "i": "Iscrizione banca dati F-GAS e controlli perdite",
+        "w": "Breve",
+        "p": "C",
+        "n": ""
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ME8",
+     "q": "Impianto idrico-sanitario: DI.CO.",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Presente",
+       "s": "V",
+       "t": "Presente la DI.CO. dell'impianto idrico-sanitario."
+      },
+      {
+       "k": "ass",
+       "l": "Assente",
+       "s": "R",
+       "t": "Documentazione dell'impianto idrico-sanitario assente.",
+       "c": {
+        "el": "Impianto idrico-sanitario",
+        "q": "Mancanza documentale sanabile tramite Di.Ri. (ante 2008) o verifica e nuova Di.Co. (post 2008)",
+        "i": "Redazione Di.Ri. alla normativa in essere nell'anno di installazione dell'impianto (ante 2008) / verifica e adeguamento con Di.Co. (post 2008)",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Impianto idrico non rilevabile."
+      }
+     ]
+    },
+    {
+     "id": "ME9",
+     "q": "AUA – Autorizzazione Unica Ambientale",
+     "h": "Prima indica se l'AUA è prevista (scarichi industriali, emissioni, acque di prima pioggia), poi se è presente.",
+     "opts": [
+      {
+       "k": "noprev",
+       "l": "Non prevista",
+       "s": "",
+       "t": "AUA non prevista per l'attività."
+      },
+      {
+       "k": "ok",
+       "l": "Prevista e presente, in corso di validità",
+       "s": "V",
+       "t": "AUA presente e in corso di validità."
+      },
+      {
+       "k": "scad",
+       "l": "Prevista, presente ma scaduta o intestazione da verificare",
+       "s": "G",
+       "t": "AUA scaduta o con intestazione da verificare.",
+       "c": {
+        "el": "AUA",
+        "q": "Titolarità e validità dell'autorizzazione da chiarire",
+        "i": "Verificare intestazione e scadenza; avviare il rinnovo",
+        "w": "Breve",
+        "p": "P/C",
+        "n": "Verifica documentale presso SUAP"
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Prevista ma non presente",
+       "s": "R",
+       "t": "AUA prevista ma non presente.",
+       "c": {
+        "el": "AUA",
+        "q": "Esercizio senza autorizzazione ambientale (sanzioni)",
+        "i": "Istanza di AUA tramite SUAP con tecnico abilitato",
+        "w": "Immediato",
+        "p": "P/C",
+        "n": "Verifica presso SUAP"
+       }
+      },
+      {
+       "k": "dv",
+       "l": "Da verificare se prevista",
+       "s": "",
+       "t": "Necessità di AUA da verificare.",
+       "c": {
+        "el": "AUA",
+        "q": "Assoggettabilità non accertata",
+        "i": "Verificare se l'attività richiede l'AUA",
+        "w": "Enquiry",
+        "p": "P/C",
+        "n": "Verifica presso SUAP"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "ME10",
+     "q": "Scaldacqua elettrici",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presenti, installazione documentata (DI.CO.)",
+       "s": "V",
+       "t": "Scaldacqua elettrici con installazione documentata."
+      },
+      {
+       "k": "ass",
+       "l": "Presenti, installazione non documentata",
+       "s": "G",
+       "t": "Scaldacqua elettrici privi di documentazione di installazione.",
+       "c": {
+        "el": "Scaldacqua elettrici",
+        "q": "Installazione non documentata",
+        "i": "Includere nella DI.CO./Di.Ri. dell'impianto elettrico e idrico",
+        "w": "Medio",
+        "p": "P",
+        "n": "Verifica in sopralluogo"
+       }
+      },
+      {
+       "k": "ko",
+       "l": "Installazione non sicura (valvola di sicurezza, scarico, terra)",
+       "s": "R",
+       "t": "Scaldacqua elettrici con installazione non sicura (valvola di sicurezza, scarico o collegamento a terra non idonei).",
+       "c": {
+        "el": "Scaldacqua elettrici",
+        "q": "Rischio per la sicurezza degli utenti",
+        "i": "Adeguamento dell'installazione o sostituzione",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Da eseguire"
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Installati da BRT dopo il 01/01/2020",
+       "s": "B",
+       "t": "Scaldacqua installati dal conduttore dopo il 2020: competenza conduttore.",
+       "c": {
+        "el": "Scaldacqua elettrici",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire documentazione dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PI",
+   "n": "V",
+   "name": "Impianti e dispositivi antincendio",
+   "qs": [
+    {
+     "id": "PI1",
+     "q": "Pratica VV.F. (CPI/SCIA e rinnovo periodico)",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": "Attività non soggetta a controllo VV.F."
+      },
+      {
+       "k": "ok",
+       "l": "Valida, rinnovo in corso di validità",
+       "s": "V",
+       "t": "Pratica VV.F. in corso di validità."
+      },
+      {
+       "k": "parz",
+       "l": "Documentazione parziale (manca SCIA attuale o ultimo rinnovo)",
+       "s": "G",
+       "t": "Documentazione della pratica VV.F. parziale (SCIA o ultimo rinnovo non disponibili).",
+       "c": {
+        "el": "Pratica VV.F.",
+        "q": "Corrispondenza con quanto dichiarato ai VV.F. non dimostrabile",
+        "i": "Richiedere SCIA e rinnovo al titolare; accesso agli atti presso il Comando",
+        "w": "Breve",
+        "p": "P",
+        "n": "Accesso agli atti VV.F.",
+        "v": [
+         [
+          "P_ATTIVVF",
+          1
+         ],
+         [
+          "P_SCIA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "scad",
+       "l": "Rinnovo periodico scaduto",
+       "s": "R",
+       "t": "Rinnovo periodico di conformità antincendio scaduto.",
+       "c": {
+        "el": "Pratica VV.F.",
+        "q": "Attività esercita senza attestazione valida",
+        "i": "Presentare il rinnovo periodico (titolare dell'attività)",
+        "w": "Immediato",
+        "p": "C",
+        "n": "Richiesta al conduttore",
+        "v": [
+         [
+          "P_SCIA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI2",
+     "q": "Corrispondenza stato dei luoghi con progetto/planimetria VV.F.",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Corrispondente",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "min",
+       "l": "Difformità minori",
+       "s": "G",
+       "t": "Difformità minori tra planimetria antincendio e stato dei luoghi.",
+       "c": {
+        "el": "Planimetrie antincendio",
+        "q": "Planimetrie di emergenza potenzialmente errate",
+        "i": "Aggiornare planimetrie e verificare l'ultima tavola depositata",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_PLANVVF",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "sost",
+       "l": "Difformità sostanziali (riserve, compartimenti, attività)",
+       "s": "R",
+       "t": "Stato dei luoghi difforme da quanto dichiarato ai VV.F. (es. serbatoi di accumulo, compartimentazioni, attività).",
+       "c": {
+        "el": "Prevenzione incendi",
+        "q": "Configurazione non conforme a quella approvata/dichiarata",
+        "i": "Confronto con elaborati depositati e valutazione adempimenti (aggiornamento SCIA)",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Accesso agli atti VV.F.",
+        "v": [
+         [
+          "P_ATTIVVF",
+          1
+         ],
+         [
+          "P_SCIA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "f5b",
+       "l": "Da approfondire in Fase 5B (atti VV.F. non disponibili)",
+       "s": "",
+       "t": "Verifica di conformità al progetto VV.F. da approfondire in Fase 5B.",
+       "c": {
+        "el": "Pratica VV.F.",
+        "q": "Conformità al progetto depositato non verificata",
+        "i": "Accesso agli atti presso il Comando VV.F. e confronto con lo stato di fatto (Fase 5B)",
+        "w": "Enquiry",
+        "p": "P",
+        "n": "Accesso agli atti VV.F. (Fase 5B)",
+        "v": [
+         [
+          "P_ATTIVVF",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ],
+     "h": "La conformità al progetto depositato ai VV.F. si completa in Fase 5B, con gli atti: in 5A si segnalano solo le anomalie evidenti."
+    },
+    {
+     "id": "PI3",
+     "q": "Rete idranti / naspi / sprinkler: DI.CO.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presente e conforme allo stato attuale",
+       "s": "V",
+       "t": "Presente la DI.CO. dell'impianto di spegnimento."
+      },
+      {
+       "k": "parz",
+       "l": "Parziale (es. anello sì, idranti no)",
+       "s": "R",
+       "t": "DI.CO. dell'impianto di spegnimento parziale (non copre tutte le porzioni).",
+       "c": {
+        "el": "Rete idranti",
+        "q": "Mancanza documentale sanabile tramite Cert. Imp. (VVF)",
+        "i": "Redazione di Cert. Imp. / Dich. Imp. (VVF) da parte di tecnico abilitato",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_CERTVVF",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "diff",
+       "l": "Presente ma difforme dall'impianto attuale (modifiche successive)",
+       "s": "R",
+       "t": "Difformità tra DI.CO. e impianto attuale; assente DI.CO. delle modifiche successive.",
+       "c": {
+        "el": "Rete idranti",
+        "q": "Di.Co. superata dallo stato attuale: mancanza documentale sanabile tramite Cert. Imp. (VVF)",
+        "i": "Redazione di Cert. Imp. / Dich. Imp. (VVF) da parte di tecnico abilitato",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_CERTVVF",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Assente",
+       "s": "R",
+       "t": "DI.CO. dell'impianto di spegnimento non presente.",
+       "c": {
+        "el": "Rete idranti",
+        "q": "Efficienza e conformità non dimostrabili",
+        "i": "Prova idraulica di portata e pressione + Redazione di Cert. Imp. / Dich. Imp. (VVF) da parte di tecnico abilitato",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Prova portata e pressione",
+        "v": [
+         [
+          "P_PROVAIDR",
+          1
+         ],
+         [
+          "P_CERTVVF",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI4",
+     "q": "Alimentazione idrica antincendio",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Riserva + gruppo di pompaggio documentati (UNI EN 12845)",
+       "s": "V",
+       "t": "Alimentazione idrica antincendio con riserva e gruppo di pompaggio documentati."
+      },
+      {
+       "k": "acq",
+       "l": "Da acquedotto senza riserva idrica",
+       "s": "G",
+       "t": "Impianto di spegnimento alimentato da acquedotto privo di riserva idrica.",
+       "c": {
+        "el": "Alimentazione idrica antincendio",
+        "q": "Portata e pressione non garantite",
+        "i": "Prova di portata e pressione; valutare riserva idrica",
+        "w": "Breve",
+        "p": "P",
+        "n": "Prova portata e pressione",
+        "v": [
+         [
+          "P_PROVAIDR",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "err",
+       "l": "Gruppo pompe errato / alimentazione elettrica non a monte dell'interruttore generale",
+       "s": "R",
+       "t": "Errato collegamento o alimentazione delle pompe antincendio.",
+       "c": {
+        "el": "Gruppo di pompaggio",
+        "q": "Le pompe potrebbero non avviarsi durante un incendio",
+        "i": "Progettazione quadri di alimentazione pompe e adeguamento",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Da eseguire",
+        "v": [
+         [
+          "P_PROGPOMPE",
+          1
+         ],
+         [
+          "L_QPOMPE",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI5",
+     "q": "Rivelazione e allarme incendio",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presente con DI.CO.",
+       "s": "V",
+       "t": "Impianto di rivelazione documentato."
+      },
+      {
+       "k": "ass",
+       "l": "Presente senza DI.CO. (o modifiche non documentate)",
+       "s": "R",
+       "t": "Impianto di rivelazione incendi privo di DI.CO. (o modifiche non documentate).",
+       "c": {
+        "el": "Rivelazione incendi",
+        "q": "Mancanza documentale sanabile tramite Cert. Imp. (VVF)",
+        "i": "Redazione di Cert. Imp. / Dich. Imp. (VVF) da parte di tecnico abilitato",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_CERTVVF",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI6",
+     "q": "Porte REI/EI e compartimentazioni",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Omologazioni e dichiarazioni di corretta posa presenti",
+       "s": "V",
+       "t": "Documentazione delle porte REI presente."
+      },
+      {
+       "k": "parz",
+       "l": "Omologazioni presenti, corretta posa mancante / targhette non leggibili",
+       "s": "R",
+       "t": "Documentazione delle porte REI incompleta (dichiarazioni di corretta posa mancanti).",
+       "c": {
+        "el": "Porte REI e chiusure EI",
+        "q": "Requisito di resistenza al fuoco non dimostrabile: mancanza documentale",
+        "i": "Redazione Dich. di corretta posa in opera / Cert. REI (VVF) da tecnico abilitato",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_REI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Documentazione assente",
+       "s": "R",
+       "t": "Porte e compartimentazioni REI prive di documentazione.",
+       "c": {
+        "el": "Porte EI e compartimentazioni",
+        "q": "Compartimentazione non dimostrabile",
+        "i": "Identificazione porte, certificazioni o sostituzione; sigillatura attraversamenti",
+        "w": "Breve",
+        "p": "P",
+        "n": "Da quantificare a valle dell'accesso agli atti",
+        "v": [
+         [
+          "P_REI",
+          1
+         ],
+         [
+          "L_PORTAEI",
+          0
+         ],
+         [
+          "L_SIGILL",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI7",
+     "q": "Funzionamento porte EI (chiusura, autochiusura)",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Regolare",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ko",
+       "l": "Non chiudono / bloccate aperte",
+       "s": "B",
+       "t": "Porte EI che non chiudono correttamente o mantenute aperte. Gestione a carico del conduttore, da risolvere subito.",
+       "c": {
+        "el": "Porte EI",
+        "q": "Compartimentazione inefficace in caso d'incendio",
+        "i": "Ripristino chiudiporta / elettromagneti",
+        "w": "Immediato",
+        "p": "C",
+        "n": "",
+        "v": [
+         [
+          "L_CHIUDI",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI8",
+     "q": "Uscite di sicurezza e maniglioni antipanico",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Conformi e funzionanti",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "doc",
+       "l": "Senza dichiarazioni/marcatura",
+       "s": "G",
+       "t": "Uscite di sicurezza prive di dichiarazioni.",
+       "c": {
+        "el": "Uscite di sicurezza",
+        "q": "Conformità dei dispositivi non dimostrabile",
+        "i": "Acquisire dichiarazioni o sostituire i dispositivi non marcati",
+        "w": "Breve",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "L_MANIGL",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ko",
+       "l": "Danneggiati / arrugginiti / non funzionanti",
+       "s": "R",
+       "t": "Maniglioni antipanico danneggiati o non funzionanti.",
+       "c": {
+        "el": "Uscite di sicurezza",
+        "q": "Possibile impedimento all'esodo",
+        "i": "Verifica funzionamento e sostituzione",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Sostituzione dei maniglioni",
+        "v": [
+         [
+          "L_MANIGL",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI9",
+     "q": "Evacuatori di fumo e calore (EFC)",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentati e manutenuti",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Privi di documentazione",
+       "s": "R",
+       "t": "Impianto di evacuazione fumo e calore privo di documentazione.",
+       "c": {
+        "el": "Evacuatori fumo e calore",
+        "q": "Mancanza documentale sanabile tramite Cert. Imp. (VVF)",
+        "i": "Redazione di Cert. Imp. / Dich. Imp. (VVF) da parte di tecnico abilitato",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_CERTVVF",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI10",
+     "q": "Estintori e presidi mobili",
+     "h": "Manutenzione ordinaria dei presidi mobili gestita da BRT: si segnala, non incide sul semaforo.",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Presenti e revisionati",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "car",
+       "l": "Carenze (tipologia non idonea, mancanti, revisioni scadute)",
+       "s": "B",
+       "t": "Carenze sui presidi mobili (es. estintori CO2 mancanti nel locale carica muletti).",
+       "c": {
+        "el": "Estintori",
+        "q": "Presidi non idonei al rischio",
+        "i": "Integrazione/revisione estintori",
+        "w": "Immediato",
+        "p": "C",
+        "n": "",
+        "v": [
+         [
+          "L_ESTINT",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI11",
+     "q": "Registro dei controlli antincendio",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Disponibile e aggiornato",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Non disponibile",
+       "s": "B",
+       "t": "Registro dei controlli antincendio non disponibile (competenza conduttore).",
+       "c": {
+        "el": "Registro antincendio",
+        "q": "Efficienza attuale dei presidi non dimostrabile",
+        "i": "Acquisire registro e verbali di manutenzione",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI12",
+     "q": "Aree ATEX / carica batterie",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentate (valutazione ATEX, compartimentazione)",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Presenti senza documentazione",
+       "s": "R",
+       "t": "Presenti locali/aree ATEX (carica batterie, depositi) senza documentazione.",
+       "c": {
+        "el": "Aree ATEX",
+        "q": "Rischio esplosione non valutato",
+        "i": "Valutazione rischio ATEX e classificazione aree",
+        "w": "Immediato",
+        "p": "C",
+        "n": "Richiesta al conduttore",
+        "v": [
+         [
+          "P_ATEX",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI13",
+     "q": "Spegnimento automatico con bombole (gas inerte, aerosol, CO2)",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "DI.CO., progetto e verifiche periodiche presenti",
+       "s": "V",
+       "t": "Impianto di spegnimento automatico a bombole documentato e verificato."
+      },
+      {
+       "k": "man",
+       "l": "Documentato, verifiche periodiche/collaudo bombole non documentati",
+       "s": "G",
+       "t": "Impianto di spegnimento a bombole senza evidenza di verifiche periodiche o collaudo delle bombole.",
+       "c": {
+        "el": "Spegnimento automatico a bombole",
+        "q": "Efficienza non dimostrata",
+        "i": "Verifica periodica dell'impianto e controllo/collaudo delle bombole",
+        "w": "Breve",
+        "p": "C",
+        "n": "Registro antincendio"
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Privo di DI.CO. / progetto",
+       "s": "R",
+       "t": "Impianto di spegnimento automatico a bombole privo di DI.CO. e progetto.",
+       "c": {
+        "el": "Spegnimento automatico a bombole",
+        "q": "Impianto di sicurezza non documentato",
+        "i": "Acquisire DI.CO. e progetto; in mancanza verifica e certificazione",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Richiesta all'installatore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI14",
+     "q": "Gruppi elettrogeni",
+     "h": "Oltre 25 kW: attività 49 DPR 151/2011.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentati (DI.CO., pratica VV.F. se > 25 kW, manutenzione)",
+       "s": "V",
+       "t": "Gruppo elettrogeno documentato."
+      },
+      {
+       "k": "parz",
+       "l": "Documentazione parziale (manutenzione o deposito gasolio)",
+       "s": "G",
+       "t": "Gruppo elettrogeno con documentazione parziale (manutenzione, deposito combustibile).",
+       "c": {
+        "el": "Gruppo elettrogeno",
+        "q": "Affidabilità e conformità non dimostrate",
+        "i": "Acquisire DI.CO., registro di manutenzione e documentazione del deposito",
+        "w": "Breve",
+        "p": "P/C",
+        "n": "Richiesta documentale"
+       }
+      },
+      {
+       "k": "ass",
+       "l": "Privo di DI.CO. o pratica VV.F. (oltre 25 kW)",
+       "s": "R",
+       "t": "Gruppo elettrogeno privo di DI.CO. o, se oltre 25 kW, di pratica VV.F.",
+       "c": {
+        "el": "Gruppo elettrogeno",
+        "q": "Attività soggetta non autorizzata / impianto non documentato",
+        "i": "DI.CO. del collegamento e pratica VV.F. (attività 49)",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Verifica in Fase 5B"
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Installato da BRT dopo il 01/01/2020",
+       "s": "B",
+       "t": "Gruppo elettrogeno installato dal conduttore dopo il 2020: competenza conduttore.",
+       "c": {
+        "el": "Gruppo elettrogeno",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire documentazione dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI15",
+     "q": "Attacco di mandata VV.F. (motopompa)",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presente, segnalato e accessibile",
+       "s": "V",
+       "t": "Attacco di mandata VV.F. presente, segnalato e accessibile."
+      },
+      {
+       "k": "seg",
+       "l": "Presente, segnaletica o protezione carenti",
+       "s": "G",
+       "t": "Attacco VV.F. privo di segnaletica o protezione adeguata.",
+       "c": {
+        "el": "Attacco VV.F.",
+        "q": "Individuazione difficoltosa in emergenza",
+        "i": "Installare cartello UNI 10779 e protezione dell'attacco",
+        "w": "Breve",
+        "p": "C",
+        "n": "Da eseguire"
+       }
+      },
+      {
+       "k": "ko",
+       "l": "Assente, non accessibile o danneggiato",
+       "s": "R",
+       "t": "Attacco di mandata VV.F. assente, non accessibile o danneggiato.",
+       "c": {
+        "el": "Attacco VV.F.",
+        "q": "I Vigili del Fuoco non possono alimentare la rete",
+        "i": "Installazione o ripristino dell'attacco di mandata (UNI 10779)",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Da eseguire"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "PI16",
+     "q": "Pulsante di sgancio generale",
+     "opts": [
+      {
+       "k": "ok",
+       "l": "Presente, segnalato, funzionante (pompe antincendio escluse)",
+       "s": "V",
+       "t": "Pulsante di sgancio presente, segnalato e funzionante."
+      },
+      {
+       "k": "seg",
+       "l": "Presente, segnalazione o protezione carenti",
+       "s": "G",
+       "t": "Pulsante di sgancio privo di segnaletica o protezione adeguata.",
+       "c": {
+        "el": "Pulsante di sgancio",
+        "q": "Difficile da individuare in emergenza",
+        "i": "Segnaletica e protezione del comando",
+        "w": "Breve",
+        "p": "C",
+        "n": "Da eseguire"
+       }
+      },
+      {
+       "k": "ko",
+       "l": "Assente, non accessibile o non funzionante",
+       "s": "R",
+       "t": "Pulsante di sgancio assente, non accessibile o non funzionante.",
+       "c": {
+        "el": "Pulsante di sgancio",
+        "q": "In emergenza non è possibile togliere tensione",
+        "i": "Installazione/ripristino del comando di emergenza e prova funzionale",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Prova di funzionamento"
+       }
+      },
+      {
+       "k": "pompe",
+       "l": "Sgancia anche le pompe antincendio",
+       "s": "R",
+       "t": "Il pulsante di sgancio toglie alimentazione anche alle pompe antincendio.",
+       "c": {
+        "el": "Pulsante di sgancio",
+        "q": "Le pompe antincendio si fermano con lo sgancio",
+        "i": "Modifica dei circuiti: alimentazione pompe a monte dello sgancio",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Da eseguire",
+        "v": [
+         [
+          "P_PROGPOMPE",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CL",
+   "n": "VI",
+   "name": "Conformità e obblighi locativi",
+   "qs": [
+    {
+     "id": "CL11",
+     "q": "Colonnine di ricarica",
+     "ui": "sel",
+     "opts": [
+      {
+       "k": "none",
+       "l": "Non presente",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Con DI.CO. e autorizzazione",
+       "s": "V",
+       "t": "Colonnine di ricarica: intervento del conduttore documentato e autorizzato."
+      },
+      {
+       "k": "noaut",
+       "l": "Con DI.CO., senza autorizzazione",
+       "s": "G",
+       "t": "Colonnine di ricarica: intervento del conduttore con DI.CO. ma senza evidenza dell'autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – colonnine di ricarica",
+        "q": "Obblighi contrattuali da verificare",
+        "i": "Verificare autorizzazione e clausole di ripristino",
+        "w": "Breve",
+        "p": "C",
+        "n": "Verifica contrattuale"
+       }
+      },
+      {
+       "k": "nodoc",
+       "l": "Senza DI.CO. né autorizzazione",
+       "s": "G",
+       "t": "Colonnine di ricarica: intervento del conduttore privo di progetti, DI.CO. e autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – colonnine di ricarica",
+        "q": "Conformità e obblighi contrattuali non dimostrabili",
+        "i": "Acquisire progetti, DI.CO. e autorizzazioni dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ],
+     "h": "Interventi del conduttore dopo il 01/01/2020: compila una voce per tipo. Autorizzazione = della Proprietà."
+    },
+    {
+     "id": "CL12",
+     "q": "Ampliamento impianto di illuminazione di emergenza",
+     "ui": "sel",
+     "opts": [
+      {
+       "k": "none",
+       "l": "Non presente",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Con DI.CO. e autorizzazione",
+       "s": "V",
+       "t": "Ampliamento impianto di illuminazione di emergenza: intervento del conduttore documentato e autorizzato."
+      },
+      {
+       "k": "noaut",
+       "l": "Con DI.CO., senza autorizzazione",
+       "s": "G",
+       "t": "Ampliamento impianto di illuminazione di emergenza: intervento del conduttore con DI.CO. ma senza evidenza dell'autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – ampliamento impianto di illuminazione di emergenza",
+        "q": "Obblighi contrattuali da verificare",
+        "i": "Verificare autorizzazione e clausole di ripristino",
+        "w": "Breve",
+        "p": "C",
+        "n": "Verifica contrattuale"
+       }
+      },
+      {
+       "k": "nodoc",
+       "l": "Senza DI.CO. né autorizzazione",
+       "s": "G",
+       "t": "Ampliamento impianto di illuminazione di emergenza: intervento del conduttore privo di progetti, DI.CO. e autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – ampliamento impianto di illuminazione di emergenza",
+        "q": "Conformità e obblighi contrattuali non dimostrabili",
+        "i": "Acquisire progetti, DI.CO. e autorizzazioni dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "CL13",
+     "q": "Modifiche di layout",
+     "ui": "sel",
+     "opts": [
+      {
+       "k": "none",
+       "l": "Non presente",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Con DI.CO. e autorizzazione",
+       "s": "V",
+       "t": "Modifiche di layout: intervento del conduttore documentato e autorizzato."
+      },
+      {
+       "k": "noaut",
+       "l": "Con DI.CO., senza autorizzazione",
+       "s": "G",
+       "t": "Modifiche di layout: intervento del conduttore con DI.CO. ma senza evidenza dell'autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – modifiche di layout",
+        "q": "Obblighi contrattuali da verificare",
+        "i": "Verificare autorizzazione e clausole di ripristino",
+        "w": "Breve",
+        "p": "C",
+        "n": "Verifica contrattuale"
+       }
+      },
+      {
+       "k": "nodoc",
+       "l": "Senza DI.CO. né autorizzazione",
+       "s": "G",
+       "t": "Modifiche di layout: intervento del conduttore privo di progetti, DI.CO. e autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – modifiche di layout",
+        "q": "Conformità e obblighi contrattuali non dimostrabili",
+        "i": "Acquisire progetti, DI.CO. e autorizzazioni dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "CL14",
+     "q": "Installazione UPS",
+     "ui": "sel",
+     "opts": [
+      {
+       "k": "none",
+       "l": "Non presente",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Con DI.CO. e autorizzazione",
+       "s": "V",
+       "t": "Installazione UPS: intervento del conduttore documentato e autorizzato."
+      },
+      {
+       "k": "noaut",
+       "l": "Con DI.CO., senza autorizzazione",
+       "s": "G",
+       "t": "Installazione UPS: intervento del conduttore con DI.CO. ma senza evidenza dell'autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – installazione UPS",
+        "q": "Obblighi contrattuali da verificare",
+        "i": "Verificare autorizzazione e clausole di ripristino",
+        "w": "Breve",
+        "p": "C",
+        "n": "Verifica contrattuale"
+       }
+      },
+      {
+       "k": "nodoc",
+       "l": "Senza DI.CO. né autorizzazione",
+       "s": "G",
+       "t": "Installazione UPS: intervento del conduttore privo di progetti, DI.CO. e autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – installazione UPS",
+        "q": "Conformità e obblighi contrattuali non dimostrabili",
+        "i": "Acquisire progetti, DI.CO. e autorizzazioni dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "CL15",
+     "q": "Installazione pompe di calore",
+     "ui": "sel",
+     "opts": [
+      {
+       "k": "none",
+       "l": "Non presente",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Con DI.CO. e autorizzazione",
+       "s": "V",
+       "t": "Installazione pompe di calore: intervento del conduttore documentato e autorizzato."
+      },
+      {
+       "k": "noaut",
+       "l": "Con DI.CO., senza autorizzazione",
+       "s": "G",
+       "t": "Installazione pompe di calore: intervento del conduttore con DI.CO. ma senza evidenza dell'autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – installazione pompe di calore",
+        "q": "Obblighi contrattuali da verificare",
+        "i": "Verificare autorizzazione e clausole di ripristino",
+        "w": "Breve",
+        "p": "C",
+        "n": "Verifica contrattuale"
+       }
+      },
+      {
+       "k": "nodoc",
+       "l": "Senza DI.CO. né autorizzazione",
+       "s": "G",
+       "t": "Installazione pompe di calore: intervento del conduttore privo di progetti, DI.CO. e autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – installazione pompe di calore",
+        "q": "Conformità e obblighi contrattuali non dimostrabili",
+        "i": "Acquisire progetti, DI.CO. e autorizzazioni dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "CL16",
+     "q": "Altro (specificare nelle note)",
+     "ui": "sel",
+     "opts": [
+      {
+       "k": "none",
+       "l": "Non presente",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Con DI.CO. e autorizzazione",
+       "s": "V",
+       "t": "Altro (specificare nelle note): intervento del conduttore documentato e autorizzato."
+      },
+      {
+       "k": "noaut",
+       "l": "Con DI.CO., senza autorizzazione",
+       "s": "G",
+       "t": "Altro (specificare nelle note): intervento del conduttore con DI.CO. ma senza evidenza dell'autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – altro (specificare nelle note)",
+        "q": "Obblighi contrattuali da verificare",
+        "i": "Verificare autorizzazione e clausole di ripristino",
+        "w": "Breve",
+        "p": "C",
+        "n": "Verifica contrattuale"
+       }
+      },
+      {
+       "k": "nodoc",
+       "l": "Senza DI.CO. né autorizzazione",
+       "s": "G",
+       "t": "Altro (specificare nelle note): intervento del conduttore privo di progetti, DI.CO. e autorizzazione della Proprietà.",
+       "c": {
+        "el": "Interventi del conduttore – altro (specificare nelle note)",
+        "q": "Conformità e obblighi contrattuali non dimostrabili",
+        "i": "Acquisire progetti, DI.CO. e autorizzazioni dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "CL2",
+     "q": "Effetti degli interventi sulla pratica VV.F. (es. colonnine non comunicate)",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Valutati / comunicati",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "no",
+       "l": "Non valutati / non comunicati",
+       "s": "G",
+       "t": "Interventi (es. colonnine di ricarica) non valutati o non comunicati ai VV.F.",
+       "c": {
+        "el": "Pratica VV.F.",
+        "q": "Possibile modifica delle condizioni di sicurezza",
+        "i": "Valutare l'aggravio di rischio ed eventuale aggiornamento SCIA",
+        "w": "Breve",
+        "p": "C",
+        "n": "",
+        "v": [
+         [
+          "P_SCIA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "CL3",
+     "q": "Lavori in corso o modifiche di layout non documentate",
+     "opts": [
+      {
+       "k": "no",
+       "l": "No",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "si",
+       "l": "Sì",
+       "s": "G",
+       "t": "Presenti lavori in corso o modifiche di layout non documentate.",
+       "c": {
+        "el": "Modifiche in corso",
+        "q": "Stato finale non documentato",
+        "i": "Acquisire progetto e DI.CO. a fine lavori",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AM",
+   "n": "VII",
+   "name": "Ambiente e materiali pericolosi",
+   "qs": [
+    {
+     "id": "AM1",
+     "q": "Materiali contenenti amianto (MCA)",
+     "h": "Divieto L. 257/1992: per edifici realizzati prima del 1994 la presenza non può essere esclusa senza campionamento.",
+     "auto": "amianto",
+     "opts": [
+      {
+       "k": "neg",
+       "l": "Campionamento eseguito con esito negativo",
+       "s": "V",
+       "t": "Campionamento MCA con esito negativo."
+      },
+      {
+       "k": "post",
+       "l": "Nessun MCA visibile – edificio dal 1994 in poi",
+       "s": "V",
+       "t": "Edificio posteriore al divieto di utilizzo dell'amianto: si presuppone l'assenza di MCA."
+      },
+      {
+       "k": "ante",
+       "l": "Nessun MCA visibile – edificio ante 1994, non campionato",
+       "s": "G",
+       "t": "Per l'epoca di costruzione si presume la potenziale presenza di amianto, in assenza di prove strumentali.",
+       "c": {
+        "el": "Materiali contenenti amianto",
+        "q": "Presenza non escludibile",
+        "i": "Verifica strumentale delle coperture e censimento MCA con campionamento",
+        "w": "Enquiry",
+        "p": "P",
+        "n": "Verifica strumentale MCA",
+        "v": [
+         [
+          "P_MCA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "sosp",
+       "l": "MCA sospetti visibili (coperture, canne, pavimenti)",
+       "s": "G",
+       "t": "Presenti materiali sospetti di contenere amianto.",
+       "c": {
+        "el": "Materiali contenenti amianto",
+        "q": "Possibile esposizione in caso di degrado",
+        "i": "Campionamento e valutazione stato di conservazione",
+        "w": "Enquiry",
+        "p": "P",
+        "n": "Campionamento MCA",
+        "v": [
+         [
+          "P_MCA",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "degr",
+       "l": "MCA accertati in stato degradato",
+       "s": "R",
+       "t": "MCA accertati in stato di conservazione degradato.",
+       "c": {
+        "el": "Materiali contenenti amianto",
+        "q": "Rischio di dispersione di fibre",
+        "i": "Bonifica (rimozione/incapsulamento) e notifica ASL",
+        "w": "Immediato",
+        "p": "P",
+        "n": "Da quantificare",
+        "v": [
+         [
+          "L_BONIFICA",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "AM2",
+     "q": "Scarichi, sollevamenti e trattamento acqua",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentati e validi",
+       "s": "V",
+       "t": "Scarichi, sollevamenti e trattamento acqua documentati."
+      },
+      {
+       "k": "parz",
+       "l": "Documentazione parziale / intestazione da verificare",
+       "s": "G",
+       "t": "Documentazione di scarichi, sollevamenti o trattamento acqua parziale o da verificare (intestazione).",
+       "c": {
+        "el": "Scarichi e trattamento acqua",
+        "q": "Titolarità e conformità da chiarire",
+        "i": "Acquisire documentazione di scarichi, sollevamenti e trattamento acqua",
+        "w": "Breve",
+        "p": "P/C",
+        "n": "Verifica documentale"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ],
+     "h": "L'AUA si compila nell'ambito Impianti meccanici, gas, idrico (ME9)."
+    },
+    {
+     "id": "AM3",
+     "q": "Serbatoi interrati, depositi di combustibili, oli o sostanze infiammabili",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Nessuno segnalato",
+       "s": "",
+       "t": "Nessun serbatoio interrato o deposito di combustibili segnalato nel rilievo."
+      },
+      {
+       "k": "ok",
+       "l": "Presenti e documentati",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Presenti senza documentazione (serbatoi, bacini, prove di tenuta)",
+       "s": "G",
+       "t": "Presenti serbatoi o depositi privi di documentazione (bacini di contenimento, prove di tenuta).",
+       "c": {
+        "el": "Serbatoi e depositi",
+        "q": "Rischio ambientale non valutato",
+        "i": "Acquisire documentazione e prove di tenuta; verificare bacini di contenimento",
+        "w": "Breve",
+        "p": "P/C",
+        "n": "Verifica documentale",
+        "v": [
+         [
+          "P_SERB",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "AM4",
+     "q": "Aree lavaggio mezzi, disoleatori, vasche di prima pioggia",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presenti",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presenti e autorizzate",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Presenti, autorizzazione/manutenzione da verificare",
+       "s": "G",
+       "t": "Area lavaggio / disoleatore con scarichi e autorizzazione da verificare.",
+       "c": {
+        "el": "Aree lavaggio e disoleatori",
+        "q": "Possibile non conformità degli scarichi",
+        "i": "Verificare autorizzazione allo scarico e registri di manutenzione",
+        "w": "Breve",
+        "p": "P/C",
+        "n": "Verifica autorizzazioni"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SP",
+   "n": "VIII",
+   "name": "Impianti speciali",
+   "qs": [
+    {
+     "id": "SP1",
+     "q": "Antintrusione: DI.CO. e schemi",
+     "h": "Ante 2008 senza Di.Co.: Di.Ri.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presenti",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Assenti",
+       "s": "R",
+       "t": "Non sono presenti la DI.CO. e gli schemi dell'impianto antintrusione.",
+       "c": {
+        "el": "Impianto antintrusione",
+        "q": "Mancanza documentale sanabile tramite Di.Ri.",
+        "i": "Redazione Di.Ri. alla normativa in essere nell'anno di installazione dell'impianto",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Installato da BRT dopo il 01/01/2020",
+       "s": "B",
+       "t": "Impianto antintrusione installato dal conduttore dopo il 2020: competenza conduttore.",
+       "c": {
+        "el": "Impianto antintrusione",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire Di.Co. dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "SP2",
+     "q": "Citofonia / videocitofonia: DI.CO. e schemi",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Presenti",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Assenti",
+       "s": "R",
+       "t": "Non sono presenti la DI.CO. e gli schemi del sistema citofonico.",
+       "c": {
+        "el": "Impianto citofonico",
+        "q": "Mancanza documentale sanabile tramite Di.Ri.",
+        "i": "Redazione Di.Ri. alla normativa in essere nell'anno di installazione dell'impianto",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "SP3",
+     "q": "Videosorveglianza / controllo accessi / tornelli",
+     "h": "Fuori perimetro: competenza conduttore BRT.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentati",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Non documentati",
+       "s": "B",
+       "t": "TVCC, controllo accessi o tornelli privi di documentazione (competenza conduttore).",
+       "c": {
+        "el": "Impianti speciali",
+        "q": "Documentazione mancante",
+        "i": "Acquisire DI.CO. e schemi",
+        "w": "Breve",
+        "p": "C",
+        "n": ""
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "SP4",
+     "q": "Pedane / banchine idrauliche",
+     "h": "Direttiva Macchine 2006/42/CE: fascicolo tecnico, dichiarazione CE, dichiarazione di corretta installazione.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentazione completa",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Assente o incompleta",
+       "s": "R",
+       "t": "Assenti il fascicolo tecnico e le dichiarazioni CE di conformità previste dalla Direttiva Macchine 2006/42/CE per pedane motorizzate.",
+       "c": {
+        "el": "Pedane motorizzate",
+        "q": "Mancanza documentale sanabile",
+        "i": "Redazione di fascicolo tecnico e richiesta dichiarazioni CE di conformità secondo Direttiva Macchine 2006/42/CE da parte di tecnico abilitato",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_MACCH",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Installati da BRT dopo il 01/01/2020",
+       "s": "B",
+       "t": "Pedane motorizzate installati dal conduttore dopo il 2020: competenza conduttore.",
+       "c": {
+        "el": "Pedane motorizzate",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire documentazione dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "SP5",
+     "q": "Portoni motorizzati (EN 13241 / EN 12453)",
+     "h": "Direttiva Macchine 2006/42/CE: fascicolo tecnico, dichiarazione CE, dichiarazione di corretta installazione.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentazione completa",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Assente o incompleta",
+       "s": "R",
+       "t": "Assenti il fascicolo tecnico e le dichiarazioni CE di conformità previste dalla Direttiva Macchine 2006/42/CE per portoni motorizzati.",
+       "c": {
+        "el": "Portoni motorizzati",
+        "q": "Mancanza documentale sanabile",
+        "i": "Redazione di fascicolo tecnico e richiesta dichiarazioni CE di conformità secondo Direttiva Macchine 2006/42/CE da parte di tecnico abilitato",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_MACCH",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Installati da BRT dopo il 01/01/2020",
+       "s": "B",
+       "t": "Portoni motorizzati installati dal conduttore dopo il 2020: competenza conduttore.",
+       "c": {
+        "el": "Portoni motorizzati",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire documentazione dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "SP7",
+     "q": "Sbarre motorizzate",
+     "h": "Direttiva Macchine 2006/42/CE: fascicolo tecnico, dichiarazione CE, dichiarazione di corretta installazione.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentazione completa",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ass",
+       "l": "Assente o incompleta",
+       "s": "R",
+       "t": "Assenti il fascicolo tecnico e le dichiarazioni CE di conformità previste dalla Direttiva Macchine 2006/42/CE per sbarre motorizzate.",
+       "c": {
+        "el": "Sbarre motorizzate",
+        "q": "Mancanza documentale sanabile",
+        "i": "Redazione di fascicolo tecnico e richiesta dichiarazioni CE di conformità secondo Direttiva Macchine 2006/42/CE da parte di tecnico abilitato",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_MACCH",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Installati da BRT dopo il 01/01/2020",
+       "s": "B",
+       "t": "Sbarre motorizzate installati dal conduttore dopo il 2020: competenza conduttore.",
+       "c": {
+        "el": "Sbarre motorizzate",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire documentazione dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "SP8",
+     "q": "Rulliera smista pacchi (sorter)",
+     "h": "Macchina: marcatura CE, dichiarazione di conformità, DI.CO. dell'alimentazione elettrica.",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "ok",
+       "l": "Documentata (CE, dichiarazione di conformità, DI.CO. alimentazione)",
+       "s": "V",
+       "t": "Rulliera smista pacchi documentata."
+      },
+      {
+       "k": "ass",
+       "l": "Documentazione assente o incompleta",
+       "s": "R",
+       "t": "Rulliera smista pacchi priva di dichiarazione CE o di DI.CO. dell'alimentazione.",
+       "c": {
+        "el": "Rulliera smista pacchi",
+        "q": "Sicurezza della macchina e dell'alimentazione non dimostrabili",
+        "i": "Acquisire dichiarazione CE, fascicolo e DI.CO. dell'alimentazione",
+        "w": "Breve",
+        "p": "P",
+        "n": "Richiesta documentale",
+        "v": [
+         [
+          "P_MACCH",
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "k": "brt",
+       "l": "Di proprietà / installata da BRT",
+       "s": "B",
+       "t": "Rulliera smista pacchi del conduttore: competenza conduttore.",
+       "c": {
+        "el": "Rulliera smista pacchi",
+        "q": "Da gestire nell'ambito del contratto di locazione",
+        "i": "Acquisire dichiarazione CE e DI.CO. dal conduttore",
+        "w": "Breve",
+        "p": "C",
+        "n": "Richiesta al conduttore"
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    },
+    {
+     "id": "SP6",
+     "q": "Ascensori / montacarichi",
+     "opts": [
+      {
+       "k": "na",
+       "l": "Non presente / non applicabile",
+       "s": "",
+       "t": ""
+      },
+      {
+       "k": "nodico",
+       "l": "Assente Di.Co. impianto",
+       "s": "R",
+       "t": "Assente la Di.Co. dell'impianto di trasporto persone.",
+       "c": {
+        "el": "Ascensore / montacarichi",
+        "q": "Mancanza documentale",
+        "i": "Redazione Di.Ri. alla normativa in essere nell'anno di installazione dell'impianto",
+        "w": "Immediato",
+        "p": "P",
+        "n": "",
+        "v": [
+         [
+          "P_DIRI",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "ok",
+       "l": "Libretto e verifiche periodiche regolari",
+       "s": "V",
+       "t": ""
+      },
+      {
+       "k": "ril",
+       "l": "Verifiche con rilievi aperti",
+       "s": "G",
+       "t": "Verbali di verifica ascensori/montacarichi con rilievi aperti.",
+       "c": {
+        "el": "Ascensori e montacarichi",
+        "q": "Prescrizioni non risolte",
+        "i": "Risoluzione dei rilievi del verbale",
+        "w": "Breve",
+        "p": "C",
+        "n": ""
+       }
+      },
+      {
+       "k": "scad",
+       "l": "Verifiche scadute",
+       "s": "R",
+       "t": "Verifiche periodiche di ascensori/montacarichi scadute.",
+       "c": {
+        "el": "Ascensori e montacarichi",
+        "q": "Esercizio non consentito",
+        "i": "Verifica periodica straordinaria",
+        "w": "Immediato",
+        "p": "C",
+        "n": "",
+        "v": [
+         [
+          "P_VERIFPER",
+          1
+         ]
+        ]
+       }
+      },
+      {
+       "k": "nv",
+       "l": "Non verificabile",
+       "s": "NV",
+       "t": "Verifica non eseguibile in sopralluogo."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "overall": {
+  "R": "ROSSO – Criticità rilevanti a carico della Proprietà",
+  "G": "GIALLO – Irregolarità non ostativa per la Proprietà",
+  "V": "VERDE – Nessuna criticità rilevante"
+ },
+ "when": [
+  "Immediato",
+  "Breve",
+  "Medio",
+  "Lungo",
+  "Enquiry"
+ ],
+ "dm37": {
+  "types": [
+   "Impianto elettrico",
+   "Impianto di terra",
+   "Illuminazione di sicurezza",
+   "Cabina MT/BT",
+   "Power center / CED e quadri",
+   "Torri faro",
+   "Impianto di riscaldamento",
+   "Impianto di raffrescamento / climatizzazione",
+   "Impianto gas",
+   "Impianto idrico-sanitario",
+   "Scaldacqua elettrici",
+   "Impianto di spegnimento ad acqua (idranti/naspi)",
+   "Impianto sprinkler",
+   "Spegnimento automatico a bombole",
+   "Impianto rivelazione e segnalazione incendi",
+   "Evacuatori fumo e calore",
+   "Gruppo elettrogeno",
+   "Impianto antintrusione",
+   "Impianto citofonico",
+   "Impianto di trasporto persone (ascensore)",
+   "Pedane motorizzate",
+   "Portoni motorizzati",
+   "Sbarre motorizzate",
+   "Rulliera smista pacchi"
+  ],
+  "allegati": [
+   "Completi",
+   "Incompleti",
+   "Assenti",
+   "Da verificare"
+  ]
+ },
+ "listino": [
+  {
+   "k": "L_EMERG",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Apparecchio di illuminazione di emergenza LED autonomo 1h, fornitura e posa",
+   "um": "cad",
+   "pu": 180
+  },
+  {
+   "k": "L_PITTO",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Segnalatore luminoso di uscita a funzionamento permanente, fornitura e posa",
+   "um": "cad",
+   "pu": 220
+  },
+  {
+   "k": "L_BATT",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Sostituzione batteria apparecchio di emergenza",
+   "um": "cad",
+   "pu": 45
+  },
+  {
+   "k": "L_SPD",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Scaricatore di sovratensioni SPD tipo 1+2 in quadro, fornitura e posa",
+   "um": "cad",
+   "pu": 600
+  },
+  {
+   "k": "L_QUADRO",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Adeguamento quadro elettrico (modifiche, protezioni, targhettatura)",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "L_SICEL",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Messa in sicurezza parti attive accessibili",
+   "um": "a corpo",
+   "pu": 2000
+  },
+  {
+   "k": "L_ADEG_EL",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Verifica e adeguamento impianto elettrico con nuova DI.CO. (da computo DEI)",
+   "um": "a corpo",
+   "pu": 5000
+  },
+  {
+   "k": "L_CLIMA",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Verifica e adeguamento impianto di climatizzazione (da computo DEI)",
+   "um": "a corpo",
+   "pu": 5000
+  },
+  {
+   "k": "L_ORGSIC",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Sostituzione organi di sicurezza centrale termica",
+   "um": "a corpo",
+   "pu": 5000
+  },
+  {
+   "k": "L_GAS",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Prova di tenuta linea gas e ripristini",
+   "um": "cad",
+   "pu": 600
+  },
+  {
+   "k": "L_CHIUDI",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Chiudiporta / elettromagnete per porta EI, fornitura e posa",
+   "um": "cad",
+   "pu": 250
+  },
+  {
+   "k": "L_MANIGL",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Maniglione antipanico EN 1125, fornitura e posa",
+   "um": "cad",
+   "pu": 350
+  },
+  {
+   "k": "L_PORTAEI",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Porta tagliafuoco EI 60/120, fornitura e posa",
+   "um": "cad",
+   "pu": 1300
+  },
+  {
+   "k": "L_SIGILL",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Sigillatura REI di attraversamento impiantistico",
+   "um": "cad",
+   "pu": 150
+  },
+  {
+   "k": "L_ESTINT",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Estintore portatile (polvere 6 kg / CO2 5 kg), fornitura",
+   "um": "cad",
+   "pu": 120
+  },
+  {
+   "k": "L_QPOMPE",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Quadro di alimentazione gruppo di pompaggio antincendio, fornitura e posa",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "L_LINEAVITA",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Linea di ancoraggio orizzontale UNI 11578, fornitura e posa",
+   "um": "m",
+   "pu": 90
+  },
+  {
+   "k": "L_COPERT",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Ripristino manto di copertura",
+   "um": "mq",
+   "pu": null
+  },
+  {
+   "k": "L_CLS",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Ripristino calcestruzzi e trattamento armature",
+   "um": "mq",
+   "pu": null
+  },
+  {
+   "k": "L_BONIFICA",
+   "cat": "L",
+   "fonte": "DEI",
+   "dei": "",
+   "desc": "Bonifica MCA (rimozione/incapsulamento)",
+   "um": "mq",
+   "pu": null
+  },
+  {
+   "k": "P_DIRI",
+   "cat": "P",
+   "fonte": "Allegato Prezzi Fase 6",
+   "dei": "",
+   "desc": "Redazione Di.Ri. (art. 7 c. 6 DM 37/08) per impianto",
+   "um": "cad",
+   "pu": null
+  },
+  {
+   "k": "P_CERTVVF",
+   "cat": "P",
+   "fonte": "Relazioni CA5A",
+   "dei": "",
+   "desc": "Cert. Imp. / Dich. Imp. (VVF) redatta da tecnico abilitato",
+   "um": "cad",
+   "pu": 770
+  },
+  {
+   "k": "P_MACCH",
+   "cat": "P",
+   "fonte": "Relazioni CA5A",
+   "dei": "",
+   "desc": "Fascicolo tecnico e dichiarazioni CE (Direttiva Macchine 2006/42/CE)",
+   "um": "cad",
+   "pu": 770
+  },
+  {
+   "k": "P_REI",
+   "cat": "P",
+   "fonte": "Relazioni CA5A",
+   "dei": "",
+   "desc": "Dichiarazione di corretta posa / certificazione REI (VVF)",
+   "um": "cad",
+   "pu": 770
+  },
+  {
+   "k": "P_ETC",
+   "cat": "P",
+   "fonte": "Relazioni CA5A",
+   "dei": "",
+   "desc": "Elaborato tecnico della copertura (D.Lgs 81/08)",
+   "um": "cad",
+   "pu": 770
+  },
+  {
+   "k": "P_DICOINT",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Integrazione / riemissione DI.CO. con allegati (installatore)",
+   "um": "cad",
+   "pu": 500
+  },
+  {
+   "k": "P_SCHEMI",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Rilievo e redazione schema unifilare",
+   "um": "quadro",
+   "pu": 500
+  },
+  {
+   "k": "P_CABINA",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Rilievo e schemi cabina MT/BT",
+   "um": "cad",
+   "pu": 2500
+  },
+  {
+   "k": "P_TERRA",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Misura resistenza di terra e coordinamento protezioni",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "P_FULMINI",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Valutazione rischio fulminazione CEI EN 62305-2",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "P_ILLUM",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Verifica illuminotecnica",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "P_PROGIS",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Progetto illuminazione di sicurezza",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "P_PROVAIDR",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Prova di portata e pressione rete idranti",
+   "um": "cad",
+   "pu": 1200
+  },
+  {
+   "k": "P_ATTIVVF",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Accesso agli atti VV.F. e confronto con lo stato di fatto",
+   "um": "cad",
+   "pu": 1000
+  },
+  {
+   "k": "P_SCIA",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Pratica VV.F. (aggiornamento SCIA / rinnovo periodico)",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "P_PLANVVF",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Aggiornamento planimetrie antincendio",
+   "um": "cad",
+   "pu": 1000
+  },
+  {
+   "k": "P_INAIL",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Pratica INAIL centrale termica (Raccolta R)",
+   "um": "cad",
+   "pu": 2500
+  },
+  {
+   "k": "P_VERIFPER",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Verifica periodica / straordinaria (organismo abilitato)",
+   "um": "cad",
+   "pu": 500
+  },
+  {
+   "k": "P_ATEX",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Valutazione rischio ATEX e classificazione aree",
+   "um": "cad",
+   "pu": 2000
+  },
+  {
+   "k": "P_PROGPOMPE",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Progetto quadri di alimentazione pompe antincendio",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "P_ASBUILT",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Aggiornamento elaborati as-built",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "P_PROGCLIMA",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Progetto e relazione di dimensionamento climatizzazione",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "P_MCA",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Censimento MCA con campionamento e analisi",
+   "um": "cad",
+   "pu": 2000
+  },
+  {
+   "k": "P_LVVERIF",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Verifica certificazione linee vita in copertura",
+   "um": "cad",
+   "pu": 500
+  },
+  {
+   "k": "P_EDILIZIA",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Verifica titoli edilizi e aggiornamento planimetrie",
+   "um": "cad",
+   "pu": 1500
+  },
+  {
+   "k": "P_STRUTT",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Indagine / verifica strutturale",
+   "um": "cad",
+   "pu": null
+  },
+  {
+   "k": "P_SERB",
+   "cat": "P",
+   "fonte": "Tariffa professionale",
+   "dei": "",
+   "desc": "Prove di tenuta serbatoi e verifica documentale",
+   "um": "cad",
+   "pu": 1500
+  }
+ ]
+}

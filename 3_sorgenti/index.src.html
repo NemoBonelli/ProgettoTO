@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sintesi a caldo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: strumento da campo, asciutto e tecnico, come una scheda di sopralluogo.
+   IDEA: il quadro sinottico a semafori di un pannello di controllo.
+   PICTURE: la striscia dei 7 semafori per ambito, grande, che si accende mentre si compila.
+   COLOUR and TYPE: banda inchiostro #0b0b10, carta bianca; solo i colori del semaforo come accento. Space Grotesk + Inter.
+   LAYOUT: banda con semafori in testa, schede sotto; colonna unica su telefono, barra schede in basso. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0d0f13);--card:light-dark(#fff,#171a20);--ink:light-dark(#0b0b10,#eef0f3);--mute:light-dark(#5b6170,#9aa1ad);--line:light-dark(#e3e5ea,#2a2f38);--band:#1c1d21;--brand:#333335;--teal:#22b3a6;--R:#d92d20;--G:#f5b400;--V:#12a150;--NV:#8a8f98}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #4b8bff;outline-offset:2px}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+.selw{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:0 0 0 12px;background:var(--card)}
+.selw i{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid var(--line)}
+.selw[data-s=V] i{background:var(--V);border-color:var(--V)}.selw[data-s=G] i{background:var(--G);border-color:var(--G)}.selw[data-s=R] i{background:var(--R);border-color:var(--R)}.selw[data-s=NV] i{background:var(--NV);border-color:var(--NV)}
+.selw select{flex:1;min-height:44px;border:0;background:transparent;font-size:16px;padding:8px 10px 8px 0}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:12px 14px 14px}
+.brand{display:flex;align-items:center;gap:12px;max-width:1240px;margin:auto}
+.brand img{height:44px;width:auto;flex:none}
+.brand h1{font-size:22px}
+.brand .site{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.panel{background:var(--band);color:#eef0f3;border-radius:16px;padding:12px;max-width:1240px;margin:12px auto 0}
+.lights{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.lt{background:#26282e;border-radius:12px;padding:8px 2px;border:0;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:64px}
+.lt .bulb{width:28px;aspect-ratio:1;border-radius:50%;background:#3a3d45;box-shadow:inset 0 -3px 6px #0006}
+.lt[data-s=R] .bulb{background:var(--R);box-shadow:0 0 14px var(--R)}
+.lt[data-s=G] .bulb{background:var(--G);box-shadow:0 0 14px var(--G)}
+.lt[data-s=V] .bulb{background:var(--V);box-shadow:0 0 14px var(--V)}
+.lt[data-s=NV] .bulb{background:repeating-linear-gradient(45deg,#8a8f98 0 4px,#5b606a 4px 8px)}
+.lt .rn{font:600 13px 'Space Grotesk';color:#a3a9b4}
+.lt .nm{display:none;font-size:13px;line-height:1.25;color:#e7e9ee}
+.ovr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-weight:600;font-size:13px;white-space:nowrap;background:#e9ebef;color:#0b0b10}
+.pill[data-s=R]{background:var(--R);color:#fff}.pill[data-s=G]{background:var(--G);color:#1d1600}.pill[data-s=V]{background:var(--V);color:#fff}.pill[data-s=NV]{background:var(--NV);color:#fff}
+.ovr .pill{white-space:normal}
+.pill[data-s=B]{background:#2f6fb2;color:#fff}
+.bar{height:6px;flex:1 1 120px;background:#3a3d45;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+@media(min-width:720px){.top{padding:16px max(4vw,16px) 18px}.brand img{height:58px}.brand h1{font-size:32px}.brand .site{font-size:15px}.panel{padding:16px}.lights{gap:8px}.lt{align-items:flex-start;padding:12px 10px 10px;min-height:110px}.lt .bulb{width:38px}.lt .nm{display:block}.bar{max-width:260px}}
+</style>
+<header class="top">
+  <div class="brand"><img src="/*LOGO*/" alt="eFM – Engaging Places"><div><h1>Sintesi a caldo</h1><span class="site" id="siteLine">Nuovo sopralluogo · scegli il codice edificio</span></div></div>
+  <div class="panel">
+    <div class="lights" id="lights"></div>
+    <div class="ovr"><span class="pill" id="ovPill">Checklist da compilare</span><span class="bar"><i id="prog" style="width:0"></i></span><span id="progT" style="color:#b9bec8;font-size:13px"></span></div>
+  </div>
+</header>
+
+
+<style>
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:0 4px env(safe-area-inset-bottom)}
+nav.tabs [data-tab]{border:0;background:none;padding:10px 6px;min-height:52px;font-weight:600;font-size:14px;color:var(--mute);border-top:3px solid transparent;flex:1 1 0}
+nav.tabs [data-tab][aria-selected=true]{color:var(--ink);border-color:var(--teal)}
+.save{display:none}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;min-height:44px;font-weight:600}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.st{font-size:13px;color:var(--mute);white-space:nowrap}
+main{max-width:1240px;margin:auto;padding:14px 12px 96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+label.f input,label.f select,textarea{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.mbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
+@media(min-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:720px){nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);justify-content:flex-start;gap:4px;padding:0 max(4vw,10px)}nav.tabs [data-tab]{flex:none;padding:14px;border-top:0;border-bottom:3px solid transparent}nav.tabs [data-tab][aria-selected=true]{border-color:var(--teal)}.save{display:flex;margin-left:auto;align-self:center;gap:8px;align-items:center}.mbar{display:none}main{padding:18px max(4vw,12px) 64px}.card{padding:16px}.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+
+</style>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="check" aria-selected="true">Checklist</button>
+  <button role="tab" data-tab="rep" aria-selected="false">Relazione</button>
+  <button role="tab" data-tab="arc" aria-selected="false">Archivio</button>
+  <button role="tab" data-tab="f6" aria-selected="false">Fase 6</button>
+  <button role="tab" data-tab="rules" aria-selected="false">Regole</button>
+  <span class="save"><span class="st" id="st1"></span><button class="btn" data-act="new">Nuovo</button><button class="btn pri" data-act="save">Salva</button></span>
+</nav>
+
+<main>
+<div class="mbar"><button class="btn" data-act="new">Nuovo</button><button class="btn pri" data-act="save">Salva</button><span class="st" id="st2"></span></div>
+
+<style>
+.amb{margin-top:12px;padding:0;overflow:hidden}
+.amb>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;min-height:56px}
+.amb>summary::-webkit-details-marker{display:none}
+.amb>summary h2{font-size:19px;flex:1}
+.amb .rn{font:600 14px 'Space Grotesk';color:var(--mute);width:2.2em}
+.amb .cnt{font-size:13px;color:var(--mute);white-space:nowrap}
+.amb .body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.q{padding:14px 0;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border-bottom:0}
+.q h3{font:600 15px Inter;margin-bottom:8px}
+.q h3 small{font-weight:400;color:var(--mute);margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.op{display:flex;align-items:center;gap:10px;text-align:left;flex:1 1 100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px;font-size:14px;line-height:1.3;max-width:100%}
+.op i{flex:none;width:12px;height:12px;border-radius:50%;background:transparent;border:2px solid var(--line)}
+.op[data-s=R] i{background:var(--R);border-color:var(--R)}.op[data-s=G] i{background:var(--G);border-color:var(--G)}.op[data-s=V] i{background:var(--V);border-color:var(--V)}.op[data-s=NV] i{background:var(--NV);border-color:var(--NV)}
+@media(min-width:720px){.op{flex:0 1 auto}}
+.op[data-s=B] i{background:#2f6fb2;border-color:#2f6fb2}
+.op[aria-pressed=true]{border-color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.gate{background:var(--bg);border-radius:10px;padding:10px 12px;margin:12px 0 4px}
+.prev{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);font-size:14px}
+.prev b{font-family:'Space Grotesk'}
+</style>
+<section id="v-check" role="tabpanel">
+  <div class="card">
+    <h2 style="font-size:20px;margin-bottom:12px">Anagrafica immobile</h2>
+    <div class="grid" id="ana"></div>
+    <p class="hint">Scrivi o scegli il codice edificio: anagrafica, data pianificata e team incaricato si compilano dal registro e restano modificabili.</p>
+    <datalist id="sitelist"></datalist>
+  </div>
+  <div id="ambs"></div>
+  <div class="card" style="margin-top:12px">
+    <h2 style="font-size:19px">Classificazione DM 37/2008 <small style="font:400 13px Inter;color:var(--mute)">per la relazione CA5A</small></h2>
+    <p class="hint" style="margin:4px 0 10px">Una riga per impianto o porzione (realizzazione, ampliamento, rifacimento). Ante/Post e azione si calcolano da soli.</p>
+    <datalist id="dmtypes"></datalist>
+    <div id="dmList"></div>
+    <button class="btn" data-act="dmadd" style="margin-top:10px">+ Aggiungi impianto</button>
+  </div>
+</section>
+
+<style>
+.rep h2.t{font-size:clamp(22px,3vw,30px)}
+.rep .sub{color:var(--mute);margin:4px 0 16px}
+.giud{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;border-left:6px solid var(--NV);padding:14px 16px;background:var(--bg);border-radius:10px;margin-bottom:18px}
+.giud[data-s=R]{border-color:var(--R)}.giud[data-s=G]{border-color:var(--G)}.giud[data-s=V]{border-color:var(--V)}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+.rep h3{font-size:18px;margin:24px 0 8px}
+.rep select,.rep input{font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px;min-height:40px}
+.rep input[type=number]{width:7em;text-align:right}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.msg{font-size:14px;color:var(--mute);min-height:1.4em}
+.opt{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-bottom:12px}
+.opt label{display:flex;gap:6px;align-items:center;min-height:44px}
+.opt input{width:20px;height:20px}
+</style>
+<section id="v-rep" role="tabpanel" hidden class="rep">
+  <div class="card" style="margin-bottom:14px">
+    <h2 style="font-size:18px;margin-bottom:6px">Email di sintesi – stessa sera</h2>
+    <p class="hint" style="margin:0 0 10px">A: Ettore Vitali (EttoreGiovanni.Vitali@ext.myefm.it), Andrea Bonelli (Andrea.Bonelli@myefm.it), Gregorio Vitali. Checklist per disciplina OK / CARENTE / ASSENTE, criticità immediate, ambienti non ispezionati.</p>
+    <textarea id="mailTxt" readonly style="min-height:220px;font-size:14px"></textarea>
+    <div class="acts" style="margin:10px 0 0"><button class="btn pri" data-act="mail">Copia email</button><a class="btn" id="mailTo" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="#">Apri nel client di posta</a><span class="msg" id="mailMsg"></span></div>
+  </div>
+  <div class="card cli">
+    <h2 style="font-size:18px;margin-bottom:10px">Relazione per il committente</h2>
+    <div class="grid">
+      <label class="f">Committente<input id="cliNome" placeholder="es. T.O. S.r.l."></label>
+      <label class="f">Riferimento incarico<input id="cliRif" placeholder="es. Offerta 20102.19 – Fase 5A"></label>
+    </div>
+    <div class="opt" style="margin:8px 0 0">
+      <label><input type="checkbox" id="cliCosti" checked> Includi stime di costo</label>
+      <label><input type="checkbox" id="cliCond" checked> Includi costi del conduttore</label>
+    </div>
+    <div class="acts" style="margin:10px 0 0"><button class="btn pri" data-act="pdf">Genera PDF per il committente</button></div>
+  </div>
+  <div class="acts" style="margin-top:14px">
+    <button class="btn" data-act="xlsx">Scarica Excel</button>
+    <button class="btn" data-act="send" data-only="studio" hidden>Invia a eFM</button>
+    <button class="btn" data-act="docx">Relazione CA5A in Word (format eFM)</button>
+    <button class="btn" data-act="html">Scarica relazione (HTML)</button>
+    <button class="btn" data-act="copy">Copia testo</button>
+    <span class="msg" id="repMsg"></span>
+  </div>
+  <div class="opt">
+    <label><input type="checkbox" id="optIssues"> Nella sintesi riporta solo le criticità</label>
+    <label><input type="checkbox" id="optEsc"> 3 o più gialli nello stesso ambito ⇒ rosso</label>
+  </div>
+  <div class="card" id="report"></div>
+</section>
+
+<style>
+.arc li{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.arc ul{list-style:none;margin:0;padding:0}
+.arc .meta{font-size:13px;color:var(--mute)}
+.arc .dots{display:flex;gap:4px}.arc .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.arc .dots i[data-s=R]{background:var(--R)}.arc .dots i[data-s=G]{background:var(--G)}.arc .dots i[data-s=V]{background:var(--V)}.arc .dots i[data-s=NV]{background:var(--NV)}
+.arc .b{display:flex;gap:6px;flex-wrap:wrap}
+@media(min-width:720px){.arc li{grid-template-columns:auto 1fr auto}.arc .b{justify-content:flex-end}}
+</style>
+<section id="v-arc" role="tabpanel" hidden class="arc">
+  <div class="card">
+    <h2 style="font-size:20px">Sopralluoghi salvati</h2>
+    <p class="hint" id="arcNote">Archivio condiviso: chi ha accesso alla pagina vede gli stessi sopralluoghi, da telefono o da PC.</p>
+    <input id="arcQ" type="search" placeholder="Cerca codice, comune, nome…" style="width:100%;font-size:16px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px">
+    <ul id="arcList"></ul>
+    <div class="acts" style="margin-top:16px">
+      <button class="btn" data-act="json">Esporta sopralluogo (JSON)</button>
+      <label class="btn" style="display:inline-flex;align-items:center">Importa JSON<input type="file" id="imp" accept=".json,application/json" multiple hidden></label>
+    </div>
+  </div>
+</section>
+
+<style>
+.cmp{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:center;font-size:13px;padding:3px 0;border-bottom:1px dotted var(--line)}.cmp small{color:var(--mute)}.cq{white-space:nowrap}.cq input{width:5.5em!important}
+.lst input{font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px;min-height:40px;width:100%}
+.rules h3{font-size:17px;margin:20px 0 6px}
+.rules td{font-size:14px}
+.rules .k{white-space:nowrap}
+</style>
+<style>
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.stp{display:flex;gap:6px;align-items:center;background:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px}.stp b{color:#E07B00;font-family:'Space Grotesk'}
+.qe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 14px}.qe div{background:var(--bg);border-radius:10px;padding:10px}.qe small{display:block;color:var(--mute);font-size:12px}.qe b{font:600 clamp(18px,3vw,24px) 'Space Grotesk'}.qe div:last-child b{color:#E07B00}
+#f6 select,#f6 td input{font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px;min-height:40px}
+</style>
+<section id="v-f6" role="tabpanel" hidden><div id="f6"></div></section>
+<section id="v-rules" role="tabpanel" hidden class="rules">
+  <div class="card">
+    <h2 style="font-size:20px">Regole di calcolo</h2>
+    <ol style="padding-left:1.2em;margin:10px 0">
+      <li><b>Semaforo = compliance e documentazione, visione lato Proprietà</b> (DM 37/2008): VERDE = OK, documentazione presente e congruente con il campo; GIALLO = CARENTE, parziale o non congruente; ROSSO = ASSENTE o non conformità di sicurezza; GRIGIO = N.V., non ispezionato.</li>
+      <li><b>Semaforo di ambito</b> = la risposta più grave tra quelle date. Mai verde con un problema documentale aperto: se restano elementi «Non verificabile», l'ambito diventa giallo.</li>
+      <li><b>Stato manutentivo</b> (condition assessment) non incide sul semaforo: viene riportato come INFO e diventa rilevante solo se c'è una non conformità.</li>
+      <li><b>BRT</b>: elementi di competenza del conduttore (installati dopo il 01/01/2020, presidi mobili, TVCC/accessi, registri) sono censiti e segnalati ma restano fuori semaforo. L'ambito VII segnala il tema contrattuale.</li>
+      <li><b>Ante / post 2008</b>: documentazione incompleta ante 2008 ⇒ giallo, regolarizzabile con DIRI; documentazione assente ⇒ rosso (DICO o DIRI necessaria); post 2008 la DIRI non è ammessa.</li>
+      <li><b>Amianto</b>: edificio ante 1994 non campionato ⇒ giallo; dal 1994 o campionamento negativo ⇒ verde; MCA degradati ⇒ rosso.</li>
+      <li><b>Giudizio complessivo</b>: ROSSO se esiste almeno una criticità rossa a carico della Proprietà (P o P/C); GIALLO se i rossi sono solo del conduttore o ci sono gialli; VERDE altrimenti.</li>
+      <li><b>Criticità</b>: cosa non va → conseguenza → intervento → priorità → approfondimento, con chi e stima min–max (±30%, Prezzario DEI, IVA esclusa), modificabile nella relazione.</li>
+      <li><b>Relazione CA5A</b>: 8 ambiti come nel format eFM (Struttura, Elettrici ed affini, Illuminazione di sicurezza, Meccanici, Antincendio, Conformità e obblighi locativi, Ambiente, Speciali), colonna Azione, quando = Immediato / Breve / Medio / Lungo / Enquiry. Costi tipici: Cert./Dich. Imp. VVF e Direttiva Macchine 770 €; Di.Ri. secondo Allegato Prezzi Fase 6. Conformità al progetto VV.F. rinviata alla Fase 5B.</li>
+      <li><b>Tempi</b>: email di sintesi la sera stessa a Ettore, Andrea e Gregorio; relazione CA5A con stima DEI e CAD/PDF entro 7 giorni.</li>
+    </ol>
+    <div class="acts"><button class="btn pri" data-act="spec">Scarica specifiche (Excel)</button><button class="btn" data-act="specjson">Scarica regole (JSON)</button></div>
+    <div class="card" style="margin:16px 0;background:var(--bg)">
+      <h3 style="margin-top:0">Listino prezzi – Listino DEI e prestazioni</h3>
+      <p class="hint" style="margin:0 0 10px">Inserisci codice voce e prezzo unitario dal Listino DEI per i lavori (L). Le prestazioni (P) restano separate; le Di.Ri. seguono l'Allegato Prezzi Fase 6. I prezzi senza codice DEI sono provvisori. Il listino è condiviso: lo modifica chi ha accesso da Editor.</p>
+      <div class="acts"><button class="btn" data-act="lstxl">Scarica listino (Excel)</button><label class="btn" style="display:inline-flex;align-items:center">Importa listino (CSV)<input type="file" id="lstImp" accept=".csv,text/csv" hidden></label><span class="msg" id="lstMsg"></span></div>
+      <div class="scroll"><table class="lst"><thead><tr><th>Cat.</th><th>Voce</th><th>U.m.</th><th>Codice DEI</th><th class="num">Prezzo unitario €</th><th>Fonte</th></tr></thead><tbody id="lstBody"></tbody></table></div>
+    </div>
+    <div id="rulesTab"></div>
+  </div>
+</section>
+</main>
+
+<div id="dlg" hidden style="position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:20;padding:16px">
+  <div class="card" style="max-width:420px"><p id="dlgT" style="margin-top:0"></p><div class="acts" style="margin:0;justify-content:flex-end"><button class="btn" id="dlgN">Annulla</button><button class="btn pri" id="dlgY">Conferma</button></div></div>
+</div>
+
+<script>
+const RULES = /*RULES*/;
+let SITES = /*SITES*/;
+const EDITION = '/*EDITION*/';
+const STUDIO_VAULT = /*VAULT*/;
+const UPLOAD_URL = '';
+const CA5A_TPL = "/*TPL*/";
+</script>
+<script>
+/*ENGINE*/
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SL = {R:'ROSSO',G:'GIALLO',V:'VERDE',NV:'N.V.',B:'BRT'};
+const SLc = k => SL[k] || 'INFO';
+const rngE = v => v ? '€ ' + rng(v) : '–';
+const W = RULES.when;
+const blank = () => ({ id:'', ana:{}, ans:{}, gate:{}, note:{}, ovr:{}, open:{}, dm:[] });
+let S = blank(), opts = { onlyIssues:false, escal:false }, dirty = false;
+let db = null, dl = null, archive = [];
+try { const d = JSON.parse(localStorage.getItem('sac-draft')||'null'); if (d && d.ana) S = Object.assign(blank(), d); const o = JSON.parse(localStorage.getItem('sac-opts')||'null'); if (o) opts = o; } catch(e) {}
+const keep = () => { try { localStorage.setItem('sac-draft', JSON.stringify(S)); localStorage.setItem('sac-opts', JSON.stringify(opts)); } catch(e) {} };
+let LO = {}; try { LO = JSON.parse(localStorage.getItem('sac-listino')||'{}'); } catch(e) {}
+let LST = {};
+const buildLST = () => { LST = {}; RULES.listino.forEach(it => { LST[it.k] = Object.assign({}, it, LO[it.k]||{}); }); };
+buildLST();
+const ev = () => evaluate(RULES, S, Object.assign({}, opts, {lst:LST}));
+const fmtD = d => d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split('-').reverse().join('/') : (d||'');
+const eur = n => n ? '€ ' + Number(n).toLocaleString('it-IT',{useGrouping:'always'}) : '–';
+const headLine = () => { const a = S.ana; let s = 'Immobile cod. ' + (a.cod||'…') + ' - Comune di ' + (a.comune ? a.comune.charAt(0)+a.comune.slice(1).toLowerCase() : '…'); if (a.indirizzo) s += ', ' + a.indirizzo; if (a.data) s += ' - sopralluogo del ' + fmtD(a.data); return s; };
+const status = t => { $('#st1').textContent = t; $('#st2').textContent = t; };
+
+// ---------- anagrafica ----------
+const fillSites = () => { $('#sitelist').innerHTML = SITES.map(s => '<option value="'+esc(s.cod)+'">'+esc(s.cod+' · '+s.nome+(s.data?' · '+fmtD(s.data):''))+'</option>').join(''); };
+fillSites();
+function renderAna() {
+  $('#ana').innerHTML = RULES.anagrafica.map(([k,l,t]) => '<label class="f">'+esc(l)+(k==='data'?' <span id="pianT">'+(S.ana.pian?'· pianificata '+esc(fmtD(S.ana.pian)):'')+'</span>':'')+'<input id="a-'+k+'" data-ana="'+k+'" type="'+t+'"'+(k==='cod'?' list="sitelist" inputmode="numeric"':'')+(k==='anno'?' inputmode="numeric" min="1800" max="2100"':'')+' value="'+esc(S.ana[k]||'')+'"></label>').join('');
+}
+$('#ana').addEventListener('input', e => {
+  const k = e.target.dataset.ana; if (!k) return;
+  S.ana[k] = e.target.value;
+  if (k === 'cod') { const s = SITES.find(x => x.cod === e.target.value.trim().split(' ')[0]); if (s) { Object.assign(S.ana, s); S.ana.pian = s.data || ''; const pt = $('#pianT'); if (pt) pt.textContent = s.data ? '· pianificata '+fmtD(s.data) : ''; RULES.anagrafica.forEach(([kk]) => { const i = $('#a-'+kk); if (i && kk!=='cod') i.value = S.ana[kk]||''; }); } }
+  if (k === 'anno') renderAmb('ST'); else renderHead(ev());
+  touch();
+});
+
+// ---------- checklist ----------
+const optBtn = (o, sel, attr) => '<button class="op" data-s="'+(o.s||'')+'" '+attr+' data-k="'+o.k+'" aria-pressed="'+(sel===o.k)+'"><i></i>'+esc(o.l)+'</button>';
+function ambHTML(a, r) {
+  const g = S.gate[a.id] || 'full';
+  let h = '<summary><span class="rn">'+a.n+'</span><h2>'+esc(a.name)+'</h2><span class="cnt">'+r.answered+'/'+r.total+'</span><span class="pill" data-s="'+r.sev+'">'+(SL[r.sev]||'—')+'</span></summary><div class="body">';
+  h += '<div class="gate"><h3 style="font:600 14px Inter;margin:0 0 8px">'+esc(RULES.gate.q)+'</h3><div class="opts">'+RULES.gate.opts.map(o => optBtn(o, g, 'data-gate="'+a.id+'"')).join('')+'</div></div>';
+  if (g !== 'nv') a.qs.forEach(q => {
+    let hint = q.h ? '<p class="hint" style="margin:-4px 0 8px">'+esc(q.h)+'</p>' : '';
+    if (q.auto === 'amianto' && S.ana.anno) { const y = +S.ana.anno; hint += '<p class="hint" style="margin:-4px 0 8px"><b>Anno '+y+':</b> '+(y && y < 1994 ? 'edificio ante 1994, in assenza di campionamento la risposta tipica è «ante 1994, non campionato».' : 'edificio dal 1994 in poi.')+'</p>'; }
+    if (q.ui === 'sel') { const cur = q.opts.find(o => o.k === S.ans[q.id]); h += '<div class="q qsel"><h3>'+esc(q.q)+'<small>'+q.id+'</small></h3>'+hint+'<div class="selw" data-s="'+(cur&&cur.s||'')+'"><i></i><select data-qs="'+q.id+'" aria-label="'+esc(q.q)+'"><option value="">— da compilare —</option>'+q.opts.map(o => '<option value="'+o.k+'"'+(S.ans[q.id]===o.k?' selected':'')+'>'+esc(o.l)+'</option>').join('')+'</select></div></div>'; return; }
+    h += '<div class="q"><h3>'+esc(q.q)+'<small>'+q.id+'</small></h3>'+hint+'<div class="opts">'+q.opts.map(o => optBtn(o, S.ans[q.id], 'data-q="'+q.id+'"')).join('')+'</div></div>';
+  });
+  h += '<label class="f" style="margin-top:12px">Note libere (aggiunte alla sintesi)<textarea data-note="'+a.id+'">'+esc(S.note[a.id]||'')+'</textarea></label>';
+  h += '<div class="prev"><b>Sintesi:</b> <span>'+esc(r.text||'—')+'</span></div></div>';
+  return h;
+}
+function renderAmbs() {
+  const r = ev();
+  $('#ambs').innerHTML = RULES.ambiti.map((a,i) => '<details class="card amb" id="amb-'+a.id+'"'+(S.open[a.id]?' open':'')+'>'+ambHTML(a, r.amb[i])+'</details>').join('');
+  renderHead(r);
+}
+function renderAmb(id) {
+  const r = ev(), i = RULES.ambiti.findIndex(a => a.id === id), el = $('#amb-'+id);
+  if (el) el.innerHTML = ambHTML(RULES.ambiti[i], r.amb[i]);
+  renderHead(r);
+}
+function renderHead(r) {
+  $('#lights').innerHTML = r.amb.map(a => '<button class="lt" data-jump="'+a.id+'" data-s="'+a.sev+'" aria-label="'+esc(a.name+': '+(SL[a.sev]||'da compilare'))+'"><span class="bulb"></span><span class="rn">'+a.n+'</span><span class="nm">'+esc(a.name)+'</span></button>').join('');
+  const p = $('#ovPill'); p.dataset.s = r.overall.sev; p.textContent = r.overall.label;
+  const tot = r.amb.reduce((s,a) => s+a.total, 0), done = r.amb.reduce((s,a) => s+a.answered, 0);
+  $('#prog').style.width = Math.round(100*done/tot)+'%'; $('#progT').textContent = done+' di '+tot+' domande';
+  $('#siteLine').textContent = S.ana.cod ? headLine() + (S.ana.tecnico ? ' · ' + S.ana.tecnico : '') : 'Nuovo sopralluogo · scegli il codice edificio';
+}
+$('#ambs').addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  e.preventDefault();
+  const amb = b.closest('details').id.slice(4);
+  if (b.dataset.gate) S.gate[b.dataset.gate] = b.dataset.k;
+  else { const q = b.dataset.q; S.ans[q] = S.ans[q] === b.dataset.k ? undefined : b.dataset.k; if (!S.ans[q]) delete S.ans[q]; }
+  renderAmb(amb); touch();
+});
+$('#ambs').addEventListener('change', e => { const q = e.target.dataset.qs; if (!q) return; if (e.target.value) S.ans[q] = e.target.value; else delete S.ans[q]; renderAmb(e.target.closest('details').id.slice(4)); touch(); });
+$('#ambs').addEventListener('toggle', e => { if (e.target.tagName === 'DETAILS') { S.open[e.target.id.slice(4)] = e.target.open; keep(); } }, true);
+let nt; $('#ambs').addEventListener('input', e => { const k = e.target.dataset.note; if (!k) return; S.note[k] = e.target.value; touch(); clearTimeout(nt); nt = setTimeout(() => { const r = ev(), i = RULES.ambiti.findIndex(a=>a.id===k); const sp = $('#amb-'+k+' .prev span'); if (sp) sp.textContent = r.amb[i].text||'—'; }, 300); });
+$('#lights').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (!b) return; tab('check'); const d = $('#amb-'+b.dataset.jump); d.open = true; S.open[b.dataset.jump] = true; d.scrollIntoView({behavior:'smooth',block:'start'}); });
+function touch() { dirty = true; status('Modifiche non salvate'); keep(); }
+
+// ---------- classificazione DM 37 ----------
+$('#dmtypes').innerHTML = RULES.dm37.types.map(t => '<option value="'+esc(t)+'">').join('');
+function renderDM() {
+  const L = S.dm || [];
+  $('#dmList').innerHTML = !L.length ? '<p class="hint">Nessun impianto inserito.</p>' : L.map((d,i) => '<div class="dmr" data-i="'+i+'"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))"><label class="f" style="grid-column:1/-1">Impianto<input data-dm="tipo" list="dmtypes" value="'+esc(d.tipo)+'"></label><label class="f" style="grid-column:1/-1">Porzione / descrizione<input data-dm="desc" value="'+esc(d.desc)+'"></label><label class="f">Anno<input data-dm="anno" type="number" inputmode="numeric" value="'+esc(d.anno)+'"></label><label class="f">DICO<select data-dm="dico">'+['Si','No'].map(x=>'<option'+(x===d.dico?' selected':'')+'>'+x+'</option>').join('')+'</select></label><label class="f">Allegati<select data-dm="all">'+RULES.dm37.allegati.map(x=>'<option'+(x===d.all?' selected':'')+'>'+x+'</option>').join('')+'</select></label><label class="f" style="flex-direction:row;align-items:center;gap:8px;min-height:44px"><input data-dm="brt" type="checkbox" style="width:20px;height:20px"'+(d.brt?' checked':'')+'> BRT post 2020</label></div><div class="prev" style="margin:8px 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between"><span><b class="era">'+esc(dmEra(d))+' →</b> <span class="dmact">'+esc(dmAct(d))+'</span></span><button class="btn" data-dmdel="'+i+'" style="min-height:40px;padding:4px 10px">Rimuovi</button></div></div>').join('<hr style="border:0;border-top:1px dashed var(--line);margin:12px 0">');
+}
+$('#dmList').addEventListener('input', e => { const f = e.target.dataset.dm; if (!f) return; const i = +e.target.closest('.dmr').dataset.i, d = S.dm[i]; d[f] = e.target.type==='checkbox' ? e.target.checked : e.target.value; const box = e.target.closest('.dmr'); box.querySelector('.dmact').textContent = dmAct(d); box.querySelector('.era').textContent = dmEra(d)+' →'; touch(); });
+$('#dmList').addEventListener('change', e => { if (e.target.dataset.dm && e.target.tagName!=='INPUT') e.target.dispatchEvent(new Event('input', {bubbles:true})); if (e.target.type==='checkbox') e.target.dispatchEvent(new Event('input', {bubbles:true})); });
+$('#dmList').addEventListener('click', e => { const i = e.target.dataset.dmdel; if (i===undefined) return; S.dm.splice(+i,1); renderDM(); touch(); });
+
+// ---------- relazione ----------
+const eu = n => '€ ' + Number(n).toLocaleString('it-IT',{useGrouping:'always',maximumFractionDigits:0});
+function compHTML(c) {
+  const rows = c.comp.map((x,j) => '<div class="cmp"><span>'+esc(x.desc)+' <small>('+(x.cat==='L'?'lavori DEI':'prestazione')+(x.dei?' · '+esc(x.dei):'')+')</small></span><span class="cq"><input type="number" min="0" step="1" inputmode="decimal" data-qk="'+c.key+'" data-j="'+j+'" value="'+(x.qty||'')+'" aria-label="Quantità" placeholder="q.tà"> '+esc(x.um)+' × '+(x.pu!==null?eu(x.pu):'<i>'+esc(x.fonte==='Allegato Prezzi Fase 6'?'All. Prezzi F6':'prezzo DEI')+'</i>')+'</span></div>').join('');
+  return rows + '<div class="cmp"><span>A corpo (sostituisce le voci)</span><span class="cq"><input type="number" min="0" step="100" data-ov="'+c.key+'" data-f="b" value="'+(c.corpo?c.b:'')+'" aria-label="Importo a corpo" placeholder="€"></span></div><div class="hint"><b>'+esc(budTxt(c))+'</b></div>';
+}
+function renderRep() {
+  const r = ev();
+  const mt = mailText(); $('#mailTxt').value = 'Oggetto: ' + mt.subj + '\n\n' + mt.body;
+  $('#mailTo').href = 'mailto:EttoreGiovanni.Vitali@ext.myefm.it,Andrea.Bonelli@myefm.it?subject=' + encodeURIComponent(mt.subj) + '&body=' + encodeURIComponent(mt.body);
+  const cl = opts.cli || {}; $('#cliNome').value = cl.nome||''; $('#cliRif').value = cl.rif||''; $('#cliCosti').checked = cl.costi!==false; $('#cliCond').checked = cl.cond!==false;
+  $('#optIssues').checked = opts.onlyIssues; $('#optEsc').checked = opts.escal;
+  let h = '<h2 class="t">Sintesi a caldo post sopralluogo</h2><p class="sub">'+esc(headLine())+(S.ana.nome?'<br>'+esc(S.ana.nome):'')+(S.ana.lotto?' · Lotto '+esc(S.ana.lotto):'')+(S.ana.sup?' · '+esc(S.ana.sup)+' m²':'')+(S.ana.tecnico?' · Team: '+esc(S.ana.tecnico):'')+'</p>';
+  h += '<div class="giud" data-s="'+r.overall.sev+'"><span class="pill" data-s="'+r.overall.sev+'">'+(SL[r.overall.sev]||'—')+'</span><div><b>'+esc(r.overall.label)+'</b><p style="margin:6px 0 0">'+esc(r.exec||'Compila la checklist per ottenere il giudizio.')+'</p></div></div>';
+  h += '<table class="stack"><thead><tr><th></th><th>Ambito</th><th>Semaforo</th><th>Sintesi</th><th>Azione</th></tr></thead><tbody>'+r.amb.map(a => '<tr><td>'+a.n+'</td><td><b>'+esc(a.name)+'</b></td><td><span class="pill" data-s="'+a.sev+'">'+(SL[a.sev]||'—')+'</span></td><td>'+esc(a.text||'')+'</td><td>'+esc(a.az||'')+'</td></tr>').join('')+'</tbody></table>';
+  h += '<h3>Principali rischi e azioni raccomandate</h3>';
+  if (!r.crit.length) h += '<p class="hint">Nessuna criticità generata.</p>';
+  else h += '<table class="stack"><thead><tr><th>ID</th><th>Elemento</th><th>Cosa non va</th><th>Conseguenza</th><th>Intervento</th><th>Quando</th><th>Sem.</th><th>Chi</th><th>Stima (voci listino × q.tà · range ±30%)</th><th>Indagine</th></tr></thead><tbody>'+r.crit.map(c => '<tr><td>'+c.id+'</td><td><b>'+esc(c.el)+'</b></td><td>'+esc(c.d)+'</td><td>'+esc(c.q)+'</td><td>'+esc(c.i)+'</td><td><select data-ov="'+c.key+'" data-f="w" aria-label="Quando">'+W.map(w=>'<option'+(w===c.w?' selected':'')+'>'+w+'</option>').join('')+'</select></td><td><span class="pill" data-s="'+c.sev+'">'+SLc(c.sev)+'</span></td><td><select data-ov="'+c.key+'" data-f="p" aria-label="Chi">'+['P','P/C','C'].map(p=>'<option'+(p===c.p?' selected':'')+'>'+p+'</option>').join('')+'</select></td><td class="num">'+compHTML(c)+'</td><td>'+esc(c.n)+'</td></tr>').join('')+'</tbody></table>';
+  h += '<h3>Costi stimati per orizzonte temporale</h3><div class="scroll"><table><thead><tr><th>Competenza</th>'+W.map(w=>'<th class="num">'+w+'</th>').join('')+'<th class="num">Totale</th></tr></thead><tbody>';
+  const tc = {}; W.forEach(w => tc[w]=0);
+  [['P','Proprietà'],['P/C','Da ripartire (P/C)'],['C','Conduttore (informativo)']].forEach(([k,l]) => { let t=0; h += '<tr><td>'+l+'</td>'+W.map(w => { const v=r.costs[k][w]; t+=v; tc[w]+=v; return '<td class="num">'+rngE(v)+'</td>'; }).join('')+'<td class="num"><b>'+rngE(t)+'</b></td></tr>'; });
+  h += '<tr><td><b>Totale</b></td>'+W.map(w=>'<td class="num"><b>'+rngE(tc[w])+'</b></td>').join('')+'<td class="num"><b>'+rngE(W.reduce((s,w)=>s+tc[w],0))+'</b></td></tr></tbody></table></div><p class="hint">Stima min–max (±30%), IVA esclusa: lavori da Listino DEI (computo metrico), prestazioni professionali separate, Di.Ri. da Allegato Prezzi Fase 6. Proprietà: lavori '+eu(r.cat.L)+' · prestazioni '+eu(r.cat.P)+(r.cat.corpo?' · a corpo '+eu(r.cat.corpo):'')+'. Prezzi senza codice DEI = provvisori. BRT e INFO: fuori semaforo.</p>';
+  if (r.indagini.length) h += '<h3>Indagini e richieste da completare</h3><ol>'+r.indagini.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
+  $('#report').innerHTML = h;
+}
+$('#report').addEventListener('change', e => { const qk = e.target.dataset.qk; if (!qk) return; const o = S.ovr[qk] = Object.assign({}, S.ovr[qk]); o.qty = Object.assign({}, o.qty, {[e.target.dataset.j]: Number(e.target.value)||0}); touch(); renderRep(); renderHead(ev()); });
+$('#report').addEventListener('change', e => { const k = e.target.dataset.ov; if (!k) return; S.ovr[k] = Object.assign({}, S.ovr[k], {[e.target.dataset.f]: e.target.dataset.f==='b' ? Number(e.target.value)||0 : e.target.value}); touch(); renderRep(); renderHead(ev()); });
+['cliNome','cliRif','cliCosti','cliCond'].forEach(id => $('#'+id).addEventListener('change', () => { opts.cli = {nome:$('#cliNome').value.trim(), rif:$('#cliRif').value.trim(), costi:$('#cliCosti').checked, cond:$('#cliCond').checked}; keep(); }));
+$('#optIssues').onchange = e => { opts.onlyIssues = e.target.checked; keep(); renderRep(); };
+$('#optEsc').onchange = e => { opts.escal = e.target.checked; keep(); renderRep(); renderHead(ev()); };
+
+// ---------- tabs ----------
+function tab(t) {
+  document.querySelectorAll('nav.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab===t));
+  ['check','rep','arc','f6','rules'].forEach(x => $('#v-'+x).hidden = x!==t);
+  if (t==='rep') renderRep(); if (t==='f6') renderF6(); if (t==='rules') renderRules(); if (t==='arc') renderArc();
+  if (t!=='check') scrollTo({top:0});
+}
+document.querySelector('nav.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) tab(b.dataset.tab); });
+
+// ---------- dialog ----------
+function ask(t) { return new Promise(res => { $('#dlgT').textContent = t; $('#dlg').hidden = false; const done = v => { $('#dlg').hidden = true; res(v); }; $('#dlgY').onclick = () => done(true); $('#dlgN').onclick = () => done(false); }); }
+
+// ---------- archivio (db condiviso) ----------
+const docId = () => { const base = ((S.ana.cod||'x')+'_'+(S.ana.data||'nd')).replace(/[^A-Za-z0-9_\-.]/g,'-'); return base; };
+async function save() {
+  if (!S.ana.cod) { status('Inserisci il codice edificio'); tab('check'); $('#a-cod').focus(); return; }
+  const r = ev();
+  const body = { ana:S.ana, ans:S.ans, gate:S.gate, note:S.note, ovr:S.ovr, dm:S.dm||[], f6:S.f6||{}, sem:r.amb.map(a=>a.sev), overall:r.overall.sev, updated:new Date().toISOString() };
+  if (!S.id) S.id = docId();
+  keep();
+  if (!db) { status('Salvato su questo dispositivo'); dirty=false; return; }
+  status('Salvataggio…');
+  try { await db.collection('sopralluoghi').doc(S.id).set(JSON.parse(JSON.stringify(body))); dirty=false; status('Salvato '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})); }
+  catch(e) { status(e && e.code==='invalid_argument' ? 'Solo lettura: non puoi salvare' : 'Salvataggio non riuscito, riprova'); }
+}
+function renderArc() {
+  const q = ($('#arcQ').value||'').toLowerCase();
+  const list = archive.filter(d => !q || JSON.stringify([d.ana.cod,d.ana.nome,d.ana.comune]).toLowerCase().includes(q));
+  $('#arcList').innerHTML = !db ? '<li><span></span><span class="meta">Archivio condiviso non disponibile in questa vista: il sopralluogo in corso resta salvato su questo dispositivo. Usa Esporta/Importa JSON per spostarlo.</span><span></span></li>'
+    : !list.length ? '<li><span></span><span class="meta">'+(archive.length?'Nessun risultato.':'Nessun sopralluogo salvato. Compila la checklist e premi Salva.')+'</span><span></span></li>'
+    : list.map(d => '<li><span class="pill" data-s="'+esc(d.overall)+'">'+esc(SL[d.overall]||'—')+'</span><div><b>'+esc(d.ana.cod)+' · '+esc(d.ana.comune||'')+'</b> <span class="meta">'+esc(fmtD(d.ana.data))+'</span><div class="meta">'+esc(d.ana.nome||'')+'</div><div class="dots">'+(d.sem||[]).map(s=>'<i data-s="'+esc(s)+'"></i>').join('')+'</div></div><div class="b"><button class="btn" data-open="'+esc(d.id)+'">Apri</button><button class="btn" data-del="'+esc(d.id)+'">Elimina</button></div></li>').join('');
+}
+$('#arcQ').addEventListener('input', renderArc);
+$('#arcList').addEventListener('click', async e => {
+  const o = e.target.dataset.open, d = e.target.dataset.del;
+  if (o) { if (dirty && !await ask('Il sopralluogo aperto ha modifiche non salvate. Aprire comunque?')) return; const x = archive.find(a=>a.id===o); S = Object.assign(blank(), JSON.parse(JSON.stringify(x)), {id:o, open:{}}); dirty=false; keep(); renderAll(); status('Aperto '+x.ana.cod); tab('rep'); }
+  if (d) { if (!await ask('Eliminare definitivamente il sopralluogo '+d+'?')) return; try { await db.collection('sopralluoghi').doc(d).delete(); if (S.id===d) S.id=''; } catch(err) { status('Eliminazione non riuscita'); } }
+});
+
+// ---------- export ----------
+async function saveFile(name, data, msgEl) {
+  const m = $(msgEl||'#repMsg');
+  if (!dl) { try { const b = data instanceof Blob ? data : new Blob([data]); const u = URL.createObjectURL(b); const l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); m.textContent = 'File scaricato: '+name; } catch(e) { m.textContent = 'Download non disponibile in questa vista.'; } return; }
+  try { await dl.save({filename:name, data}); m.textContent = 'File pronto: '+name; }
+  catch(e) { m.textContent = e && e.code==='declined' ? 'Download annullato.' : e && e.code==='host_unavailable' ? 'Questa app non salva file: apri la pagina da browser o PC.' : 'Download non riuscito.'; }
+}
+let xl;
+function loadXL() { return xl || (xl = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'; s.onload = () => ok(window.ExcelJS); s.onerror = ko; document.head.appendChild(s); })); }
+const FILL = {R:'FFFF0000',G:'FFFFFF00',V:'FF00B050',NV:'FFBFBFBF',B:'FF9DC3E6'};
+const fname = ext => ('Sintesi a caldo - '+(S.ana.cod||'immobile')+' '+(S.ana.comune||'')+' '+(S.ana.data||'')).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.'+ext;
+async function exportXlsx() {
+  $('#repMsg').textContent = 'Preparo il file Excel…';
+  let X; try { X = await loadXL(); } catch(e) { $('#repMsg').textContent = 'Libreria Excel non raggiungibile.'; return; }
+  const r = ev(), wb = new X.Workbook(), thin = {style:'thin',color:{argb:'FFBFBFBF'}}, bd = {top:thin,left:thin,bottom:thin,right:thin};
+  const ws = wb.addWorksheet('Sintesi a caldo');
+  ws.columns = [{width:3},{width:6},{width:32},{width:12},{width:110}];
+  ws.getCell('B4').value = 'Sintesi a caldo post sopralluogo'; ws.getCell('B4').font = {bold:true,size:14};
+  ws.getCell('B6').value = headLine(); ws.getCell('B6').font = {bold:true};
+  ws.getCell('B7').value = 'Giudizio complessivo: ' + r.overall.label; ws.getCell('B7').font = {bold:true, color:{argb: r.overall.sev==='R'?'FFC00000':'FF000000'}};
+  ['Ambito ','Semaforo ','Sintesi '].forEach((t,i) => { const c = ws.getCell(8, 3+i); c.value = t; c.font = {bold:true}; c.border = bd; c.fill = {type:'pattern',pattern:'solid',fgColor:{argb:'FFD9D9D9'}}; });
+  r.amb.forEach((a,i) => { const row = 10+i; ws.getCell(row,2).value = a.n; ws.getCell(row,3).value = a.name+' '; const d = ws.getCell(row,4); d.value = SL[a.sev]||''; if (FILL[a.sev]) d.fill = {type:'pattern',pattern:'solid',fgColor:{argb:FILL[a.sev]}}; d.alignment = {horizontal:'center',vertical:'middle'}; d.font={bold:true}; ws.getCell(row,5).value = a.text; [2,3,4,5].forEach(c => { ws.getCell(row,c).border = bd; if (c!==4) ws.getCell(row,c).alignment = {wrapText:true,vertical:'top'}; }); });
+  ws.getCell('B18').value = 'Sintesi'; ws.getCell('B18').font = {bold:true}; ws.getCell('C18').value = r.exec; ws.mergeCells('C18:E18'); ws.getCell('C18').alignment = {wrapText:true,vertical:'top'}; ws.getRow(18).height = 90;
+  const wc = wb.addWorksheet('Criticità');
+  wc.columns = [{width:3},{width:6},{width:26},{width:45},{width:45},{width:45},{width:12},{width:10},{width:6},{width:11},{width:30}];
+  const hd = ['ID','Elemento','Cosa non va','Conseguenza','Intervento raccomandato','Quando','Semaforo','Chi','Budget min–max (€)','Indagine'];
+  hd.forEach((t,i) => { const c = wc.getCell(3, 2+i); c.value = t; c.font = {bold:true,color:{argb:'FFFFFFFF'}}; c.fill = {type:'pattern',pattern:'solid',fgColor:{argb:'FF3C3C3B'}}; c.border = bd; });
+  r.crit.forEach((c,i) => { const row = 4+i; [c.id,c.el,c.d,c.q,c.i,c.w.toUpperCase(),SLc(c.sev),c.p,budTxt(c),c.n].forEach((v,j) => { const x = wc.getCell(row,2+j); x.value = v; x.border = bd; x.alignment = {wrapText:true,vertical:'top'}; }); const s = wc.getCell(row,8); if (FILL[c.sev]) s.fill = {type:'pattern',pattern:'solid',fgColor:{argb:FILL[c.sev]}}; wc.getCell(row,10).numFmt = '#,##0'; });
+  const wk = wb.addWorksheet('Costi');
+  const L = String.fromCharCode(65+W.length), T = String.fromCharCode(66+W.length);
+  wk.columns = [{width:28}, ...W.map(()=>({width:13})), {width:14}];
+  wk.addRow(['Competenza',...W,'Totale']).font = {bold:true};
+  [['P','Proprietà'],['P/C','Da ripartire (P/C)'],['C','Conduttore (informativo)']].forEach(([k,l],i) => { const rr = wk.addRow([l,...W.map(w=>r.costs[k][w])]); rr.getCell(W.length+2).value = {formula:'SUM(B'+(i+2)+':'+L+(i+2)+')'}; });
+  const tr = wk.addRow(['Totale']); tr.font={bold:true}; [...W.map((_,i)=>String.fromCharCode(66+i)), T].forEach((c,i) => tr.getCell(i+2).value = {formula:'SUM('+c+'2:'+c+'4)'});
+  wk.eachRow(rw => rw.eachCell((c,n) => { if (n>1) c.numFmt = '#,##0'; }));
+  wk.addRow([]); wk.addRow(['Valori centrali; range di stima ±30% (min = 70%, max = 130%), IVA esclusa, Prezzario DEI.']);
+  const wd = wb.addWorksheet('Classificazione DM37');
+  wd.columns = [{width:40},{width:30},{width:8},{width:12},{width:7},{width:14},{width:55}];
+  wd.addRow(['Impianto','Porzione / descrizione','Anno','Ante/Post','DICO','Allegati','Caso → azione']).font = {bold:true};
+  (S.dm||[]).forEach(d => wd.addRow([d.tipo,d.desc,d.anno,dmEra(d),d.dico,d.all,dmAct(d)]));
+  const wcm = wb.addWorksheet('Computo stima');
+  wcm.columns = [{width:6},{width:26},{width:60},{width:7},{width:16},{width:8},{width:8},{width:12},{width:12},{width:22}];
+  wcm.addRow(['ID','Elemento','Voce','Cat.','Codice DEI','U.m.','Q.tà','P.U. €','Importo €','Fonte']).font = {bold:true};
+  r.crit.filter(c => c.p!=='C' && c.sev!=='B').forEach(c => { if (c.corpo) wcm.addRow([c.id,c.el,'Importo a corpo','','','a corpo',1,c.b,c.b,'Stima tecnico']); else c.comp.forEach(x => { const rw = wcm.addRow([c.id,c.el,x.desc,x.cat==='L'?'Lavori':'Prestaz.',x.dei,x.um,x.qty||'',x.pu??'',null,x.fonte+(x.cat==='L'&&!x.dei?' (provvisorio)':'')]); if (x.pu!==null && x.qty) rw.getCell(9).value = {formula:'G'+rw.number+'*H'+rw.number}; }); });
+  const lr = wcm.rowCount; wcm.addRow([]);
+  wcm.addRow(['','Totale lavori (Listino DEI)','','','','','','',{formula:'SUMIF(D2:D'+lr+',"Lavori",I2:I'+lr+')'}]).font = {bold:true};
+  wcm.addRow(['','Totale prestazioni professionali','','','','','','',{formula:'SUMIF(D2:D'+lr+',"Prestaz.",I2:I'+lr+')'}]).font = {bold:true};
+  wcm.addRow(['','Range di stima ±30%, IVA esclusa. Voci senza prezzo: da quotare (DEI o Allegato Prezzi Fase 6).']);
+  wcm.eachRow((rw,n) => { if (n>1) { rw.getCell(8).numFmt = '#,##0.00'; rw.getCell(9).numFmt = '#,##0.00'; } });
+  const w6 = wb.addWorksheet('Input Fase 6');
+  w6.columns = [{width:6},{width:28},{width:55},{width:30},{width:12},{width:6},{width:12},{width:20}];
+  w6.addRow(['ID','Elemento','Intervento','Tipologia Fase 6','Quando','Chi','Budget centrale €','Stima min–max (±30%)']).font = {bold:true};
+  r.crit.filter(c => c.p!=='C' && c.sev!=='B').forEach(c => w6.addRow([c.id,c.el,c.i,c.f6,c.w,c.p,c.b||'',budTxt(c)]));
+  w6.addRow([]); w6.addRow(['','Computo lavori su Prezzario DEI; spese professionali separate secondo specifiche eFM; Di.Ri. da Allegato Prezzi Fase 6.']);
+
+  const wq = wb.addWorksheet('Checklist');
+  wq.columns = [{width:8},{width:28},{width:55},{width:55},{width:10}];
+  wq.addRow(['ID','Ambito','Domanda','Risposta','Semaforo']).font = {bold:true};
+  RULES.anagrafica.forEach(([k,l]) => wq.addRow(['ANA','Anagrafica',l,k==='data'?fmtD(S.ana[k]):(S.ana[k]||'')]));
+  RULES.ambiti.forEach(a => { const g = RULES.gate.opts.find(o=>o.k===(S.gate[a.id]||'full')); wq.addRow([a.id,a.name,RULES.gate.q,g.l,SL[g.s]||'']); a.qs.forEach(q => { const o = q.opts.find(x=>x.k===S.ans[q.id]); wq.addRow([q.id,a.name,q.q,o?o.l:'',o?(SL[o.s]||''):'']); }); if (S.note[a.id]) wq.addRow([a.id,a.name,'Note',S.note[a.id],'']); });
+  wq.eachRow(rw => rw.alignment = {wrapText:true,vertical:'top'});
+  const buf = await wb.xlsx.writeBuffer();
+  await saveFile(fname('xlsx'), new Blob([buf]));
+}
+function exportHtml() {
+  const css = 'body{font:15px/1.5 Arial,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#111}table{border-collapse:collapse;width:100%;margin:8px 0 20px}th,td{border:1px solid #bbb;padding:6px;vertical-align:top;text-align:left}th{background:#3c3c3b;color:#fff}.s{font-weight:bold;text-align:center;white-space:nowrap}.R{background:#ff0000;color:#fff}.G{background:#ffff00}.V{background:#00b050;color:#fff}.NV{background:#bfbfbf}input,select{border:0;background:none;font:inherit;-webkit-appearance:none;appearance:none}.num{text-align:right}h1{font-size:22px}';
+  const node = $('#report').cloneNode(true);
+  node.querySelectorAll('select,input').forEach(i => { const sp = document.createElement('span'); sp.textContent = i.value; i.replaceWith(sp); });
+  node.querySelectorAll('.pill').forEach(p => { p.className = 's ' + (p.dataset.s||''); });
+  const html = '<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(fname('html'))+'</title><style>'+css+'</style></head><body>'+node.innerHTML+'</body></html>';
+  saveFile(fname('html'), html);
+}
+// ---------- relazione PDF per il committente ----------
+const loadJS = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+let pdfLib;
+function loadPDF() { return pdfLib || (pdfLib = loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(() => loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')).then(() => window.jspdf.jsPDF)); }
+const RGB = {R:[217,45,32],G:[245,180,0],V:[18,161,80],NV:[138,143,152],B:[47,111,178]};
+const capF = t => (t||'').toLowerCase().replace(/(^|[\s'(-])\p{L}/gu, m => m.toUpperCase());
+async function exportPdf() {
+  const m = $('#repMsg'); m.textContent = 'Preparo il PDF…';
+  let J; try { J = await loadPDF(); } catch(e) { m.textContent = 'Libreria PDF non raggiungibile.'; return; }
+  const r = ev(), a = S.ana, cl = opts.cli || {}, doc = new J({unit:'mm', format:'a4'});
+  const PW = 210, ML = 15, CW = PW - 2*ML, INK = [51,51,53], MUT = [110,114,122];
+  const logo = document.querySelector('.brand img').src;
+  const head = () => {
+    doc.addImage(logo, 'PNG', ML, 9, 17, 15);
+    doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(...INK);
+    doc.text('Sintesi a caldo post sopralluogo', ML+22, 15);
+    doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(...MUT);
+    doc.text('Immobile cod. '+(a.cod||'')+' – '+capF(a.comune||'')+(a.prov?' ('+a.prov+')':''), ML+22, 20.5);
+    const right = [cl.nome ? 'Committente: '+cl.nome : '', cl.rif ? 'Rif.: '+cl.rif : '', 'Data emissione: '+new Date().toLocaleDateString('it-IT')].filter(Boolean);
+    right.forEach((t,i) => doc.text(t, PW-ML, 13+i*4, {align:'right'}));
+    doc.setDrawColor(34,179,166); doc.setLineWidth(0.6); doc.line(ML, 27, PW-ML, 27);
+  };
+  const T = (o) => doc.autoTable(Object.assign({ margin:{left:ML,right:ML,top:32,bottom:18}, theme:'grid', styles:{font:'helvetica',fontSize:8.3,cellPadding:1.8,lineColor:[210,212,218],lineWidth:0.2,textColor:[30,30,34],valign:'top'}, headStyles:{fillColor:INK,textColor:255,fontStyle:'bold'}, didDrawPage: head }, o));
+  const sem = (col) => (d) => { if (d.section==='body' && d.column.index===col) { const k = d.cell.raw && d.cell.raw.k; if (RGB[k]) { d.cell.styles.fillColor = RGB[k]; d.cell.styles.textColor = k==='G'?[40,30,0]:255; d.cell.styles.fontStyle='bold'; d.cell.styles.halign='center'; } } };
+  const sc = k => ({content: k===undefined?'—':SLc(k), k});
+  const H2 = (t, y) => { doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(...INK); doc.text(t, ML, y); return y + 2.5; };
+  const after = () => doc.lastAutoTable.finalY;
+  const room = (y, need) => { if (y + need > 280) { doc.addPage(); head(); return 34; } return y; };
+  head();
+  // 1. immobile
+  let y = H2('1. Immobile e sopralluogo', 35);
+  T({ startY:y, theme:'plain', styles:{fontSize:8.5,cellPadding:1.2}, columnStyles:{0:{textColor:MUT,cellWidth:38},2:{textColor:MUT,cellWidth:34}},
+    body:[['Codice edificio',a.cod||'','Lotto',a.lotto||''],['Denominazione',a.nome||'','Superficie coperta',a.sup?a.sup+' mq':''],['Indirizzo',(a.indirizzo||'')+(a.comune?', '+capF(a.comune):'')+(a.prov?' ('+a.prov+')':''),'Regione',capF(a.regione||'')],['Data sopralluogo',fmtD(a.data),'Team incaricato',a.tecnico||''],...(a.conduttore||a.anno?[['Conduttore',a.conduttore||'','Costruzione / ristrutturazione',(a.anno||'')+(a.rist?' / '+a.rist:'')]]:[])] });
+  // 2. giudizio
+  y = room(after()+7, 30); y = H2('2. Giudizio complessivo', y);
+  const ov = r.overall.sev, lines = doc.splitTextToSize(r.exec||'', CW-12);
+  const bh = 9 + lines.length*3.9;
+  doc.setFillColor(246,247,249); doc.rect(ML, y, CW, bh, 'F'); doc.setFillColor(...(RGB[ov]||RGB.NV)); doc.rect(ML, y, 2.5, bh, 'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...INK); doc.text(r.overall.label, ML+6, y+5.5);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8.6); doc.text(lines, ML+6, y+10.5);
+  // 3. ambiti
+  y = room(y+bh+8, 40); y = H2('3. Sintesi per ambito', y);
+  T({ startY:y, head:[['','Ambito','Semaforo','Sintesi']], body:r.amb.map(x => [x.n, x.name, sc(x.sev), x.text||'']), columnStyles:{0:{cellWidth:9,halign:'center'},1:{cellWidth:38,fontStyle:'bold'},2:{cellWidth:19}}, didParseCell: sem(2) });
+  // 4. criticità
+  if (r.crit.length) {
+    y = room(after()+8, 40); y = H2('4. Principali rischi e azioni raccomandate', y);
+    const withB = cl.costi !== false;
+    const hd = ['ID','Elemento','Cosa non va','Intervento raccomandato','Quando','Sem.','Chi'].concat(withB?['Budget € min–max']:[]);
+    T({ startY:y, head:[hd], styles:{fontSize:7.6,cellPadding:1.5}, body:r.crit.map(c => [c.id,c.el,c.d,c.i,c.w,sc(c.sev),c.p].concat(withB?[budTxt(c)]:[])), columnStyles: withB ? {0:{cellWidth:9},1:{cellWidth:24,fontStyle:'bold'},4:{cellWidth:16},5:{cellWidth:14},6:{cellWidth:9,halign:'center'},7:{cellWidth:22,halign:'right'}} : {0:{cellWidth:9},1:{cellWidth:26,fontStyle:'bold'},4:{cellWidth:17},5:{cellWidth:14},6:{cellWidth:10,halign:'center'}}, didParseCell: sem(5) });
+    if (withB) {
+      y = room(after()+8, 40); y = H2('5. Costi stimati per orizzonte temporale', y);
+      const rows = [['P','Proprietà'],['P/C','Da ripartire (P/C)']].concat(cl.cond===false?[]:[['C','Conduttore (informativo)']]);
+      const tot = {}; W.forEach(w => tot[w]=0);
+      const body = rows.map(([k,l]) => { let t=0; return [l, ...W.map(w => { const v=r.costs[k][w]; t+=v; tot[w]+=v; return v?rng(v):'–'; }), t?rng(t):'–']; });
+      body.push([{content:'Totale',styles:{fontStyle:'bold'}}, ...W.map(w => ({content:tot[w]?rng(tot[w]):'–',styles:{fontStyle:'bold'}})), {content:rng(W.reduce((s,w)=>s+tot[w],0))||'–',styles:{fontStyle:'bold'}}]);
+      T({ startY:y, head:[['Competenza (€)',...W.map(w=>({Breve:'Breve (entro 6 mesi)',Medio:'Medio (1 anno)',Lungo:'Lungo (2–5 anni)'}[w]||w)),'Totale']], body, columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'}} });
+      doc.setFont('helvetica','italic'); doc.setFontSize(7.5); doc.setTextColor(...MUT); doc.text('Stima min–max (±30%) su Prezzario DEI, IVA esclusa, spese professionali escluse. Voci "da quantificare" a valle delle indagini.', ML, after()+4);
+    }
+  }
+  // indagini
+  if (r.indagini.length) {
+    y = room(after()+10, 30); y = H2((r.crit.length ? (cl.costi!==false?'6':'5') : '4')+'. Indagini e richieste da completare', y);
+    T({ startY:y, theme:'plain', styles:{fontSize:8.5,cellPadding:1}, body:r.indagini.map((x,i) => [(i+1)+'.', x]), columnStyles:{0:{cellWidth:7}} });
+  }
+  // legenda e limitazioni
+  y = room(after()+9, 52);
+  doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...INK); doc.text('Legenda', ML, y);
+  [['R','ROSSO – documentazione assente o non conformità di sicurezza: intervento prioritario'],['G','GIALLO – documentazione carente o non congruente, percorso di regolarizzazione'],['V','VERDE – documentazione completa e congruente, nessuna criticità di compliance'],['NV','N.V. – ambito non ispezionato o non verificabile'],['B','BRT – competenza del conduttore, fuori semaforo']].forEach(([k,t],i) => { doc.setFillColor(...RGB[k]); doc.circle(ML+1.8, y+4.6+i*4.3, 1.4, 'F'); doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...INK); doc.text(t, ML+5, y+5.6+i*4.3); });
+  y += 28;
+  doc.setFont('helvetica','normal'); doc.setFontSize(7.6); doc.setTextColor(...MUT);
+  const lim = 'La presente sintesi è redatta a caldo sulla base del sopralluogo e della documentazione disponibile alla data indicata. Ha carattere preliminare: le valutazioni potranno essere aggiornate a seguito dell\'analisi documentale completa, delle indagini indicate e dei riscontri del conduttore. La colonna "Chi" (P Proprietà, C conduttore, P/C da ripartire) riflette il riparto tipico e va confermata sul contratto di locazione.';
+  doc.text(doc.splitTextToSize(lim, CW), ML, y);
+  y = room(y + 16, 24);
+  const cw = CW/3;
+  ['Rilievo in campo','Revisione interna','Approvato'].forEach((t,i) => { const x = ML + i*cw; doc.setDrawColor(200); doc.line(x+2, y+12, x+cw-4, y+12); doc.setFontSize(8); doc.setTextColor(...MUT); doc.text(t, x+2, y+3); doc.setTextColor(...INK); if (i===0 && a.tecnico) doc.text(a.tecnico, x+2, y+16); });
+  // footer
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(...MUT); doc.text('eFM S.p.A. – Sintesi a caldo – documento preliminare', ML, 290); doc.text('Pag. '+i+' di '+n, PW-ML, 290, {align:'right'}); }
+  await saveFile(fname('pdf'), doc.output('blob'));
+}
+
+function mailText() {
+  const r = ev(), a = S.ana, ST = {V:'OK',G:'CARENTE',R:'ASSENTE / CRITICO',NV:'NV – non ispezionato'};
+  const subj = 'Sintesi post-sopralluogo – Sito ' + (a.cod||'') + ' ' + (a.nome||'') + ' – ' + fmtD(a.data);
+  const imm = r.crit.filter(c => c.sev==='R' && c.w==='Immediato');
+  const brt = r.crit.filter(c => c.sev==='B');
+  const nonisp = [a.nonisp, ...r.amb.filter(x => x.sev==='NV').map(x => x.name)].filter(Boolean);
+  const body = ['Sito: ' + (a.nome||'') + ', codice EDB ' + (a.cod||''), 'Data sopralluogo: ' + fmtD(a.data), 'Team: ' + (a.tecnico||''), '',
+    ...r.amb.map(x => x.name + ' — ' + (ST[x.sev]||'da compilare') + (x.text ? ': ' + x.text : '')), '',
+    'Criticità immediate: ' + (imm.length ? imm.map(c => c.el + ' (' + c.d.replace(/\.$/,'') + ')' + (c.p==='C'?' – conduttore':'')).join('; ') : 'nessuna') + '.',
+    'Competenza conduttore (BRT): ' + (brt.length ? brt.map(c => c.el).filter((x,i,l)=>l.indexOf(x)===i).join('; ') : 'nessun elemento') + '.',
+    'Ambienti non ispezionati: ' + (nonisp.length ? nonisp.join('; ') : 'nessuno') + '.', '',
+    'Giudizio complessivo: ' + r.overall.label].join('\n');
+  return {subj, body};
+}
+// ---------- relazione CA5A in Word sul format eFM (template incorporato) ----------
+let zipLib;
+function loadZip() { return zipLib || (zipLib = loadJS('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js').then(() => window.JSZip)); }
+const XE = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
+const SEMX = { R:{t:'ROSSO',f:'FECBC6',c:'C00000'}, G:{t:'GIALLO',f:'FFFF85',c:'9C6500'}, V:{t:'VERDE',f:'C6EFCE',c:'006100'}, NV:{t:'N.V.',f:'',c:'3C3C3B'}, B:{t:'BRT',f:'DDEBF7',c:'1F4E79'}, '':{t:'INFO',f:'F2F2F2',c:'6B6B6B'} };
+// run, paragraph, table helpers (WordprocessingML)
+const RN = (t, o={}) => String(t ?? '').split('\n').map((x,i) => '<w:r><w:rPr>'+(o.b?'<w:b/><w:bCs/>':'')+(o.i?'<w:i/><w:iCs/>':'')+(o.caps?'<w:caps/>':'')+(o.sp?'<w:spacing w:val="'+o.sp+'"/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+(o.sz?'<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>':'')+(o.hl?'<w:highlight w:val="yellow"/>':'')+'</w:rPr>'+(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+XE(x)+'</w:t></w:r>').join('');
+const PP = (runs, o={}) => '<w:p><w:pPr>'+(o.st?'<w:pStyle w:val="'+o.st+'"/>':'')+(o.keep?'<w:keepNext/>':'')+(o.pb?'<w:pageBreakBefore/>':'')+(o.num?'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="'+o.num+'"/></w:numPr>':'')+'<w:spacing w:before="'+(o.bf??0)+'" w:after="'+(o.af??100)+'"'+(o.ln?' w:line="'+o.ln+'" w:lineRule="auto"':'')+'/>'+(o.ind?'<w:ind w:left="'+o.ind+'" w:hanging="'+(o.hang||0)+'"/>':'')+(o.al?'<w:jc w:val="'+o.al+'"/>':'')+'</w:pPr>'+runs+'</w:p>';
+const T = (t, o={}) => PP(RN(t, o), o);
+const H1 = (t, pb=true) => PP(RN(t), {st:'Titolo1', pb});
+const H2 = t => PP(RN(t), {st:'Titolo2', keep:true});
+const NOTE = t => T(t, {i:true, sz:16, c:'3C3C3B', af:40});
+const TODO = '[da completare]';
+const BRD = (c='BFBFBF', s=4, v='single') => '<w:tcBorders>'+['top','left','bottom','right'].map(x => '<w:'+x+' w:val="'+v+'" w:sz="'+s+'" w:space="0" w:color="'+c+'"/>').join('')+'</w:tcBorders>';
+const TC = (content, o={}) => '<w:tc><w:tcPr><w:tcW w:w="'+(o.w||2000)+'" w:type="dxa"/>'+(o.span?'<w:gridSpan w:val="'+o.span+'"/>':'')+(o.brd||BRD())+(o.fill?'<w:shd w:val="clear" w:color="auto" w:fill="'+o.fill+'"/>':'')+'<w:tcMar><w:top w:w="40" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tcMar><w:vAlign w:val="'+(o.va||'center')+'"/></w:tcPr>'+(content.startsWith('<w:p')||content.startsWith('<w:tbl')?content:PP(RN(content, {b:o.b, i:o.i, c:o.c, sz:o.sz||16}), {af:0, al:o.al}))+'</w:tc>';
+const TBL = (widths, rows, o={}) => '<w:tbl><w:tblPr><w:tblW w:w="'+widths.reduce((a,b)=>a+b,0)+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblLook w:val="04A0"/></w:tblPr><w:tblGrid>'+widths.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows.join('')+'</w:tbl>'+(o.noAfter?'':T('', {af:60}));
+const TR = (cells, o={}) => '<w:tr><w:trPr>'+(o.hdr?'<w:tblHeader/>':'')+'<w:cantSplit/>'+(o.h?'<w:trHeight w:val="'+o.h+'" w:hRule="exact"/>':'')+'</w:trPr>'+cells.join('')+'</w:tr>';
+const HROW = (widths, labels) => TR(labels.map((l,i) => TC(l, {w:widths[i], fill:'3C3C3B', c:'FFFFFF', b:true, sz:15})), {hdr:true});
+const DROWS = (widths, rows, semCols=[]) => rows.map(r => TR(r.map((v,i) => { if (semCols.includes(i)) { const s = SEMX[v] || SEMX['']; return TC(v===undefined?'—':(SEMX[v]?s.t:String(v||'—')), {w:widths[i], fill:SEMX[v]?s.f:'', c:s.c, b:true, al:'center', sz:15}); } return TC(String(v ?? ''), {w:widths[i], sz:15, va:'top'}); })));
+const W2 = [3000, 7200];
+const KV = rows => TBL(W2, rows.map(([k,v]) => TR([TC(k, {w:W2[0], b:true, sz:16, fill:'F9F9F9'}), TC(v||TODO, {w:W2[1], sz:16})])));
+const BOX = (inner, o={}) => TBL([o.w||10200], [TR([TC(inner, {w:o.w||10200, fill:o.fill||'', brd:o.brd||BRD('3C3C3B',6), va:'top'})])]);
+// riquadri foto: 3 per riga, spazio vuoto numerato
+let fotoN = 0;
+const FOTO = (n, labels=[]) => { const w = 3400, rows = []; for (let r = 0; r < n; r += 3) { const k = [0,1,2].map(j => r+j < n ? (++fotoN) : null); rows.push(TR(k.map(x => x ? TC(PP(RN('[Foto F-'+String(x).padStart(3,'0')+']', {c:'A6A6A6', sz:16}), {al:'center', af:0}), {w, brd:BRD('BFBFBF',6,'dashed'), al:'center'}) : TC('', {w, brd:BRD('FFFFFF',0,'nil')})), {h:2900})); rows.push(TR(k.map((x,j) => x ? TC(PP(RN('F-'+String(x).padStart(3,'0')+' – '+(labels[r+j]||'[didascalia]'), {i:true, c:'6B6B6B', sz:14}), {al:'center', af:0}), {w, brd:BRD('FFFFFF',0,'nil')}) : TC('', {w, brd:BRD('FFFFFF',0,'nil')})), {h:420})); } return TBL([3400,3400,3400], rows); };
+const COND = (sev, crit) => { const s = SEMX[sev] || SEMX.NV; return TBL([2200, 8000], [TR([TC(PP(RN('CONDIZIONE', {sz:12, c:'6B6B6B', caps:true}), {af:0})+PP(RN(s.t, {sz:18, c:s.c}), {af:0}), {w:2200, fill:s.f, brd:BRD('FFFFFF',0,'nil')}), TC(crit.length ? 'Criticità: '+crit.join('; ') : '', {w:8000, fill:'F9F9F9', c:'6B6B6B', sz:15, brd:BRD('FFFFFF',0,'nil')})])]); };
+async function exportDocx() {
+  const m = $('#repMsg'); m.textContent = 'Preparo la relazione CA5A sul format eFM…';
+  let Z; try { Z = await loadZip(); } catch(e) { m.textContent = 'Libreria Word non raggiungibile.'; return; }
+  const r = ev(), a = S.ana, cl = opts.cli || {}; fotoN = 0;
+  const cod = (a.cod||'') , com = capF(a.comune||''), rev = '00';
+  const dt = new Date().toLocaleDateString('it-IT');
+  const amb = id => r.amb.find(x => x.id===id) || {};
+  const critOf = ids => r.crit.filter(c => ids.some(q => c.key.startsWith(q))).map(c => c.id);
+  const sevOf = ids => { const L = ids.map(q => RULES.ambiti.flatMap(x=>x.qs).find(x=>x.id===q)).filter(Boolean).map(q => q.opts.find(o => o.k===S.ans[q.id])).filter(Boolean).map(o => o.s); return L.includes('R')?'R':L.includes('G')?'G':L.includes('V')?'V':L.includes('B')?'B':'NV'; };
+  const textOf = ids => ids.map(q => RULES.ambiti.flatMap(x=>x.qs).find(x=>x.id===q)).filter(Boolean).map(q => (q.opts.find(o => o.k===S.ans[q.id])||{}).t).filter(Boolean).join(' ');
+  const qids = id => (RULES.ambiti.find(x=>x.id===id)||{qs:[]}).qs.map(q=>q.id);
+  const nonisp = [a.nonisp, ...r.amb.filter(x=>x.sev==='NV').map(x=>x.name)].filter(Boolean);
+  const B = [];
+  // copertina
+  B.push(PP('<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="1150000" cy="1005000"/><wp:docPr id="1" name="Logo"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1150000" cy="1005000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>', {af:900}));
+  B.push(T('TECHNICAL DUE DILIGENCE REPORT', {b:true, c:'E07B00', sz:18, sp:60, af:120}));
+  B.push(T('Relazione di Compliance Assessment', {b:true, c:'3C3C3B', sz:48, af:60}));
+  B.push(T('Immobile '+cod+' – '+com+(a.indirizzo?', '+capF(a.indirizzo):''), {b:true, c:'3C3C3B', sz:28, af:40}));
+  B.push(T('Redatta secondo la metodologia eFM di Technical Due Diligence, in linea con la prassi internazionale di settore · Fase 5A', {sz:16, af:120}));
+  B.push(TBL(Array(6).fill(1700), [TR(['8DC63F','F7941D','D6246E','6A3D9A','2BB5AA','E07B00'].map(c => TC('', {w:1700, fill:c, brd:BRD('FFFFFF',0,'nil')})), {h:60})]));
+  fotoN = 0; B.push(TBL([10200], [TR([TC(PP(RN('[Foto di copertina – facciata principale]', {c:'A6A6A6', sz:18}), {al:'center', af:0}), {w:10200, brd:BRD('3C3C3B',8), al:'center'})], {h:6200})]));
+  B.push(T('', {af:400}));
+  B.push(KV([['Committente', (cl.nome||'T.O. S.r.l.')+' – Programma Asset Risk & Compliance Management'],['Conduttore', a.conduttore||'BRT'],['Data sopralluogo · Data relazione', fmtD(a.data)+' – '+dt],['Riferimento', (cl.rif||'Offerta eFM 20102.19 – Fase 5A')+' · Doc. 20102.19-CA5A-'+cod+'-R'+rev],['Stato', 'BOZZA – da completare, rivedere e firmare']]));
+  // controllo del documento
+  B.push(H1('Controllo del documento'));
+  B.push(TBL([700,1200,4400,1300,1300,1300], [HROW([700,1200,4400,1300,1300,1300], ['Rev.','Data','Descrizione','Redatto','Peer review','Approvato']), ...DROWS([700,1200,4400,1300,1300,1300], [[rev, dt, 'Bozza generata dalla checklist di sopralluogo · Fase 5A', a.tecnico||'[  ]', '[  ]', '[  ]']])]));
+  B.push(BOX(PP(RN('Affidamento e validità', {b:true, sz:17}), {af:60})+PP(RN('Relazione redatta ad uso esclusivo di '+(cl.nome||'T.O. S.r.l.')+'. Nessun terzo può farvi affidamento senza autorizzazione scritta di eFM S.p.A.', {sz:16}), {af:40})+PP(RN('Il parere è riferito alla data del sopralluogo ('+fmtD(a.data)+') e alla documentazione disponibile alla data di emissione; per decisioni di investimento se ne raccomanda l\'aggiornamento oltre 12 mesi.', {sz:16}), {af:40})+PP(RN('Rilievo a vista: la relazione non costituisce Dichiarazione di Rispondenza, collaudo, verifica periodica né certificazione di conformità.', {sz:16}), {af:0}), {fill:'F2F2F2', brd:BRD('F2F2F2')}));
+  B.push(TBL([3400,3400,3400], [HROW([3400,3400,3400], ['Destinatario','Ruolo','Formato']), ...DROWS([3400,3400,3400], [[cl.nome||'T.O. S.r.l.','Proprietà','PDF firmato + XLSX + DWG'],['eFM S.p.A.','Archivio di commessa','File nativi']])]));
+  // indice
+  B.push(H1('Indice'));
+  B.push('<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Aggiorna l\'indice: tasto destro → Aggiorna campo.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>');
+  // 1 executive summary
+  B.push(H1('1 Executive summary'));
+  const ov = SEMX[r.overall.sev] || SEMX.NV, ovFill = {R:'C00000',G:'FFC000',V:'2E7D32'}[r.overall.sev] || '6B6B6B', ovTxt = r.overall.sev==='G'?'3C3C3B':'FFFFFF';
+  B.push(TBL([3000,7200], [TR([TC(PP(RN('GIUDIZIO COMPLESSIVO', {sz:12, c:ovTxt, b:true}), {af:40})+PP(RN(ov.t, {sz:30, b:true, c:ovTxt}), {af:40})+PP(RN((r.overall.label.split('–')[1]||'').trim(), {sz:15, c:ovTxt}), {af:0}), {w:3000, fill:ovFill, brd:BRD('FFFFFF',0,'nil')}), TC(PP(RN(r.exec||TODO, {i:true, sz:16}), {af:0}), {w:7200, fill:'F9F9F9', brd:BRD('FFFFFF',0,'nil'), va:'top'})])]));
+  B.push(BOX(PP(RN('Limite principale della presente emissione', {b:true, c:'C00000', sz:17}), {af:40})+PP(RN('L\'indagine copre: impianti meccanici, elettrici, speciali; prevenzione incendi; idrico sanitario; ascensore; sbarre, pedane, portoni motorizzati e rulliere. Strutture e involucri richiedono prove strumentali.'+(nonisp.length?' Non ispezionati: '+nonisp.join('; ')+'.':''), {sz:16}), {af:0}), {fill:'FECBC6', brd:'<w:tcBorders><w:left w:val="single" w:sz="24" w:space="0" w:color="C00000"/><w:top w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tcBorders>'}));
+  B.push(H2('1.1 L\'immobile'));
+  B.push(T('L\'edificio '+(a.nome?'('+a.nome+') ':'')+'è costituito da '+TODO+'; anno di costruzione '+(a.anno||TODO)+(a.rist?'; ultima ristrutturazione '+a.rist:'')+'; superficie coperta '+(a.sup?a.sup+' mq':TODO)+'; in uso a '+(a.conduttore||'BRT')+'. Interventi impiantistici successivi: '+((S.dm||[]).length ? S.dm.filter(d=>d.anno).map(d => d.tipo.toLowerCase()+' '+d.anno).join('; ') : TODO)+'.', {sz:20, al:'both'}));
+  B.push(H2('1.2 Sintesi per ambito'));
+  B.push(NOTE('Sintesi dei risultati dell\'indagine per tipologia di impianto o di ambito.\nSemaforo: vedi Allegato D.\nAzione: macroattività suggerita\nPer l\'elenco degli impianti fare riferimento al § 3.1.'));
+  const w12 = [1500,1000,4200,3500];
+  B.push(TBL(w12, [HROW(w12, ['Ambito','Semaforo','Sintesi','Azione']), ...r.amb.map(x => TR([TC(x.name, {w:w12[0], b:true, sz:15, va:'top'}), (s => TC(s.t, {w:w12[1], fill:s.f, c:s.c, b:true, al:'center', sz:15}))(SEMX[x.sev]||SEMX.NV), TC(x.text||TODO, {w:w12[2], sz:15, va:'top'}), TC(x.az||'Nessuna azione', {w:w12[3], sz:15, va:'top'})]))]));
+  B.push(H2('1.3 Principali rischi e azioni raccomandate'));
+  B.push(T('Per ogni impianto di cui al § 3.1 presente nell\'immobile indicare: cosa non va, conseguenza, intervento raccomandato, quando (Immediato, breve, medio termine enquiry (indagine ulteriore), semaforo, chi ne sostiene il costo (all. D), costo di massima e/o tipo di indagine suggerita.', {sz:18, al:'both'}));
+  const w13 = [500,1000,1500,1300,1700,850,800,450,1000,1100];
+  B.push(r.crit.length ? TBL(w13, [HROW(w13, ['ID','Impianto/ elemento','Cosa non va','Conseguenza','Intervento raccomandato','Quando','Semaforo','Chi','Budget','Indagine']), ...DROWS(w13, r.crit.map(c => [c.id, c.el, c.d, c.q, c.i, c.w.toUpperCase(), c.sev, c.p, budTxt(c), c.n]), [6])]) : T('Nessuna criticità rilevata.'));
+  B.push(H2('1.4 Costi stimati per orizzonte temporale'));
+  B.push(T('Budget di prima approssimazione (± 30%), formulato con Prezziario DEI, comprensivo delle prestazioni tecniche per DIRI e certificazioni; IVA esclusa. Esclusioni: adeguamenti antincendio eventualmente richiesti dal confronto con il progetto VVF (Fase 5B).', {sz:18, al:'both'}));
+  const WL = {Breve:'Breve (entro 6 mesi)', Medio:'Medio (1–2 anni)', Lungo:'Lungo (2–5 anni)'};
+  const w14 = [2200, ...W.map(() => Math.floor(6600/W.length)), 1400];
+  const tot = {}; W.forEach(w => tot[w]=0);
+  const crow = [['P','Proprietà'],['P/C','Da ripartire (P/C)'],['C','Conduttore (informativo)']].map(([k,l]) => { let t=0; const cells = W.map(w => { const v=r.costs[k][w]; t+=v; tot[w]+=v; return v?rng(v):''; }); return [l, ...cells, t?rng(t):'']; });
+  crow.push(['Totale', ...W.map(w => tot[w]?rng(tot[w]):''), rng(W.reduce((s,w)=>s+tot[w],0))]);
+  B.push(TBL(w14, [HROW(w14, ['Competenza', ...W.map(w => WL[w]||w), 'Totale']), ...crow.map((rw,i) => TR(rw.map((v,j) => TC(v, {w:w14[j], fill:'FFC000', b:j===0||i===crow.length-1, sz:15, al:j?'right':'left'}))))]));
+  B.push(T('Di cui a carico Proprietà: lavori da Listino DEI € '+(rng(r.cat.L)||'–')+'; prestazioni tecniche € '+(rng(r.cat.P)||'–')+(r.cat.corpo?'; importi a corpo € '+rng(r.cat.corpo):'')+'. Voci senza prezzo: da quotare.', {sz:16}));
+  B.push(NOTE('I costi stimati non comprendono le attività di PMO ed i corrispettivi delle prestazioni professionali che saranno quantificati con l\'avvio della Fase 6. Le prestazioni professionali saranno determinate secondo i parametri applicabili ai sensi del D.Lgs. 36/2023 e relativo Allegato I.13 in funzione della natura e dell\'importo delle opere.\nLe attività di Fase 6 andranno spezzate in Fase 6A e 6B se si volessero già sanare delle non conformità prima dell\'arrivo del materiale dei VVF.'));
+  B.push(H2('1.5 Indagini e richieste da completare'));
+  (r.indagini.length ? r.indagini : ['Nessuna']).forEach((x,i) => B.push(T((i+1)+'   '+x, {sz:18, ind:400, hang:400, af:40})));
+  // 2 introduzione
+  B.push(H1('2 Introduzione'));
+  B.push(H2('2.1 Istruzioni'));
+  B.push(T((cl.nome||'T.O. S.r.l.')+' ha incaricato eFM S.p.A. ('+(cl.rif||'Offerta 20102.19 – Fase 5A')+', programma Asset Risk & Compliance Management) di eseguire il Compliance Assessment dell\'immobile in oggetto: verifica della documentazione tecnica e dello stato degli impianti, classificazione ai sensi del DM 37/2008, rilievo dell\'anagrafica tecnica, individuazione delle non conformità con percorso di regolarizzazione e stima dei costi. La conformità al progetto depositato presso il Comando VV.F. è rinviata alla Fase 5B.', {sz:18, al:'both'}));
+  B.push(T('Il rilievo è stato eseguito in campo da un fornitore incaricato da eFM; le risultanze sono state riviste e validate da eFM.', {sz:18}));
+  B.push(H2('2.2 Il sopralluogo'));
+  B.push(KV([['Data', fmtD(a.data)],['Tecnici', a.tecnico],['Accompagnatori e informazioni', TODO],['Occupazione', 'Immobile in esercizio, occupato da '+(a.conduttore||'BRT')],['Condizioni meteo', TODO],['Modalità', 'Rilievo a vista, accompagnato, in sicurezza (D.Lgs. 81/08), senza manovre su parti in tensione e senza prove strumentali']]));
+  B.push(H2('2.3 Aree ed elementi non ispezionati'));
+  B.push(NOTE('Indicare porzioni di immobile, impianti o posizione di impianti non ispezionate'));
+  const w23 = [3000,3200,4000];
+  B.push(TBL(w23, [HROW(w23, ['Elemento','Motivo','Rischio e raccomandazione']), ...DROWS(w23, nonisp.length ? nonisp.map(x => [x, TODO, 'Completare la verifica (escalation a eFM)']) : [['Nessuno','','']])]));
+  B.push(H2('2.4 Documenti esaminati'));
+  B.push(NOTE('I verbali di manutenzione così come i registri non sono da richiedere. I documenti non consegnati devono essere richiesti dal fornitore all\'interno del fascicolo DCM dell\'immobile.\nEsito: es. completo, incompleto, da verificare, da rinnovare, ecc.'));
+  const w24 = [500,1000,5300,1400,2000];
+  B.push(TBL(w24, [HROW(w24, ['#','Cod. DCM','Documento','Data','Esito']), ...DROWS(w24, [1,2,3,4,5].map(i => [String(i),'','','','']))]));
+  // 3 descrizione
+  B.push(H1('3 Descrizione dell\'immobile'));
+  B.push(KV([['Indirizzo', (a.indirizzo?capF(a.indirizzo)+', ':'')+com+(a.prov?' ('+a.prov+')':'')],['Dati catastali', TODO],['Tipologia d\'uso', a.nome||TODO],['Consistenza', a.sup?a.sup+' mq di superficie coperta':TODO],['Epoca realizzazione/ristrutturazione', a.anno ? a.anno+(a.rist?' / ultima ristrutturazione '+a.rist:'') : TODO],['Struttura e involucro', TODO],['Fornitura energia elettrica', TODO],['Fornitura gas', TODO],['Fornitura idrica', TODO],['Pozzi', TODO],['Attività soggette dichiarate', TODO],['Titolo d\'uso', 'Locazione al conduttore '+(a.conduttore||'BRT')]]));
+  B.push(H2('3.1 Impianti presenti'));
+  B.push(NOTE('Sono esclusi dalla rilevazione gli impianti di stretta pertinenza del Conduttore (tornelli, impianti TV CC, impianti di controllo accessi, ecc.)'));
+  const w31 = [2600,5300,1300,1000];
+  B.push(TBL(w31, [HROW(w31, ['Impianto','Consistenza rilevata','Livello','Competenza']), ...DROWS(w31, (S.dm||[]).length ? S.dm.map(d => [d.tipo, (d.desc||'')+(d.anno?' – anno '+d.anno:''), 'A corpo', d.brt?'C':'P']) : [['', '', '', '']])]));
+  // 4 condizione per elementi
+  B.push(H1('4 Condizione per elementi'));
+  B.push(T('Gli elementi sono trattati nella sequenza. Per ciascuno: descrizione, condizione, idoneità all\'uso e criticità, con rimando alle Appendici.', {sz:18}));
+  const ELS = [['4.1 Coperture, facciate, serramenti e struttura', qids('ST')], ['4.2 Impianti elettrici ed affini', qids('EL')], ['4.3 Illuminazione di sicurezza', qids('IS')], ['4.4 Impianti e dispositivi antincendio', qids('PI')], ['4.5 Impianti meccanici, gas e idrico-sanitari', qids('ME')], ['4.6 Impianti speciali', ['SP1','SP2','SP3']], ['4.7 Altro: pedane idrauliche, portoni motorizzati, rulliere, montacarichi, ascensori', ['SP4','SP5','SP7','SP8','SP6']], ['4.8 Aree esterne', []]];
+  ELS.forEach(([t, ids]) => { B.push(H2(t)); const sv = ids.length ? sevOf(ids) : 'NV'; B.push(COND(sv, critOf(ids))); B.push(BOX(PP(RN('Dal rilievo visivo ', {i:true, sz:16})+RN(textOf(ids)||TODO, {sz:16}), {af:0}), {brd:BRD('000000',6)})); B.push(T('Documentazione fotografica', {b:true, sz:17, af:80, bf:120})); B.push(FOTO(3)); });
+  // 5 prevenzione incendi
+  B.push(H1('5 Prevenzione incendi'));
+  B.push(T('In Fase 5A sono eseguiti censimento, verifica a vista e classificazione DM 37/08 dei presidi; la conformità al progetto depositato presso il Comando VV.F. è rinviata alla Fase 5B, in attesa degli atti.', {sz:18}));
+  B.push(T('Le anomalie evidenti vanno comunque segnalate.', {b:true, sz:18}));
+  const PRES = [['Rete idranti e attacco VV.F.',['PI3','PI4','PI15']],['Porte EI e compartimentazione',['PI6']],['Porte EI – chiusura',['PI7']],['Uscite di sicurezza',['PI8']],['Illuminazione di sicurezza e di emergenza',qids('IS')],['Rivelazione, sprinkler, EFC, spegnimento a bombole',['PI5','PI9','PI13']],['Gruppi elettrogeni',['PI14']],['Pulsante di sgancio',['PI16']],['Impianti di segnalazione',['PI5']],['Altro',['PI1','PI2','PI10','PI11','PI12']]];
+  const w5 = [2800,1200,6200];
+  B.push(TBL(w5, [HROW(w5, ['Presidio','Semaforo','Osservazioni']), ...PRES.map(([n,ids]) => { const sv = sevOf(ids), s = SEMX[sv]||SEMX.NV; return TR([TC(n, {w:w5[0], sz:15, b:true}), TC(s.t, {w:w5[1], fill:s.f, c:s.c, b:true, al:'center', sz:15}), TC(textOf(ids)||'Non si evidenziano criticità documentali.', {w:w5[2], sz:15, va:'top'})]); })]));
+  B.push(BOX(PP(RN('DA APPROFONDIRE IN FASE 5B', {b:true, sz:16}), {af:40})+PP(RN('- Verifica conformità dello stato di fatto con il progetto depositato presso i VVF', {sz:16}), {af:0}), {brd:BRD('000000',6)}));
+  // 6 ambiente
+  B.push(H1('6 Ambiente e materiali pericolosi'));
+  B.push(T('Il rilievo di Fase 5A non comprende indagini ambientali. Sulla base delle informazioni disponibili si segnalano:', {sz:18}));
+  B.push(BOX(PP(RN(amb('AM').text || TODO, {i:true, sz:16}), {af:0}), {brd:BRD('000000',6)}));
+  // 7 conformità
+  B.push(H1('7 Conformità normativa e aspetti legali'));
+  B.push(H2('7.1 Classificazione DM 37/2008'));
+  B.push(NOTE('Elencare gli impianti esistenti utilizzando le voci e l\'ordinamento cui al § 3.1.\nNel caso di più fasi (es. realizzazione, ristrutturazione, ecc.) utilizzare righe diverse.\nAllegati: completi, incompleti, assenti, da verificare, ecc.\nCaso>azione: indicazione adempimento da eseguire.'));
+  const w71 = [3200,800,800,800,1000,3600];
+  B.push(TBL(w71, [HROW(w71, ['Impianto / porzione','Anno realizz.','Ante/ Post','DICO Si/No','Allegati','Caso → azione']), ...DROWS(w71, (S.dm||[]).length ? S.dm.map(d => [d.tipo+(d.desc?' – '+d.desc:''), d.anno||'–', dmEra(d), d.dico||'', d.all||'', dmAct(d)]) : [['','','','','','']])]));
+  B.push(H2('7.2 Verifiche periodiche'));
+  B.push(BOX(PP(RN('L\'impianto di terra risulta denunciato e sottoposto a verifiche periodiche ai sensi del DPR 462/2001, obbligo del datore di lavoro (conduttore). '+((ansText => ansText)(textOf(['EL3']))||TODO), {sz:16}), {af:0}), {brd:BRD('000000',6)}));
+  B.push(H2('7.3 Obblighi locativi e questioni per i legali'));
+  B.push(BOX(PP(RN('Confermare sul contratto di locazione il riparto tra Proprietà e conduttore per adeguamenti normativi, manutenzione straordinaria e sostituzioni a fine vita: la colonna «Chi» del § 1.3 si basa sul riparto tipico. Interventi del conduttore successivi al 01/01/2020: verificare l\'autorizzazione della Proprietà e acquisirne la documentazione. '+(amb('CL').text||''), {sz:16}), {af:0}), {brd:BRD('000000',6)}));
+  // 8 certificazione
+  B.push(H1('8 Certificazione'));
+  B.push(T('La presente relazione è stata redatta sulla base del rilievo eseguito il '+(fmtD(a.data)||TODO)+' e della documentazione indicata al § 2.4, ed è stata sottoposta a revisione interna da un tecnico non coinvolto nel sopralluogo.', {sz:18}));
+  B.push(TBL([3400,3400,3400], [TR(['Rilievo in campo','Revisione interna (peer review)','Approvato (Resp. Studio)'].map(t => TC(t, {w:3400, sz:15, c:'6B6B6B', brd:BRD('FFFFFF',0,'nil')}))), TR([a.tecnico||'[Nome Cognome]','[Nome Cognome]','[Nome Cognome]'].map(t => TC(PP(RN(t, {b:true, sz:16}), {af:0})+PP(RN('[Qualifica – data]', {sz:15, c:'6B6B6B'}), {af:0}), {w:3400, brd:BRD('FFFFFF',0,'nil')})), {h:900})]));
+  // appendici
+  B.push(H1('Appendice A – Documentazione fotografica'));
+  B.push(FOTO(18));
+  B.push(H1('Appendice B – Piano delle prove raccomandate'));
+  const wB = [800,2300,1800,2600,1500,1200];
+  const prove = r.crit.filter(c => c.w==='Enquiry' || /Prova|campion|Verifica strumentale|linee vita/i.test(c.i));
+  B.push(TBL(wB, [HROW(wB, ['Cod.','Prova','Norma','Finalità','Disalimentazione','Rif.']), ...DROWS(wB, prove.length ? prove.map((c,i) => ['EU-'+String(i+1).padStart(2,'0'), c.i, TODO, c.el, 'No', c.id]) : [['','','','','','']])]));
+  B.push(H2('Appendice C – Perimetro del servizio e limitazioni'));
+  ['Modalità di esecuzione: rilievo a vista dei componenti visibili e accessibili in sicurezza, accompagnato dal manutentore; nessuna prova strumentale, smontaggio o manovra su parti in tensione.','Le valutazioni sono qualitative e tengono conto della norma vigente all\'epoca di installazione (criterio della DIRI), segnalando gli scostamenti rilevanti per la sicurezza rispetto alla norma attuale.','La documentazione è quella resa disponibile dalla Committenza: se ne valuta la coerenza, non se ne può garantire la completezza rispetto agli atti depositati presso gli Enti.','Manutenzione ordinaria, registri e controlli periodici sono a carico del conduttore e non sono classificati come non conformità della Proprietà.','La conformità al progetto di prevenzione incendi depositato presso il Comando VV.F. è valutata in Fase 5B.','I costi sono budget parametrici (± 30%) e non costituiscono offerta né computo metrico. Prezziario di riferimento: DEI.','Non sono oggetto dell\'incarico: indagini strutturali, geotecniche e ambientali, verifiche urbanistico-edilizie e catastali, salvo diversa istruzione.','La relazione è riferita alla data del sopralluogo: modifiche successive non comunicate alla Proprietà restano nella responsabilità di chi le esegue.'].forEach(t => B.push(T('▪   '+t, {sz:18, ind:400, hang:400, af:60})));
+  B.push(H2('Appendice D – Glossario'));
+  const wD = [2200,8000];
+  B.push(TBL(wD, [HROW(wD, ['Termine','Significato']), ...DROWS(wD, [['DICO','Dichiarazione di conformità dell\'impianto alla regola dell\'arte (DM 37/08, art. 7)'],['DIRI','Dichiarazione di rispondenza per impianti realizzati prima del 27/03/2008 privi di DICO o allegati (art. 7 c. 6)'],['DCM','Catalogo documentale del programma T.O.'],['Semaforo (colori)','Classificazione del rischio: rosso / ambra / verde; BRT = competenza del conduttore, fuori semaforo'],['N.V.','Non valutato: elemento non ispezionato o non rilevato'],['P / C / P/C','Costo a carico di Proprietà / conduttore / da ripartire sul contratto'],['MCA','Materiali contenenti amianto'],['DEI','Prezziario di riferimento per la stima costi']])]));
+  // assemblaggio sul template
+  const zip = await Z.loadAsync(Uint8Array.from(atob(CA5A_TPL), c => c.charCodeAt(0)));
+  const docXml = (await zip.file('word/document.xml').async('string')).replace('{{BODY}}', B.join(''));
+  zip.file('word/document.xml', docXml);
+  for (const f of Object.keys(zip.files).filter(n => /^word\/header\d*\.xml$/.test(n))) { let h = await zip.file(f).async('string'); h = h.replace('>04301<', '>'+XE(cod)+'<').replace('>Bussolengo<', '>'+XE(com)+'<').replace('>  Rev. 01<', '>  Rev. '+rev+' BOZZA<'); zip.file(f, h); }
+  const blob = await zip.generateAsync({ type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  await saveFile(('20102.19-CA5A-'+cod+'-R'+rev+' Relazione '+(a.comune||'')+' BOZZA').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.docx', blob);
+}
+
+// ---------- Fase 6A: UI ----------
+const F6 = () => (S.f6 = S.f6 || { dec:{}, rie:{}, par:{}, lines:{} });
+const RIE = ['Confermata','Modificata','Chiusa documentalmente','Rinviata a 5B'];
+const DEC = [['att','Da attuare'],['rinv','Da rinviare'],['escl','Esclusa']];
+const ePar = () => parcella(ev(), S);
+function renderF6() {
+  const r = ev(), p = parcella(r, S), f = F6(), P = p.f;
+  const step = (n, t, on) => '<div class="stp'+(on?' on':'')+'"><b>'+n+'</b><span>'+t+'</span></div>';
+  let h = '<div class="card"><h2 style="font-size:20px">Fase 6A – dalla CA5A alla parcella</h2><div class="steps">'+step('01','Relazione CA5A',true)+step('✓','Approvazione 1 – attivazione Strategia',true)+step('02','Strategia preliminare 6A',true)+step('✓','Approvazione 2 – selezione interventi',true)+step('03','Parcella preliminare',true)+'</div><p class="hint">Contratto Quadro 20102.22 e Allegato 1 – Listino Prestazioni rev.2. Strategia a forfait per immobile; parcella solo sulle misure "Da attuare".</p></div>';
+  // selezione
+  h += '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Riesame e selezione delle misure (Approvazione 2)</h3>';
+  h += !p.eligible.length ? '<p class="hint">Nessuna criticità a carico della Proprietà: compila la checklist.</p>' : '<table class="stack"><thead><tr><th>ID</th><th>Elemento</th><th>Sem.</th><th>Misura</th><th>Esito riesame</th><th>Chi</th><th>Decisione T.O.</th><th class="num">Stima</th></tr></thead><tbody>'+p.eligible.map(c => '<tr><td>'+c.id+'</td><td><b>'+esc(c.el)+'</b></td><td><span class="pill" data-s="'+c.sev+'">'+SLc(c.sev)+'</span></td><td>'+esc(c.i)+'</td><td><select data-rie="'+c.key+'" aria-label="Esito riesame">'+RIE.map(x => '<option'+((f.rie[c.key]||(c.ok==='f5b'?'Rinviata a 5B':'Confermata'))===x?' selected':'')+'>'+x+'</option>').join('')+'</select></td><td><select data-ov="'+c.key+'" data-f="p" aria-label="Chi">'+['P','P/C','C'].map(x => '<option'+(x===c.p?' selected':'')+'>'+x+'</option>').join('')+'</select></td><td><select data-dec="'+c.key+'" aria-label="Decisione">'+DEC.map(([k,l]) => '<option value="'+k+'"'+(p.D(c)===k?' selected':'')+'>'+l+'</option>').join('')+'</select></td><td class="num">'+esc(budTxt(c))+'</td></tr>').join('')+'</tbody></table>';
+  h += '</div>';
+  // parametri
+  const num = (k, l, v, st) => '<label class="f">'+l+'<input type="number" min="0" step="'+(st||1)+'" data-par="'+k+'" value="'+esc(v)+'"></label>';
+  h += '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Parametri parcella</h3><div class="grid">'+
+    '<label class="f">Superficie (m²) – fasce Allegato 1<input type="number" min="0" data-sup value="'+p.sup+'"></label>'+
+    num('quadri','Quadri elettrici (DIRI)',P.quadri)+num('chius','Chiusure motorizzate',P.chius)+num('mac','Pedane / macchine',P.mac)+num('camp','Campioni MCA',P.camp)+
+    '<label class="f">Potenza impianto di terra<select data-par="kw">'+[['b1','≤ 20 kW'],['b2','20–100 kW'],['b3','100–500 kW'],['b4','> 500 kW']].map(([k,l]) => '<option value="'+k+'"'+(P.kw===k?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
+    num('strat','Strategia preliminare 6A – attivazione €',P.strat,100)+num('scomp','Scomputo su prima progettazione %',P.scomp)+
+    num('pmo0','PMO 6A fino a € 10.000',P.pmo[0],100)+num('pmo1','PMO 6A € 10.000–30.000',P.pmo[1],100)+num('pmo2','PMO 6A oltre € 30.000',P.pmo[2],100)+
+    '<label class="f" style="flex-direction:row;align-items:center;gap:8px;min-height:44px"><input type="checkbox" data-par="cse" style="width:20px;height:20px"'+(P.cse?' checked':'')+'> PSC e CSE (più imprese)</label></div>'+
+    '<p class="hint">Contratto Quadro Rev04: forfait Strategia € 3.000 e scomputo € 1.500; parcella di Vicenza: PMO € 4.500 oltre € 30.000. Qui i valori indicati per questo incarico, modificabili.</p></div>';
+  // anteprima
+  h += '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Parcella preliminare – anteprima</h3>';
+  h += '<div class="qe"><div><small>Valore opere di riferimento (CME DEI)</small><b>'+eu2(p.V)+'</b></div><div><small>Corrispettivi professionali eFM</small><b>'+eu2(p.profTot)+'</b></div><div><small>Strategia preliminare (attivazione)</small><b>'+eu2(p.f.strat)+'</b></div><div><small>Totale quadro</small><b>'+eu2(p.totConStrat)+'</b></div></div>';
+  h += '<table class="stack"><thead><tr><th>Rif.</th><th>Prestazione</th><th>Criterio di valorizzazione</th><th class="num">Importo €</th><th>Incl.</th></tr></thead><tbody>'+
+    p.lines.map(l => '<tr'+(l.off?' style="opacity:.45"':'')+'><td>'+l.rif+'</td><td>'+esc(l.desc)+'</td><td>'+esc(l.crit)+'</td><td class="num"><input type="number" step="0.01" data-li="'+l.k+'" value="'+l.imp+'" style="width:8em;text-align:right"></td><td><input type="checkbox" data-lo="'+l.k+'"'+(l.off?'':' checked')+' style="width:20px;height:20px" aria-label="Includi"></td></tr>').join('')+
+    (p.scomp ? '<tr><td></td><td>Scomputo '+p.f.scomp+'% forfait Strategia sulla prima prestazione di progettazione (art. 4.1)</td><td>Contratto Quadro</td><td class="num">− '+eu2(p.scomp)+'</td><td></td></tr>' : '')+
+    '<tr'+(p.pmo.off?' style="opacity:.45"':'')+'><td>'+p.pmo.rif+'</td><td>'+esc(p.pmo.desc)+'</td><td>'+esc(p.pmo.crit)+'</td><td class="num"><input type="number" step="0.01" data-li="PMO" value="'+p.pmo.imp+'" style="width:8em;text-align:right"></td><td><input type="checkbox" data-lo="PMO"'+(p.pmo.off?'':' checked')+' style="width:20px;height:20px" aria-label="Includi"></td></tr>'+
+    '<tr><td></td><td><b>Totale corrispettivi professionali</b></td><td></td><td class="num"><b>'+eu2(p.profTot)+'</b></td><td></td></tr>'+
+    '<tr><td>S</td><td>'+esc(p.strat.desc)+'</td><td>'+esc(p.strat.crit)+'</td><td class="num">'+eu2(p.f.strat)+'</td><td></td></tr>'+
+    '<tr><td></td><td><b>Totale parcella (incl. attivazione Strategia)</b></td><td></td><td class="num"><b>'+eu2(p.profTot + p.f.strat)+'</b></td><td></td></tr></tbody></table>';
+  if (p.nv.length) h += '<h3>Attività non valorizzate</h3><table class="stack"><thead><tr><th>Rif. TDD</th><th>Attività</th><th>Motivazione / trattamento</th></tr></thead><tbody>'+p.nv.map(x => '<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td></tr>').join('')+'</tbody></table>';
+  h += '<div class="acts" style="margin-top:14px"><button class="btn pri" data-act="strat">Strategia preliminare 6A (Word)</button><button class="btn pri" data-act="parc">Parcella preliminare 6A (Word)</button><span class="msg" id="f6Msg"></span></div></div>';
+  $('#f6').innerHTML = h;
+}
+const eu2 = n => '€ ' + Number(n||0).toLocaleString('it-IT', {minimumFractionDigits:2, maximumFractionDigits:2, useGrouping:'always'});
+$('#f6').addEventListener('change', e => {
+  const t = e.target, f = F6();
+  if (t.dataset.dec) f.dec[t.dataset.dec] = t.value;
+  else if (t.dataset.rie) f.rie[t.dataset.rie] = t.value;
+  else if (t.dataset.ov) { S.ovr[t.dataset.ov] = Object.assign({}, S.ovr[t.dataset.ov], {p:t.value}); }
+  else if (t.dataset.sup !== undefined) { S.ana.sup = t.value; const i = $('#a-sup'); if (i) i.value = t.value; }
+  else if (t.dataset.par) { const k = t.dataset.par; f.par = Object.assign({}, f.par); if (k==='cse') f.par.cse = t.checked; else if (k==='kw') f.par.kw = t.value; else if (/^pmo\d$/.test(k)) { const a = (f.par.pmo || F6DEF.pmo).slice(); a[+k[3]] = Number(t.value)||0; f.par.pmo = a; } else f.par[k] = Number(t.value)||0; }
+  else if (t.dataset.li) { f.lines[t.dataset.li] = Object.assign({}, f.lines[t.dataset.li], {imp: t.value}); }
+  else if (t.dataset.lo) { f.lines[t.dataset.lo] = Object.assign({}, f.lines[t.dataset.lo], {off: !t.checked}); }
+  else return;
+  touch(); renderF6();
+});
+// ---------- documenti Word Fase 6 (stesso template eFM, intestazione Fase 6) ----------
+async function packDocx(B, hdr, name, msgEl) {
+  const Z = await loadZip();
+  const zip = await Z.loadAsync(Uint8Array.from(atob(CA5A_TPL), c => c.charCodeAt(0)));
+  zip.file('word/document.xml', (await zip.file('word/document.xml').async('string')).replace('{{BODY}}', B.join('')));
+  for (const f of Object.keys(zip.files).filter(n => /^word\/header\d*\.xml$/.test(n))) { let first = true; const h = (await zip.file(f).async('string')).replace(/<w:t(?: [^>]*)?>[^<]*<\/w:t>/g, () => first ? (first = false, '<w:t xml:space="preserve">'+XE(hdr)+'</w:t>') : '<w:t></w:t>'); zip.file(f, h); }
+  await saveFile(name.replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.docx', await zip.generateAsync({ type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), msgEl);
+}
+const LOGO = '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="800000" cy="700000"/><wp:docPr id="1" name="Logo"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="800000" cy="700000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+const KV4 = rows => { const w = [1700,3400,1500,3600]; return TBL(w, rows.map(r => TR(r.map((v,i) => TC(v, {w:w[i], sz:16, b:i%2===0, fill:i%2===0?'F2F2F2':'', c:i%2===0?'3C3C3B':undefined}))))); };
+const BIG3 = cells => { const w = Math.floor(10200/cells.length); return TBL(Array(cells.length).fill(w), [TR(cells.map(([l]) => TC(l, {w, sz:15, c:'6B6B6B', fill:'F2F2F2', al:'center'}))), TR(cells.map(([,v], i) => TC(PP(RN(v, {b:true, sz:i===cells.length-1?30:26, c:i===cells.length-1?'E07B00':'3C3C3B'}), {al:'center', af:0}), {w, al:'center'})), {h:700})]); };
+const SIGN = (dt) => [T('Milano, '+dt, {sz:18, bf:300, af:200}), TBL([5100,5100], [TR([TC(PP(RN('T.O. S.r.l.', {b:true, sz:17}), {al:'center', af:0})+PP(RN('Per accettazione', {sz:15, c:'6B6B6B'}), {al:'center', af:0}), {w:5100, brd:BRD('FFFFFF',0,'nil')}), TC(PP(RN('eFM S.p.A.', {b:true, sz:17}), {al:'center', af:0}), {w:5100, brd:BRD('FFFFFF',0,'nil')})]), TR([TC(PP(RN('______________________________', {sz:16}), {al:'center', af:0}), {w:5100, brd:BRD('FFFFFF',0,'nil')}), TC(PP(RN('______________________________', {sz:16}), {al:'center', af:0}), {w:5100, brd:BRD('FFFFFF',0,'nil')})], {h:900})])];
+const dtLong = () => new Date().toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'});
+async function exportParcella() {
+  const m = '#f6Msg'; $(m).textContent = 'Preparo la parcella…';
+  try { await loadZip(); } catch(e) { $(m).textContent = 'Libreria Word non raggiungibile.'; return; }
+  const r = ev(), p = parcella(r, S), a = S.ana, cl = opts.cli || {};
+  const cod = a.cod||'', com = capF(a.comune||''), B = [];
+  B.push(PP(LOGO, {af:200}));
+  B.push(T('PARCELLA PRELIMINARE – FASE 6A', {b:true, sz:34, c:'3C3C3B', af:40}));
+  B.push(T('Immobile '+cod+' · '+com+(a.indirizzo?' · '+capF(a.indirizzo):''), {b:true, sz:22, c:'E07B00', af:160}));
+  B.push(KV4([['Cliente', cl.nome||'T.O. S.r.l.', 'Fase', '6A – Attuazione esiti Compliance Assessment 5A'], ['Riferimento', 'Contratto Quadro 20102.22', 'Listino', 'Allegato 1 – rev.2']]));
+  B.push(T('Quadro economico di sintesi', {b:true, sz:22, c:'3C3C3B', bf:120, af:80}));
+  B.push(BIG3([['Valore opere di riferimento (CME)', eu2(p.V)], ['Corrispettivi professionali eFM', eu2(p.profTot)], ['Strategia preliminare 6A (attivazione)', eu2(p.f.strat)], ['Totale quadro (opere + professionali + attivazione)', eu2(p.totConStrat)]]));
+  B.push(T('Nota applicativa: gli importi sono valorizzati secondo l\'Allegato 1 rev.2 sulla base della superficie di '+p.sup.toLocaleString('it-IT')+' m²'+(p.lines.find(l=>l.k==='DIRI')?'; la DIRI elettrica è valorizzata nella fascia '+(p.sup<=10000?'< 10.000 m² (€ 8.500, fino a 15 quadri)':p.sup<=20000?'10.001–20.000 m² (€ 15.000, fino a 25 quadri)':'> 20.000 m² (€ 25.000, fino a 35 quadri)'):'')+'; il PMO Fase 6A nella fascia '+p.pmo.crit.replace('§ 2 – fascia valore complessivo misure ','')+' ('+eu2(p.pmo.imp)+'/immobile). La Strategia preliminare è esposta a forfait come attivazione (Approvazione 1).', {i:true, sz:16, af:120}));
+  B.push(T('Dettaglio dei corrispettivi professionali', {b:true, sz:22, c:'3C3C3B', bf:120, af:80}));
+  const w = [600,4700,3300,1600];
+  const rows = [HROW(w, ['Rif.','Prestazione','Criterio di valorizzazione','Importo'])];
+  p.lines.filter(l => !l.off).forEach(l => rows.push(TR([TC(l.rif, {w:w[0], b:true, al:'center', sz:16}), TC(l.desc, {w:w[1], sz:16, va:'top'}), TC(l.crit, {w:w[2], sz:15, va:'top'}), TC(eu2(l.imp), {w:w[3], sz:16, al:'right'})])));
+  if (p.scomp) rows.push(TR([TC('', {w:w[0]}), TC('Scomputo '+p.f.scomp+'% del forfait Strategia preliminare sulla prima prestazione di progettazione', {w:w[1], sz:16, i:true}), TC('Contratto Quadro – art. 4.1 (esposto distintamente)', {w:w[2], sz:15}), TC('− '+eu2(p.scomp), {w:w[3], sz:16, al:'right'})]));
+  if (!p.pmo.off) rows.push(TR([TC(p.pmo.rif, {w:w[0], b:true, al:'center', sz:16}), TC(p.pmo.desc, {w:w[1], sz:16}), TC(p.pmo.crit, {w:w[2], sz:15}), TC(eu2(p.pmo.imp), {w:w[3], sz:16, al:'right'})]));
+  rows.push(TR([TC('TOTALE CORRISPETTIVI PROFESSIONALI', {w:w[0]+w[1]+w[2], span:3, b:true, sz:17, fill:'F2F2F2'}), TC(eu2(p.profTot), {w:w[3], b:true, sz:17, al:'right', fill:'F2F2F2'})]));
+  rows.push(TR([TC('S', {w:w[0], b:true, al:'center', sz:16}), TC(p.strat.desc, {w:w[1], sz:16}), TC(p.strat.crit, {w:w[2], sz:15}), TC(eu2(p.f.strat), {w:w[3], sz:16, al:'right'})]));
+  rows.push(TR([TC('TOTALE PARCELLA (CORRISPETTIVI + ATTIVAZIONE STRATEGIA)', {w:w[0]+w[1]+w[2], span:3, b:true, sz:17, fill:'3C3C3B', c:'FFFFFF'}), TC(eu2(p.profTot + p.f.strat), {w:w[3], b:true, sz:17, al:'right', fill:'3C3C3B', c:'FFFFFF'})]));
+  B.push(TBL(w, rows));
+  B.push(T('Importi al netto di IVA e contributi previdenziali. Diritti, bolli, oneri di Enti, sanzioni, oblazioni e spese vive restano esclusi, salvo diversa indicazione nell\'Ordine Attuativo.', {i:true, sz:15, c:'6B6B6B'}));
+  if (p.nv.length) { B.push(T('Attività non valorizzate nel presente Ordine', {b:true, sz:22, c:'3C3C3B', bf:200, af:80, pb:false})); const w2 = [1400,3600,5200]; B.push(TBL(w2, [HROW(w2, ['Rif. TDD','Attività','Motivazione / trattamento']), ...DROWS(w2, p.nv)])); }
+  B.push(T('Modalità di fatturazione', {b:true, sz:22, c:'3C3C3B', bf:200, af:80}));
+  const w3 = [3400,6800];
+  B.push(TBL(w3, [TR([TC('Strategia preliminare Fase 6A', {w:w3[0], b:true, sz:16, fill:'F2F2F2'}), TC('100% del forfait ('+eu2(p.f.strat)+') all\'Approvazione 1, per singolo immobile.', {w:w3[1], sz:16})]), TR([TC('PMO Fase 6A', {w:w3[0], b:true, sz:16, fill:'F2F2F2'}), TC('100% del corrispettivo all\'avvio della Fase 6A dell\'immobile (Ordine Attuativo).', {w:w3[1], sz:16})]), TR([TC('Ulteriori attività affidate', {w:w3[0], b:true, sz:16, fill:'F2F2F2'}), TC('30% all\'affidamento delle attività; 70% mediante SAL mensili in funzione dell\'effettivo avanzamento'+(p.scomp?', al netto dello scomputo di '+eu2(p.scomp)+' esposto distintamente':'')+'.', {w:w3[1], sz:16})])]));
+  B.push(T('Assunzioni applicative', {b:true, sz:22, c:'3C3C3B', bf:200, af:80}));
+  ['Il valore delle opere di '+eu2(p.V)+' deriva dalla stima a computo delle misure selezionate (Listino DEI) e costituisce la base di riferimento per le prestazioni parametriche; sarà sostituito dal CME definitivo su prezzari DEI vigenti.', 'La prestazione A è valorizzata secondo il criterio parametrico previsto al § 11 del Listino (D.Lgs. 36/2023 – Allegato I.13 / DM 17.06.2016); le altre prestazioni applicano i prezzi unitari / forfait dell\'Allegato 1 rev.2.', 'La parcella è preliminare e dovrà essere recepita nel relativo Ordine Attuativo; quantità o presupposti tecnici non confermati potranno determinare l\'aggiornamento del corrispettivo.', 'Le misure valorizzate sono quelle indicate "Da attuare" in Approvazione 2; le misure rinviate o escluse e quelle a carico del conduttore non sono valorizzate.', 'Quantità da confermare: quadri elettrici ('+p.f.quadri+'), chiusure motorizzate ('+p.f.chius+'), pedane/macchine ('+p.f.mac+'), campioni MCA ('+p.f.camp+'); eventuali unità ulteriori saranno valorizzate secondo il Listino.'].forEach(t => B.push(T('•  '+t, {sz:16, ind:300, hang:300, af:60})));
+  SIGN(dtLong()).forEach(x => B.push(x));
+  await packDocx(B, 'Fase 6 – Programma di Adeguamento Tecnico e Documentale  ·  Applicazione Allegato 1 – Listino Prestazioni Fase 6A e Fase 6B  ·  Immobile '+cod+' – '+com, 'Parcella preliminare Fase 6A - '+cod+' '+com+' BOZZA', m);
+}
+async function exportStrategia() {
+  const m = '#f6Msg'; $(m).textContent = 'Preparo la Strategia preliminare…';
+  try { await loadZip(); } catch(e) { $(m).textContent = 'Libreria Word non raggiungibile.'; return; }
+  const r = ev(), p = parcella(r, S), a = S.ana, cl = opts.cli || {}, f = F6();
+  const cod = a.cod||'', com = capF(a.comune||''), B = [];
+  const rie = c => f.rie[c.key] || (c.ok==='f5b' ? 'Rinviata a 5B' : 'Confermata');
+  B.push(PP(LOGO, {af:200}));
+  B.push(T('FASE 6A', {b:true, c:'E07B00', sz:18, sp:60, af:60}));
+  B.push(T('Strategia preliminare di attenuazione dei rischi', {b:true, sz:40, c:'3C3C3B', af:40}));
+  B.push(T('Immobile '+cod+' – '+com+(a.indirizzo?', '+capF(a.indirizzo):''), {b:true, sz:24, c:'3C3C3B', af:160}));
+  B.push(KV4([['Cliente', cl.nome||'T.O. S.r.l.', 'Riferimento', 'Contratto Quadro 20102.22 – art. 3.2'], ['Base', 'Relazione CA5A del '+fmtD(a.data), 'Conduttore', a.conduttore||'BRT'], ['Emissione', new Date().toLocaleDateString('it-IT'), 'Stato', 'BOZZA per Approvazione 2']]));
+  B.push(H1('1 Premessa', false));
+  B.push(T('A seguito della consegna della Relazione di Compliance Assessment Fase 5A (CA5A) e dell\'attivazione della Strategia preliminare da parte di '+(cl.nome||'T.O. S.r.l.')+' (Approvazione 1, forfait '+eu2(p.f.strat)+'), eFM e lo Studio Tecnico incaricato hanno preso in carico la CA5A, acquisito la documentazione integrativa resa disponibile, classificata e caricata nel DCM, e riesaminato le criticità.', {sz:18, al:'both'}));
+  B.push(T('Il riesame è riferito al fascicolo consolidato alla data di attivazione; integrazioni successive che comportino nuove analisi richiedono una nuova attivazione del servizio.', {sz:18, al:'both'}));
+  B.push(H2('1.1 Documentazione integrativa esaminata'));
+  const wd = [500,1200,5300,1400,1800];
+  B.push(TBL(wd, [HROW(wd, ['#','Cod. DCM','Documento','Data','Esito']), ...DROWS(wd, [1,2,3,4].map(i => [String(i),'','','','']))]));
+  B.push(H1('2 Esito del riesame delle criticità', false));
+  const cnt = k => p.eligible.filter(c => rie(c)===k).length;
+  B.push(BIG3(RIE.map(k => [k, String(cnt(k))])));
+  const w2 = [500,1300,2400,800,1200,450,900,1550,1100];
+  B.push(TBL(w2, [HROW(w2, ['ID','Elemento','Criticità (CA5A)','Sem.','Esito riesame','P/C','Priorità','Misura di attenuazione','Stima aggiornata']), ...DROWS(w2, p.eligible.map(c => [c.id, c.el, c.d, c.sev, rie(c), c.p, c.w, c.i, budTxt(c)]), [3])]));
+  const cond = r.crit.filter(c => c.p==='C' || c.sev==='B');
+  if (cond.length) { B.push(H2('2.1 Elementi di competenza del conduttore')); B.push(T('Segnalati al conduttore, non valorizzati per la Proprietà: '+cond.map(c => c.id+' '+c.el).join('; ')+'. L\'attribuzione P/C è una proposta e non costituisce accertamento vincolante del riparto contrattuale.', {sz:18})); }
+  B.push(H1('3 Strategia di attenuazione dei rischi', false));
+  const att = p.eligible.filter(c => p.D(c)==='att'), rinv = p.eligible.filter(c => p.D(c)!=='att');
+  B.push(H2('3.1 Misure proposte per la Fase 6A'));
+  B.push(att.length ? TBL([600,2400,4600,1300,1300], [HROW([600,2400,4600,1300,1300], ['ID','Elemento','Misura','Priorità','Chi']), ...DROWS([600,2400,4600,1300,1300], att.map(c => [c.id, c.el, c.i, c.w, c.p]))]) : T('Nessuna.'));
+  B.push(H2('3.2 Misure da rinviare (Fase 6B / esiti 5B) o escluse'));
+  B.push(rinv.length ? TBL([600,2400,4600,2600], [HROW([600,2400,4600,2600], ['ID','Elemento','Misura','Motivo']), ...DROWS([600,2400,4600,2600], rinv.map(c => [c.id, c.el, c.i, rie(c)==='Rinviata a 5B' ? 'In attesa degli atti VV.F. / Fase 5B' : p.D(c)==='escl' ? 'Esclusa' : 'Da rinviare']))]) : T('Nessuna.'));
+  B.push(H1('4 Stime aggiornate', false));
+  B.push(BIG3([['Opere (stima su Listino DEI)', eu2(p.V)], ['Prestazioni professionali (Allegato 1)', eu2(p.profTot)], ['Totale misure Fase 6A', eu2(p.totale)]]));
+  B.push(T('Stime di prima approssimazione (± 30%), IVA esclusa. Il computo metrico estimativo definitivo su prezzari DEI e la parcella preliminare saranno predisposti, dopo l\'Approvazione 2, esclusivamente per le misure selezionate.', {i:true, sz:16}));
+  B.push(H1('5 Cronoprogramma preliminare', false));
+  const MES = ['M1','M2','M3','M4','M5','M6'], span = {Immediato:[0,1], Enquiry:[0,1], Breve:[1,3], Medio:[3,5], Lungo:[5,5]};
+  const wc = [600,3600, ...MES.map(() => 1000)];
+  B.push(TBL(wc, [HROW(wc, ['ID','Attività', ...MES]), ...att.map(c => { const s = span[c.w] || [2,4]; return TR([TC(c.id, {w:wc[0], sz:15}), TC(c.i, {w:wc[1], sz:15}), ...MES.map((_, i) => TC('', {w:1000, fill: i>=s[0] && i<=s[1] ? (c.sev==='R'?'C00000':'FFC000') : ''}))]); })]));
+  B.push(NOTE('M1 = mese di emissione dell\'Ordine Attuativo. Priorità: Immediato / Enquiry M1–M2, Breve M2–M4, Medio M4–M6, Lungo oltre.'));
+  B.push(H1('6 Decisione richiesta a T.O. – Approvazione 2', false));
+  B.push(T('Indicare per iscritto le misure da attuare, quelle da rinviare e quelle escluse. Per le misure "Da attuare" eFM e lo Studio Tecnico predisporranno il pacchetto tecnico-economico: parcella preliminare (Allegato 1), CME su base DEI e cronoprogramma.', {sz:18}));
+  const wa = [600,3400,4000,1100,1100];
+  B.push(TBL(wa, [HROW(wa, ['ID','Elemento','Misura','Da attuare','Da rinviare']), ...p.eligible.map(c => TR([TC(c.id, {w:wa[0], sz:15}), TC(c.el, {w:wa[1], sz:15}), TC(c.i, {w:wa[2], sz:15}), TC(p.D(c)==='att'?'☒':'☐', {w:wa[3], al:'center', sz:20}), TC(p.D(c)!=='att'?'☒':'☐', {w:wa[4], al:'center', sz:20})]))]));
+  B.push(H2('Limiti della prestazione'));
+  B.push(T('La Strategia preliminare non costituisce progettazione, computo metrico estimativo definitivo, certificazione di conformità, verifica strumentale o accertamento giuridicamente vincolante del riparto degli obblighi tra Proprietà e Conduttore. Eventuali contraddittori tecnici, nuove indagini, sopralluoghi e prove non compresi nel riesame documentale saranno oggetto di specifica autorizzazione e valorizzazione.', {sz:17, al:'both'}));
+  SIGN(dtLong()).forEach(x => B.push(x));
+  await packDocx(B, 'Fase 6A – Strategia preliminare di attenuazione dei rischi  ·  Immobile '+cod+' – '+com+'  ·  Rev. 00 BOZZA', 'Strategia preliminare Fase 6A - '+cod+' '+com+' BOZZA', m);
+}
+
+function plainText() {
+  const r = ev();
+  return ['Sintesi a caldo post sopralluogo', headLine(), '', 'Giudizio complessivo: '+r.overall.label, r.exec, '', ...r.amb.map(a => a.n+' '+a.name+' – '+(SL[a.sev]||'—')+'\n'+(a.text||'')), '', 'Criticità:', ...r.crit.map(c => c.id+' '+c.el+' ['+(SL[c.sev]||'')+', '+c.w+', '+c.p+(c.b?', € '+c.b.toLocaleString('it-IT',{useGrouping:'always'}):'')+']: '+c.i)].join('\n');
+}
+function specXlsx() {
+  loadXL().then(async X => {
+    const wb = new X.Workbook(), ws = wb.addWorksheet('Domande');
+    ws.columns = [{width:7},{width:26},{width:48},{width:12},{width:48},{width:10},{width:60},{width:26},{width:40},{width:12},{width:7},{width:10},{width:28}];
+    ws.addRow(['ID','Ambito','Domanda','Chiave','Risposta','Semaforo','Testo di sintesi','Elemento','Intervento','Quando','Chi','Budget €','Indagine']).font = {bold:true};
+    RULES.ambiti.forEach(a => { RULES.gate.opts.forEach(o => ws.addRow([a.id+'0',a.name,RULES.gate.q,o.k,o.l,SL[o.s]||'',o.t,o.c?.el||'',o.c?.i||'',o.c?.w||'',o.c?.p||'',o.c?.b||'',o.c?.n||''])); a.qs.forEach(q => q.opts.forEach(o => { const rr = ws.addRow([q.id,a.name,q.q,o.k,o.l,SL[o.s]||'info',o.t,o.c?.el||'',o.c?.i||'',o.c?.w||'',o.c?.p||'',o.c?.b||'',o.c?.n||'']); const c = rr.getCell(6); if (FILL[o.s]) c.fill = {type:'pattern',pattern:'solid',fgColor:{argb:FILL[o.s]}}; })); });
+    ws.eachRow(r => r.alignment = {wrapText:true,vertical:'top'});
+    const wr = wb.addWorksheet('Regole'); wr.columns = [{width:140}];
+    document.querySelectorAll('#v-rules ol li').forEach(li => wr.addRow([li.textContent]));
+    const wa = wb.addWorksheet('Anagrafica siti'); wa.addRow(['Cod. edificio','Nome edificio','Indirizzo','Comune','Provincia','Regione','Lotto','Sup coperta','Cluster','Priorità','Sopralluogo pianificato','Team assegnato']).font={bold:true};
+    SITES.forEach(s => wa.addRow([s.cod,s.nome,s.indirizzo,s.comune,s.prov,s.regione,s.lotto,s.sup,s.cluster,s.prio,fmtD(s.data),s.tecnico]));
+    saveFile('Checklist sintesi a caldo - specifiche.xlsx', new Blob([await wb.xlsx.writeBuffer()]), '#specMsg');
+  }).catch(() => { $('#specMsg').textContent = 'Libreria Excel non raggiungibile.'; });
+}
+function renderLst() {
+  $('#lstBody').innerHTML = RULES.listino.map(b => { const it = LST[b.k]; return '<tr><td>'+it.cat+'</td><td style="min-width:240px">'+esc(it.desc)+'</td><td>'+esc(it.um)+'</td><td style="min-width:120px"><input data-lk="'+it.k+'" data-lf="dei" value="'+esc(it.dei||'')+'" placeholder="'+(it.cat==='L'?'es. 05.A12.003':'–')+'"></td><td style="min-width:110px"><input type="number" min="0" step="0.01" data-lk="'+it.k+'" data-lf="pu" value="'+(it.pu??'')+'" style="text-align:right"></td><td>'+esc(it.fonte)+(it.cat==='L'&&!it.dei?' <small style="color:var(--R)">provvisorio</small>':'')+'</td></tr>'; }).join('');
+}
+let lstT;
+async function saveLst() { try { localStorage.setItem('sac-listino', JSON.stringify(LO)); } catch(e) {} if (!db) { $('#lstMsg').textContent = 'Salvato su questo dispositivo.'; return; } try { await db.doc('config/listino').set({items:LO, updated:new Date().toISOString()}); $('#lstMsg').textContent = 'Listino salvato per tutti.'; } catch(e) { $('#lstMsg').textContent = 'Solo gli Editor possono modificare il listino condiviso: modifica salvata solo qui.'; } }
+$('#lstBody').addEventListener('change', e => { const k = e.target.dataset.lk; if (!k) return; LO[k] = Object.assign({}, LO[k], {[e.target.dataset.lf]: e.target.dataset.lf==='pu' ? (e.target.value===''?null:Number(e.target.value)) : e.target.value.trim()}); buildLST(); renderLst(); clearTimeout(lstT); lstT = setTimeout(saveLst, 400); });
+$('#lstImp').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return; let n = 0;
+  (await f.text()).split(/\r?\n/).forEach(l => { const c = l.split(/;|\t/).map(x => x.trim().replace(/^"|"$/g,'')); const it = RULES.listino.find(x => x.k===c[0]); if (!it) return; const pu = c[2] ? Number(c[2].replace(/\./g,'').replace(',','.')) : null; LO[it.k] = {dei:c[1]||'', pu: isNaN(pu)?null:pu}; n++; });
+  buildLST(); renderLst(); saveLst(); $('#lstMsg').textContent = n+' voci importate.'; e.target.value = '';
+});
+function lstXlsx() { loadXL().then(async X => { const wb = new X.Workbook(), ws = wb.addWorksheet('Listino'); ws.columns = [{width:14},{width:6},{width:70},{width:9},{width:18},{width:14},{width:24}]; ws.addRow(['Chiave','Cat.','Voce','U.m.','Codice DEI','Prezzo unitario €','Fonte']).font = {bold:true}; RULES.listino.forEach(b => { const it = LST[b.k]; ws.addRow([it.k,it.cat,it.desc,it.um,it.dei||'',it.pu??'',it.fonte]); }); ws.addRow([]); ws.addRow(['','','Per reimportare: salva come CSV con colonne Chiave;Codice DEI;Prezzo unitario']); saveFile('Listino sintesi a caldo.xlsx', new Blob([await wb.xlsx.writeBuffer()]), '#lstMsg'); }).catch(() => { $('#lstMsg').textContent = 'Libreria Excel non raggiungibile.'; }); }
+function renderRules() {
+  renderLst();
+  if ($('#rulesTab').dataset.done) return;
+  $('#rulesTab').dataset.done = 1;
+  $('#rulesTab').innerHTML = '<p class="msg" id="specMsg"></p>' + RULES.ambiti.map(a => '<h3>'+a.n+' · '+esc(a.name)+'</h3><table class="stack"><thead><tr><th>ID</th><th>Domanda</th><th>Risposta</th><th>Semaforo</th><th>Testo di sintesi</th></tr></thead><tbody>'+a.qs.map(q => q.opts.map((o,i) => '<tr><td class="k">'+(i?'':q.id)+'</td><td>'+(i?'':esc(q.q))+'</td><td>'+esc(o.l)+'</td><td><span class="pill" data-s="'+(o.s||'')+'">'+(SL[o.s]||'info')+'</span></td><td>'+esc(o.t)+'</td></tr>').join('')).join('')+'</tbody></table>').join('');
+}
+
+document.addEventListener('click', async e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const k = a.dataset.act;
+  if (k==='save') save();
+  if (k==='send') sendPkg();
+  if (k==='new') { if (dirty && !await ask('Le modifiche non salvate andranno perse. Iniziare un nuovo sopralluogo?')) return; S = blank(); dirty=false; keep(); renderAll(); tab('check'); status(''); }
+  if (k==='pdf') exportPdf();
+  if (k==='strat') exportStrategia();
+  if (k==='parc') exportParcella();
+  if (k==='docx') exportDocx();
+  if (k==='dmadd') { (S.dm = S.dm||[]).push({tipo:'',desc:'',anno:'',dico:'No',all:'Assenti',brt:false}); renderDM(); touch(); }
+  if (k==='mail') { try { await navigator.clipboard.writeText($('#mailTxt').value); $('#mailMsg').textContent = 'Email copiata: incollala nel messaggio.'; } catch(err) { $('#mailTxt').select(); $('#mailMsg').textContent = 'Testo selezionato: copialo con il menu.'; } }
+  if (k==='xlsx') exportXlsx();
+  if (k==='html') exportHtml();
+  if (k==='copy') { try { await navigator.clipboard.writeText(plainText()); $('#repMsg').textContent = 'Testo copiato.'; } catch(err) { $('#repMsg').textContent = 'Copia non consentita in questa vista.'; } }
+  if (k==='json') saveFile(fname('json'), JSON.stringify({ana:S.ana,ans:S.ans,gate:S.gate,note:S.note,ovr:S.ovr,dm:S.dm||[],f6:S.f6||{}},null,1), '#arcNote');
+  if (k==='spec') specXlsx();
+  if (k==='lstxl') lstXlsx();
+  if (k==='specjson') saveFile('Checklist sintesi a caldo - regole.json', JSON.stringify(RULES,null,1), '#specMsg');
+});
+$('#imp').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  const parsed = [];
+  for (const f of files) { try { const d = JSON.parse(await f.text()); if (d && d.ana) parsed.push(d); } catch(err) {} }
+  if (!parsed.length) { $('#arcNote').textContent = 'Nessun file valido.'; return; }
+  if (parsed.length === 1 && (!db || EDITION==='studio')) { const d = parsed[0]; S = Object.assign(blank(), {ana:d.ana||{},ans:d.ans||{},gate:d.gate||{},note:d.note||{},ovr:d.ovr||{},dm:d.dm||[],f6:d.f6||{}}); touch(); renderAll(); tab('rep'); return; }
+  if (!db) { $('#arcNote').textContent = 'Archivio non disponibile in questa vista: importa un file alla volta.'; return; }
+  let ok = 0;
+  for (const d of parsed) { try { const T = Object.assign(blank(), {ana:d.ana||{},ans:d.ans||{},gate:d.gate||{},note:d.note||{},ovr:d.ovr||{},dm:d.dm||[],f6:d.f6||{}}); const r = evaluate(RULES, T, Object.assign({}, opts, {lst:LST})); const id = ((T.ana.cod||'x')+'_'+(T.ana.data||'nd')).replace(/[^A-Za-z0-9_\-.]/g,'-'); await db.collection('sopralluoghi').doc(id).set(JSON.parse(JSON.stringify({ana:T.ana,ans:T.ans,gate:T.gate,note:T.note,ovr:T.ovr,dm:T.dm,f6:T.f6,sem:r.amb.map(a=>a.sev),overall:r.overall.sev,from:d.from||'',sentAt:d.sentAt||'',updated:new Date().toISOString()}))); ok++; } catch(err) {} }
+  $('#arcNote').textContent = ok+' sopralluoghi importati nell\'archivio'+(ok<parsed.length?' ('+(parsed.length-ok)+' non riusciti)':'')+'.';
+});
+window.addEventListener('beforeunload', keep);
+
+function renderAll() { renderAna(); renderAmbs(); renderDM(); }
+async function unlock(code) {
+  for (const v of STUDIO_VAULT) { try { const enc = new TextEncoder(), b = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
+    const km = await crypto.subtle.importKey('raw', enc.encode(code.trim().toUpperCase()), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b(v.s), iterations:150000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    const out = await crypto.subtle.decrypt({name:'AES-GCM', iv:b(v.i)}, key, b(v.c)); return JSON.parse(new TextDecoder().decode(out)); } catch(e) {} }
+  return null;
+}
+function sendPkg() {
+  if (!S.ana.cod) { status('Inserisci il codice edificio'); return; }
+  const pkg = {v:1, from:(S.ana.tecnico||''), sentAt:new Date().toISOString(), ana:S.ana, ans:S.ans, gate:S.gate, note:S.note, ovr:S.ovr, dm:S.dm||[]};
+  saveFile('eFM pacchetto '+(S.ana.cod)+' '+(S.ana.data||'')+'.json', JSON.stringify(pkg,null,1), '#repMsg');
+}
+if (EDITION === 'studio') {
+  document.querySelectorAll('[data-only=studio]').forEach(x => x.hidden = false);
+  document.querySelectorAll('[data-tab=f6],#v-f6,[data-act=spec],[data-act=specjson]').forEach(x => x.remove());
+  const lc = $('#lstBody'); if (lc) lc.closest('.card').remove();
+  document.querySelectorAll('[data-act=save]').forEach(b => { b.textContent = 'Invia a eFM'; b.dataset.act = 'send'; });
+  $('#arcNote').textContent = 'Versione studi: i sopralluoghi restano su questo dispositivo. Con "Invia a eFM" scarichi il pacchetto da caricare nella cartella eFM'+(UPLOAD_URL?'':' indicata nella mail di incarico')+'.';
+  if (STUDIO_VAULT.length) {
+  const card = document.createElement('div'); card.className = 'card'; card.style.marginBottom = '12px'; card.id = 'lock';
+  card.innerHTML = '<h2 style="font-size:19px">Accesso studio</h2><p class="hint" style="margin:4px 0 10px">Inserisci il codice ricevuto da eFM per caricare gli immobili assegnati.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="code" autocomplete="off" placeholder="es. ABCD-1234-EFGH" style="flex:1 1 200px;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px"><button class="btn pri" id="codeBtn">Sblocca</button></div><p class="msg" id="codeMsg"></p>';
+  $('#v-check').prepend(card);
+  const go = async (c, silent) => { const L = await unlock(c); if (!L) { if (!silent) $('#codeMsg').textContent = 'Codice non valido.'; return; } SITES = L; fillSites(); try { localStorage.setItem('sac-code', c); } catch(e) {} card.innerHTML = '<p class="hint" style="margin:0">Immobili assegnati: <b>'+L.length+'</b> – '+esc(L.map(x => x.cod).join(', '))+'</p>'; };
+  $('#codeBtn').onclick = () => go($('#code').value);
+  try { const c = localStorage.getItem('sac-code'); if (c) go(c, true); } catch(e) {}
+  }
+}
+renderAll();
+if (dirty === false && S.ana.cod) status('Bozza ripristinata');
+
+// capability: db + downloads
+(async () => {
+  if (!window.claude || !claude.use) { renderArc(); return; }
+  claude.use('downloads').then(d => { dl = d; });
+  db = await claude.use('db');
+  if (!db) { renderArc(); return; }
+  const t = setTimeout(() => { $('#arcNote').textContent = 'Archivio non ancora raggiungibile, riprovo…'; }, 10000);
+  db.doc('config/listino').onSnapshot(d => { if (d.exists && d.data().items) { LO = Object.assign({}, d.data().items); try { localStorage.setItem('sac-listino', JSON.stringify(LO)); } catch(e) {} buildLST(); if (!$('#v-rules').hidden) renderLst(); if (!$('#v-rep').hidden) renderRep(); renderHead(ev()); } }, () => {});
+  db.collection('sopralluoghi').orderBy('updated','desc').limit(500).onSnapshot(snap => {
+    if (!snap.metadata.fromCache) clearTimeout(t);
+    archive = snap.docs.map(d => Object.assign({id:d.id}, d.data())).filter(d => d.ana);
+    if (!$('#v-arc').hidden) renderArc();
+  }, () => { clearTimeout(t); $('#arcNote').textContent = 'Archivio non disponibile in questa vista.'; renderArc(); });
+})();
+}
+</script>
+</body>
+</html>
