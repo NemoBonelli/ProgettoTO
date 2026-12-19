@@ -1,0 +1,179 @@
+{
+ "esempio-vicenza": {
+  "id": "esempio-vicenza",
+  "sito": {
+   "cod": "060",
+   "comune": "Vicenza",
+   "prov": "VI",
+   "indirizzo": "Via Artigianato, 48",
+   "nome": "Vicenza",
+   "studio": "Corbellini"
+  },
+  "data": "2026-12-22",
+  "dalle": "12:00",
+  "alle": "14:00",
+  "durata": "40",
+  "rif": "Sintesi a caldo 060 · Relazione Fase 5A Vicenza",
+  "pres": {
+   "tec": {
+    "soc": "Corbellini",
+    "nome": "Ing. Andrea Bianchi (esempio)"
+   },
+   "brt": {
+    "soc": "BRT S.p.A. – filiale di Vicenza",
+    "nome": "Capo filiale (esempio)"
+   },
+   "imp": {
+    "soc": "Global service manutentore (esempio)",
+    "nome": "Marco Neri (esempio)"
+   },
+   "efm": {
+    "nome": "Andrea Bonelli"
+   }
+  },
+  "com": {
+   "c1": {
+    "v": "Sì",
+    "n": "Email del 15/12 al capo filiale"
+   },
+   "c2": {
+    "v": "Sì"
+   },
+   "c3": {
+    "v": "Sì"
+   },
+   "c4": {
+    "v": "Sì",
+    "n": "UPS su CED e centralino"
+   },
+   "c5": {
+    "v": "N.A."
+   }
+  },
+  "prove": {
+   "p1": {
+    "e": "OK",
+    "q": "QG",
+    "int": "12:20–12:35"
+   },
+   "p2": {
+    "e": "OK",
+    "q": "QG",
+    "val": "0,15 Ω",
+    "int": "12:20–12:35"
+   },
+   "p3": {
+    "e": "OK",
+    "q": "QG",
+    "val": "> 100 MΩ",
+    "int": "12:20–12:35"
+   },
+   "p4": {
+    "e": "NC",
+    "q": "Q2 uffici",
+    "val": "380 ms / 30 mA",
+    "int": "12:20–12:35"
+   },
+   "p5": {
+    "e": "OK",
+    "q": "QG",
+    "val": "0,42 Ω",
+    "int": "12:20–12:35"
+   },
+   "p6": {
+    "e": "OK",
+    "q": "Sgancio VVF ingresso",
+    "int": "12:20–12:35"
+   },
+   "p7": {
+    "e": "NC",
+    "q": "Piano terra",
+    "val": "35 min",
+    "int": "12:20–12:35"
+   },
+   "p8": {
+    "e": "OK",
+    "q": "Rete idranti",
+    "val": "3,2 bar",
+    "int": "12:20–12:35"
+   }
+  },
+  "extra": [],
+  "serv": {
+   "s1": {
+    "v": "Sì",
+    "ora": "14:00"
+   },
+   "s2": {
+    "v": "Sì",
+    "ora": "14:00"
+   },
+   "s3": {
+    "v": "Sì",
+    "ora": "14:00"
+   },
+   "s4": {
+    "v": "Sì",
+    "ora": "14:00"
+   },
+   "s5": {
+    "v": "Sì",
+    "ora": "14:00"
+   },
+   "s6": {
+    "v": "Sì",
+    "ora": "14:00"
+   },
+   "s7": {
+    "v": "Sì",
+    "ora": "14:00"
+   },
+   "s8": {
+    "v": "Sì",
+    "ora": "14:00"
+   },
+   "s9": {
+    "v": "Sì",
+    "ora": "14:00"
+   },
+   "s10": {
+    "v": "Non presente",
+    "ora": ""
+   }
+  },
+  "anom": [
+   {
+    "d": "Differenziale Q2 interviene oltre il tempo ammesso",
+    "q": "Quadro Q2 uffici",
+    "a": "Sostituzione del differenziale",
+    "r": "Impresa esecutrice"
+   },
+   {
+    "d": "Autonomia illuminazione di sicurezza inferiore a 1 h",
+    "q": "Piano terra",
+    "a": "Sostituzione batterie",
+    "r": "Global service"
+   }
+  ],
+  "cme": {
+   "e1": {
+    "v": "Da sistemare in parte",
+    "n": "Sostituzione differenziale Q2 e schemi unifilari aggiornati"
+   },
+   "e2": {
+    "v": "Da sistemare in parte",
+    "n": "Sostituzione batterie al piano terra"
+   },
+   "e3": {
+    "v": "Conforme"
+   }
+  },
+  "minor": "Manutenzione straordinaria dei quadri con schemi aggiornati e dichiarazione dell'impresa, invece della sostituzione.",
+  "dich": {
+   "ok": true,
+   "ora": "14:05",
+   "nome": "Capo filiale (esempio)"
+  },
+  "agg": "2026-12-22T14:10:00"
+ }
+}
