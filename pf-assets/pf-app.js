@@ -184,7 +184,7 @@ const VIEWS = {
     const miss = STEPS.slice(0, -1).map((x, i) => stepDone(i) ? null : x[1]).filter(Boolean);
     return '<div class="noprint">' + head('9. Verbale', 'Generato dai dati inseriti. Scaricalo in Word per firmarlo o allegarlo, oppure stampalo in PDF.') +
       (miss.length ? '<p class="esito" data-s="G" style="margin-top:12px">Da completare: ' + esc(miss.join(', ')) + '.</p>' : '') +
-      '<div class="acts"><button class="btn pri" data-a="word">Scarica Word</button><button class="btn" data-a="print">Stampa / PDF</button><button class="btn" data-a="exp1">Esporta (JSON)</button><span class="msg" id="msg"></span></div></div>' +
+      '<div class="acts"><button class="btn pri" data-a="word">Scarica Word (formato eFM)</button><button class="btn" data-a="print">Stampa / PDF</button><button class="btn" data-a="exp1">Esporta (JSON)</button><span class="msg" id="msg"></span></div></div>' +
       '<div class="paper" style="margin-top:14px">' + verbale(true) + '</div>';
   }
 };
@@ -193,13 +193,13 @@ const VIEWS = {
 const COL = { R: '#c62828', G: '#c98a00', V: '#2e7d32', NV: '#777' };
 function verbale(full) {
   const v = V(), S = v.sito, [s, t] = stato();
-  const TB = 'style="border-collapse:collapse;width:100%;margin:4px 0"', D = 'style="border:1px solid #9aa;padding:5px 7px;text-align:left;vertical-align:top;font-size:12px"', H = 'style="border:1px solid #9aa;padding:5px 7px;text-align:left;background:#e8eef3;font-size:12px"';
+  const TB = 'style="border-collapse:collapse;width:100%;margin:4px 0"', D = 'style="border:1px solid #bfbfbf;padding:5px 7px;text-align:left;vertical-align:top;font-size:12px"', H = 'style="border:1px solid #bfbfbf;padding:5px 7px;text-align:left;background:#3C3C3B;color:#fff;font-size:12px"';
   const tr = (c, th) => '<tr>' + c.map(x => th ? '<th ' + H + '>' + x + '</th>' : '<td ' + D + '>' + x + '</td>').join('') + '</tr>';
-  const sec = (n, x) => '<h2 style="font:bold 14px Arial;color:#00385E;margin:16px 0 6px">' + n + '. ' + x + '</h2>';
+  const sec = (n, x) => '<h2 style="font:bold 15px Arial;color:#E07B00;margin:18px 0 6px">' + n + '. ' + x + '</h2>';
   let n = 0, h = '';
-  h += '<table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle"><h1 style="font:bold 18px Arial;color:#00385E;margin:0">Verbale di esecuzione prove funzionali e di ripristino dei servizi</h1><div style="font:12px Arial;color:#555">Fase 6 · prove strumentali e verifica con la filiale</div></td><td style="text-align:right;font:bold 22px Arial;color:#00385E">eFM</td></tr></table>';
+  h += '<table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle"><h1 style="font:bold 20px Arial;color:#3C3C3B;margin:0;padding-bottom:6px;border-bottom:3px solid #E07B00">Verbale di esecuzione prove funzionali e di ripristino dei servizi</h1><div style="font:12px Arial;color:#555">Fase 6 · prove strumentali e verifica con la filiale</div></td><td style="text-align:right;width:80px"><img src="pf-assets/pf-logo-efm.png" alt="eFM" style="height:56px"></td></tr></table>';
   h += sec(++n, 'Dati generali') + '<table ' + TB + '>' +
-    tr(['Sito', '<b>' + esc((S.cod || '') + ' – ' + (S.comune || '') + (S.prov ? ' (' + S.prov + ')' : '') + (S.nome ? ' · ' + S.nome : '')) + '</b>']) +
+    tr(['Sito', '<b>' + esc((S.cod || '') + ' – ' + (S.comune || '') + (S.prov ? ' (' + S.prov + ')' : '') + (S.nome && S.nome.toLowerCase() !== String(S.comune || '').toLowerCase() ? ' · ' + S.nome : '')) + '</b>']) +
     tr(['Indirizzo', esc(S.indirizzo || '')]) + tr(['Proprietà', 'T.O. S.r.l.']) + tr(['Conduttore', esc((v.pres.brt || {}).soc || 'BRT S.p.A.')]) +
     tr(['Studio incaricato', esc(S.studio || (v.pres.tec || {}).soc || '')]) +
     tr(['Data e fascia oraria', esc(dIT(v.data) + ' · dalle ' + (v.dalle || '……') + ' alle ' + (v.alle || '……')) + (v.durata ? ' · interruzione massima stimata ' + esc(v.durata) + ' min' : '')]) +
@@ -239,6 +239,96 @@ function word() {
     '<style>@page{size:21cm 29.7cm;margin:2cm 1.8cm}body{font-family:Arial;font-size:11pt}</style></head><body>' + verbale(true) + '</body></html>';
   scarica(nomeFile() + '.doc', '\ufeff' + html, 'application/msword');
   const m = $('#msg'); if (m) m.textContent = 'Word scaricato: apri il file e salvalo come .docx se serve.';
+}
+
+/* ---------- Word in formato eFM (modello pf-verbale-modello.docx) ---------- */
+const X = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[m]));
+const run = (t, o) => { o = o || {}; return '<w:r><w:rPr>' + (o.b ? '<w:b/><w:bCs/>' : '') + (o.i ? '<w:i/><w:iCs/>' : '') + (o.c ? '<w:color w:val="' + o.c + '"/>' : '') + '<w:sz w:val="' + (o.sz || 20) + '"/><w:szCs w:val="' + (o.sz || 20) + '"/></w:rPr><w:t xml:space="preserve">' + X(t) + '</w:t></w:r>'; };
+const para = (runs, o) => { o = o || {}; return '<w:p><w:pPr>' + (o.keep ? '<w:keepNext/>' : '') + '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after == null ? 100 : o.after) + '"/>' + (o.jc ? '<w:jc w:val="' + o.jc + '"/>' : '') + '</w:pPr>' + (Array.isArray(runs) ? runs.join('') : run(runs, o)) + '</w:p>'; };
+const H1 = t => '<w:p><w:pPr><w:pStyle w:val="Titolo1"/><w:pageBreakBefore/><w:spacing w:before="0" w:after="100"/></w:pPr><w:r><w:t xml:space="preserve">' + X(t) + '</w:t></w:r></w:p>';
+const H2 = t => '<w:p><w:pPr><w:pStyle w:val="Titolo2"/><w:keepNext/><w:spacing w:before="200" w:after="100"/></w:pPr><w:r><w:t xml:space="preserve">' + X(t) + '</w:t></w:r></w:p>';
+const BRD = c => '<w:tcBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="' + c + '"/><w:left w:val="single" w:sz="4" w:space="0" w:color="' + c + '"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="' + c + '"/><w:right w:val="single" w:sz="4" w:space="0" w:color="' + c + '"/></w:tcBorders>';
+const MAR = '<w:tcMar><w:top w:w="40" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tcMar>';
+function cell(w, content, o) {
+  o = o || {};
+  const runs = (Array.isArray(content) ? content : [content]).map(x => typeof x === 'string' ? run(x, { sz: 16, b: o.head || o.b, c: o.head ? 'FFFFFF' : o.c }) : run(x.t, Object.assign({ sz: 16 }, x))).join('');
+  return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + BRD('BFBFBF') + (o.head ? '<w:shd w:val="clear" w:color="auto" w:fill="3C3C3B"/>' : o.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>' : '') + MAR + '<w:vAlign w:val="' + (o.head ? 'center' : 'top') + '"/></w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr>' + runs + '</w:p></w:tc>';
+}
+function table(widths, head, rows, o) {
+  o = o || {};
+  const tot = widths.reduce((a, b) => a + b, 0);
+  let x = '<w:tbl><w:tblPr><w:tblW w:w="' + tot + '" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblLook w:val="04A0"/></w:tblPr><w:tblGrid>' + widths.map(w => '<w:gridCol w:w="' + w + '"/>').join('') + '</w:tblGrid>';
+  if (head) x += '<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>' + head.map((h, i) => cell(widths[i], h, { head: 1 })).join('') + '</w:tr>';
+  rows.forEach(r => { x += '<w:tr><w:trPr><w:cantSplit/>' + (o.tall ? '<w:trHeight w:val="900"/>' : '') + '</w:trPr>' + r.map((c, i) => cell(widths[i], c, { b: o.firstBold && i === 0, fill: o.firstFill && i === 0 ? 'F2F2F2' : '' })).join('') + '</w:tr>'; });
+  return x + '</w:tbl>' + para('', { after: 60 });
+}
+const WCOL = { R: 'C62828', G: 'C98A00', V: '2E7D32', NV: '7F7F7F' };
+function esitoBox(s, t) {
+  return '<w:tbl><w:tblPr><w:tblW w:w="10200" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="10200"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="10200" w:type="dxa"/><w:tcBorders><w:top w:val="nil"/><w:left w:val="single" w:sz="36" w:space="0" w:color="' + WCOL[s] + '"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tcBorders><w:shd w:val="clear" w:color="auto" w:fill="F3F5F7"/><w:tcMar><w:top w:w="100" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tcMar></w:tcPr>' +
+    para([run('Esito: ', { b: 1, sz: 22, c: WCOL[s] }), run(t, { b: 1, sz: 22 })], { after: 0 }) + '</w:tc></w:tr></w:tbl>' + para('', { after: 60 });
+}
+function corpoDocx() {
+  const v = V(), S = v.sito, [s, t] = stato();
+  const e = (x) => x == null || x === '' ? '–' : x;
+  let n = 0, b = '';
+  b += H1('Verbale prove funzionali');
+  b += esitoBox(s, t);
+  b += H2(++n + '. Dati generali') + table([3200, 7000], ['Voce', 'Dato'], [
+    ['Sito', (S.cod || '') + ' – ' + (S.comune || '') + (S.prov ? ' (' + S.prov + ')' : '') + (S.nome && S.nome.toLowerCase() !== String(S.comune || '').toLowerCase() ? ' · ' + S.nome : '')],
+    ['Indirizzo', e(S.indirizzo)], ['Proprietà', 'T.O. S.r.l.'], ['Conduttore', e((v.pres.brt || {}).soc || 'BRT S.p.A.')],
+    ['Studio incaricato', e(S.studio || (v.pres.tec || {}).soc)],
+    ['Data e fascia oraria', dIT(v.data) + ' · dalle ' + (v.dalle || '……') + ' alle ' + (v.alle || '……') + (v.durata ? ' · interruzione massima stimata ' + v.durata + ' min' : '')]
+  ].concat(v.rif ? [['Riferimenti documentali', v.rif]] : []), { firstFill: 1 });
+  b += H2(++n + '. Presenti') + table([3000, 2700, 2500, 2000], ['Ruolo', 'Società', 'Nominativo', 'Firma'], PRES.map(([k, l, d]) => [l, e((v.pres[k] || {}).soc || d), e((v.pres[k] || {}).nome), '']), { tall: 0 });
+  b += H2(++n + '. Comunicazione preventiva al conduttore') + table([4600, 1400, 4200], ['Voce', 'Esito', 'Note'], COM.map(([k, l]) => [l, e((v.com[k] || {}).v), e((v.com[k] || {}).n)]));
+  const pr = allProve().filter(([k]) => v.prove[k] && (v.prove[k].e || v.prove[k].val || v.prove[k].q));
+  b += H2(++n + '. Prove eseguite') + (pr.length ? table([2900, 1500, 1600, 1500, 1100, 1600], ['Prova', 'Quadro / impianto', 'Riferimento', 'Valore misurato', 'Esito', 'Interruzione'],
+    pr.map(([k, l, rf]) => { const p = v.prove[k]; return [l, e(p.q), e(rf), e(p.val), [{ t: p.e || '–', b: 1, c: p.e === 'NC' ? WCOL.R : p.e === 'OK' ? WCOL.V : '595959' }], e(p.int)]; })) : para('Nessuna prova registrata.')) +
+    para([run('I riferimenti normativi sono indicativi e vanno confermati dal tecnico incaricato. Ai valori misurati si allegano i rapporti degli strumenti.', { sz: 16, i: 1, c: '595959' })]);
+  b += H2(++n + '. Ripristino dei servizi e verifica con la filiale') + table([3600, 1700, 1900, 3000], ['Servizio', 'Ripristinato alle', 'Verificato dalla filiale', 'Note'],
+    SERV.map(([k, l]) => { const x = v.serv[k] || {}; return [l, e(x.ora), [{ t: x.v || '–', b: x.v === 'No', c: x.v === 'No' ? WCOL.R : '' }], e(x.n)]; }));
+  const an = v.anom.filter(a => a && a.d);
+  b += H2(++n + '. Anomalie riscontrate e azioni immediate') + (an.length ? table([500, 3200, 1900, 2900, 1700], ['N.', 'Anomalia', 'Impianto / quadro', 'Azione immediata', 'Responsabile'], an.map((a, i) => [String(i + 1), e(a.d), e(a.q), e(a.a), e(a.r)])) : para('Nessuna anomalia riscontrata.'));
+  b += H2(++n + '. Esito per il CME e la progettazione') + table([2600, 2600, 5000], ['Impianto', 'Esito sintetico', 'Indicazione per il CME'], IMP.map(([k, l]) => [l, e((v.cme[k] || {}).v), e((v.cme[k] || {}).n)]));
+  if (v.minor) b += para([run('Interventi a minor costo che consentono la certificazione: ', { b: 1 }), run(v.minor)], { jc: 'both' });
+  b += H2(++n + '. Dichiarazione del referente della filiale') + (v.dich.ok ?
+    para([run('Il sottoscritto '), run(v.dich.nome || '………………', { b: 1 }), run(', referente della filiale, dichiara che al termine delle prove '), run('tutti i servizi elencati al punto 5 sono stati ripristinati e funzionano regolarmente', { b: 1 }), run(', salvo quanto indicato al punto 6.')], { jc: 'both' }) :
+    para([run('Conferma del ripristino da parte della filiale non ancora resa.', { i: 1 })]));
+  b += para([run('Data ' + dIT(v.data) + '      Ora ' + (v.dich.ora || '……'))], { before: 200 });
+  b += table([3400, 3400, 3400], ['Tecnico incaricato', 'Impresa esecutrice', 'Referente filiale'], [['', '', '']], { tall: 1 });
+  b += H2('Allegati') + ['Rapporti delle prove strumentali (stampe o file degli strumenti)', 'Documentazione fotografica dei quadri e delle prove', 'Schemi unifilari aggiornati, se disponibili', 'Copia dell\'avviso inviato alla filiale'].map(x => '<w:p><w:pPr><w:pStyle w:val="Paragrafoelenco"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="3"/></w:numPr><w:spacing w:before="0" w:after="60"/></w:pPr>' + run(x) + '</w:p>').join('');
+  return b;
+}
+let ZIPP = null;
+function loadJSZip() {
+  if (window.JSZip) return Promise.resolve(window.JSZip);
+  return ZIPP || (ZIPP = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload = () => ok(window.JSZip); sc.onerror = ko; document.head.appendChild(sc); }));
+}
+async function wordDocx() {
+  const m = $('#msg'); if (m) m.textContent = 'Preparo il Word…';
+  try {
+    const JSZip = await loadJSZip();
+    const r = await fetch('pf-assets/pf-verbale-modello.docx'); if (!r.ok) throw new Error('modello');
+    const zip = await JSZip.loadAsync(await r.arrayBuffer());
+    const v = V(), S = v.sito, [s, t] = stato();
+    const oggi = new Date().toLocaleDateString('it-IT');
+    let doc = await zip.file('word/document.xml').async('string');
+    doc = doc.replace('{{SITO}}', X('Sito ' + (S.cod || '') + ' – ' + (S.comune || '') + (S.nome && S.nome.toLowerCase() !== String(S.comune || '').toLowerCase() ? ' · ' + S.nome : '')))
+      .replace('{{SOTTO}}', X('Prove strumentali e funzionali sugli impianti, con verifica del ripristino dei servizi del conduttore'))
+      .replace('{{DATE}}', X(dIT(v.data) + ' · ' + oggi))
+      .replace('{{STATO}}', X(s === 'V' ? 'DEFINITIVO' : 'DA COMPLETARE – ' + t))
+      .replace('{{CORPO}}', corpoDocx());
+    zip.file('word/document.xml', doc);
+    let hd = await zip.file('word/header2.xml').async('string');
+    hd = hd.replace('{{HSITO}}', X('Sito ' + (S.cod || ''))).replace('{{HSUB}}', X(S.comune || '')).replace('{{HREV}}', X('Rev. 00 ' + (s === 'V' ? '' : 'BOZZA')).trim());
+    zip.file('word/header2.xml', hd);
+    const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nomeFile() + '.docx'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    if (m) m.textContent = 'Word scaricato in formato eFM.';
+  } catch (err) {
+    word();
+    if (m) m.textContent = 'Modello eFM non raggiungibile (pagina aperta dal computer?): scaricato il Word semplice.';
+  }
 }
 function importa(e) {
   const f = e.target.files[0]; if (!f) return;
@@ -290,7 +380,7 @@ document.addEventListener('click', e => {
   if (a === 'addp') { V().extra.push({ l: '' }); persist(); return render(); }
   if (a === 'adda') { V().anom.push({}); persist(); return render(); }
   if (a === 'allok') { const now = new Date().toTimeString().slice(0, 5); SERV.forEach(([k]) => { const x = V().serv[k] = V().serv[k] || {}; if (!x.v) x.v = 'Sì'; if (x.v === 'Sì' && !x.ora) x.ora = now; }); persist(); return render(); }
-  if (a === 'word') return word();
+  if (a === 'word') return wordDocx();
   if (a === 'print') return window.print();
   if (a === 'exp1') return scarica(nomeFile() + '.json', JSON.stringify(V(), null, 1), 'application/json');
   if (a === 'exp') return scarica('verbali-prove-funzionali.json', JSON.stringify(DB, null, 1), 'application/json');

@@ -15,6 +15,7 @@ Tutto il pacchetto sta in **una sola cartella con nome dedicato**, `efm-prove-fu
 | `pf-assets/pf-style.css` | Grafica eFM, chiaro/scuro, stampa |
 | `pf-assets/pf-siti.js` | Registro dei 151 siti (codice, comune, provincia, studio incaricato) |
 | `pf-assets/pf-logo-efm.png` | Logo |
+| `pf-assets/pf-verbale-modello.docx` | Modello Word eFM (copertina, intestazione, piè di pagina) da cui la pagina genera il verbale |
 | `pf-esempio/esempio-vicenza-060.json` | Verbale di esempio con dati di prova, da importare per la demo |
 | `LEGGIMI-prove-funzionali.md` | Queste istruzioni |
 
@@ -46,7 +47,9 @@ Per aggiornare la pagina si ricarica solo il file modificato, nella stessa carte
 6. **Ripristino:** verifica con la filiale («Tutti ripristinati ora», poi si correggono le eccezioni).
 7. **Anomalie e CME:** azione immediata e responsabile; esito per impianto.
 8. **Firma filiale:** conferma del ripristino.
-9. **Verbale:** esito colorato, **Scarica Word**, **Stampa / PDF**.
+9. **Verbale:** esito colorato, **Scarica Word (formato eFM)**, **Stampa / PDF**.
+
+Il Word viene generato nel formato eFM: copertina con logo, intestazione con il sito, titoli arancioni e tabelle con intestazione scura. Il modello si carica dal sito, quindi questa funzione richiede che la pagina sia aperta da GitHub Pages e non dal file sul computer; in quel caso la pagina scarica un Word semplice. Per cambiare la grafica si sostituisce `pf-verbale-modello.docx`, mantenendo i segnaposto `{{SITO}}`, `{{SOTTO}}`, `{{DATE}}`, `{{STATO}}`, `{{CORPO}}`.
 
 **Colore dell'esito:**
 - **verde:** prove conformi e ripristino confermato;
